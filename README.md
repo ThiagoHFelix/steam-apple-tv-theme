@@ -29,6 +29,7 @@ Para instalar só o visual, sem os sons, acrescente `-SemSons`.
 ## Depois de uma atualização da Steam
 
 - Os sons antigos podem voltar. Rode o `instalar.ps1` de novo.
+- Ao abrir, a Steam restaura sons com tamanho diferente do original. Por isso os do tema são completados com silêncio até o mesmo tamanho.
 - Partes do visual podem parar de funcionar, porque a Steam gera os nomes das classes CSS e pode trocá-los. O nome original de cada uma está nos comentários do CSS.
 
 ## Pastas

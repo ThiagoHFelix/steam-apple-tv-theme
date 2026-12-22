@@ -40,6 +40,25 @@ D={
 'deck_ui_switch_toggle_off':('Desligar uma opção',.26,-26,[T(0,784,784,.002,.03,.7),T(.045,523,523,.003,.055,.8)]),
 'deck_ui_launch_game':('Iniciar um jogo',1.6,-21,[A(0,.7,1.3,250,1700),T(.02,196,196,.05,.5,.7,br=.1),T(.1,392,392,.05,.45,.5,pan=-.35),T(.19,587,587,.05,.45,.45,pan=.35),T(.28,784,784,.06,.5,.38),T(.37,1175,1175,.06,.4,.14)]),
 }
+# Tamanho em bytes do arquivo da Steam. Ao abrir, ela restaura os que tiverem outro tamanho,
+# entao cada som termina com silencio ate completar (os originais tambem terminam assim)
+TAM={
+'deck_ui_navigation':144052,
+'deck_ui_tile_scroll':169360,
+'deck_ui_bumper_end_02':89720,
+'deck_ui_default_activation':91304,
+'deck_ui_misc_10':69880,
+'deck_ui_into_game_detail':206352,
+'deck_ui_out_of_game_detail':302116,
+'deck_ui_side_menu_fly_in':293408,
+'deck_ui_side_menu_fly_out':260832,
+'deck_ui_show_modal':162736,
+'deck_ui_hide_modal':226592,
+'deck_ui_tab_transition_01':128108,
+'deck_ui_switch_toggle_on':81916,
+'deck_ui_switch_toggle_off':103508,
+'deck_ui_launch_game':362148,
+}
 rep=[]
 for k,(nome,dur,lvl,parts) in D.items():
     n=int(dur*SR); L=[0.]*n; R=[0.]*n
@@ -49,6 +68,8 @@ for k,(nome,dur,lvl,parts) in D.items():
     w=int(.05*SR); rms=max(math.sqrt(sum(L[i]**2+R[i]**2 for i in range(j,min(n,j+w)))/(2*w)) for j in range(0,n,w))
     pk=max(max(map(abs,L)),max(map(abs,R))); g=min(10**(lvl/20)/rms,10**(-6/20)/pk)
     data=b''.join(struct.pack('<hh',round(L[i]*g*32767),round(R[i]*g*32767)) for i in range(n))
+    falta=TAM[k]-44-len(data); assert falta>=0 and falta%4==0,k
+    data+=bytes(falta)
     p=os.path.join(out,k+'.wav')
     with wave.open(p,'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes(data)
     rep.append(f'{k:32}{dur:.2f}s pico {20*math.log10(pk*g):.1f} rms50 {20*math.log10(rms*g):.1f}')

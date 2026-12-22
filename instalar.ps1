@@ -20,6 +20,7 @@ if (-not $SemSons) {
     if (-not (Test-Path $atual)) { Write-Warning "$($novo.Name) nao existe nesta versao da Steam; pulei."; continue }
     # So guarda o que ainda e da Steam, para nunca gravar um som do tema por cima do original
     $original = Join-Path $copia $novo.Name
+    if ((Get-Item $atual).Length -ne $novo.Length) { Write-Warning "$($novo.Name) mudou de tamanho nesta versao da Steam; ela desfaria a troca, entao pulei. Atualize TAM em ferramentas\gerar_sons.py."; continue }
     if ((Get-FileHash $atual).Hash -ne (Get-FileHash $novo.FullName).Hash) {
       $deTema = (Test-Path "$original.tema") -and ((Get-Content "$original.tema") -eq (Get-FileHash $atual).Hash)
       if (-not $deTema) { Copy-Item $atual $original -Force }
