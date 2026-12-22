@@ -741,6 +741,189 @@
   color: var(--atv-text);
 }
 
+/* ---------- Downloads ---------- */
+
+/* DownloadsPage: o mesmo fundo da janela, alinhado a ela */
+._1bq4x9pa4-9RLY-dXWUZTp {
+  background: var(--atv-scene) right 0 top -79px / 100vw 100vh no-repeat var(--atv-bg) !important;
+}
+/* Section Active Empty, RightSection e HeroAndLogo Empty: topo sem nenhum download */
+._3Mbhnlk1Go2j8yCdjthzc7.IbePLaw-vSvhG1GTenYFg._2KB3yVOsiRCK9qK6mwKl9c,
+._3Mbhnlk1Go2j8yCdjthzc7.IbePLaw-vSvhG1GTenYFg._2KB3yVOsiRCK9qK6mwKl9c ._24D3LpyHe8-HbiQftVVsna {
+  background-color: transparent !important;
+}
+._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z {
+  background: linear-gradient(90deg, rgba(255, 255, 255, .3), transparent);
+}
+/* HeroGradient e Gradient: sem o azul sobre a arte nem a mancha escura no gráfico.
+   DiskGraph: as próprias barras somem aos poucos na esquerda, onde fica a arte */
+._3mZ2rKd2RECK4q4ufmsDYX ._3WauYi7bNDSGIogMLPVYES .edQzwM57P-T5K3eDGkyvZ,
+._1BxZDLT8KveuJzn-1q4NTP .RfMM3QjbVZCURuo5YTHWD {
+  background: none !important;
+}
+._1BxZDLT8KveuJzn-1q4NTP ._2-AUyaXfJHWP85tZVENytR svg {
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 35%, #000 55%);
+}
+/* GraphBarDownload e Network em branco. GraphLine e Disk em verde */
+._1BxZDLT8KveuJzn-1q4NTP .OS07NfYlp6v-Eh5oQ7dwn {
+  color: rgba(255, 255, 255, .42);
+}
+:is(.Ayu--dDVVaKmP2gNYPAQ0, .hGZq446tJ_aWpDLU9rRSM) ._33jqEbo2sBXJZ08w9BkdEM svg {
+  color: rgba(255, 255, 255, .8);
+}
+._1BxZDLT8KveuJzn-1q4NTP ._3H2JWLH8rucdSC1XVZ7Xdk {
+  stroke: #30d158;
+}
+:is(.Ayu--dDVVaKmP2gNYPAQ0, .hGZq446tJ_aWpDLU9rRSM) ._1QHr4A7EN2DgQfJIdu3rTh {
+  background-color: #30d158;
+}
+/* Stat, LegendText: números do gráfico */
+._5TdA4FjU9OYsTIaHzloD,
+:is(.Ayu--dDVVaKmP2gNYPAQ0, .hGZq446tJ_aWpDLU9rRSM) ._1iulCOMUxV6sBbqoKo_yXw {
+  color: var(--atv-muted);
+}
+/* TopBar: a linha azul embaixo do gráfico */
+.SEmVpmXrYVl3OxL1sDFTg {
+  background: rgba(255, 255, 255, .1) !important;
+}
+/* SettingsButton > Button: engrenagem */
+._3Tfp8-wTAttW3WVa_X9JVC.DialogButton {
+  background: rgba(255, 255, 255, .14) !important;
+  border-radius: 50% !important;
+}
+._3Tfp8-wTAttW3WVa_X9JVC.DialogButton:hover {
+  background: rgba(255, 255, 255, .28) !important;
+}
+
+/* SectionTitle: Count e Rule */
+.qq2xItSXjpCsNrcxyPJtO ._1CGnw50aAma6AYKF51Qzsm {
+  color: var(--atv-muted);
+}
+.qq2xItSXjpCsNrcxyPJtO ._1CTr1yKRkOXnJ4gSS1-1A3 {
+  height: 1px;
+  background-color: rgba(255, 255, 255, .1);
+}
+/* EmptyTransfers > Text: "Não há downloads na fila" */
+._1zv2D9H37p5yuOJNsCemS3 ._1nCT-M7nZcoNzedbVzbXha {
+  color: var(--atv-muted);
+}
+/* SectionItem: cada jogo da lista. O do topo (Active) continua sem cartão */
+._1VNuYHM6BPBOJspC6zPf5r:not(.IbePLaw-vSvhG1GTenYFg) {
+  border-radius: 12px;
+}
+._1VNuYHM6BPBOJspC6zPf5r:not(.IbePLaw-vSvhG1GTenYFg):is(:hover, ._3-SbBb63lDnu6LzKV-q3Cg) {
+  background-color: rgba(255, 255, 255, .1) !important;
+}
+/* ContentType, DownloadTimeRemaining, SectionItemStatus, AutoUpdateSettings: textos menores */
+._1VNuYHM6BPBOJspC6zPf5r ._35eOQ6EeVHNV5HGBrJ1-Vu .Rgy-7t7i1Yv97qhWQae7K:not(._29JXxENWoFygO9oYASrRHe),
+._1VNuYHM6BPBOJspC6zPf5r.IbePLaw-vSvhG1GTenYFg ._3nx-k9xXUVgejG1BIAc84r,
+._1SyggnJY6qbRSmbZpkK3-H,
+._22mb5kcx6UUTgRNUjEp1yv,
+._2LWo2qq9d-zuglW2VlM_Xu,
+.sv3ZHPWbrD7yjwx5Mi3u5,
+.sv3ZHPWbrD7yjwx5Mi3u5 ._1dHjjSl-57o1KQsQ1m1HSA {
+  color: var(--atv-muted);
+}
+/* PatchNotes, ThrottleValue, UpdateHours: links sem azul */
+._3kXEpnxa2qb5znYMSbKT0p,
+._2LWo2qq9d-zuglW2VlM_Xu ._35T9nZ2RsVs8kf7OMPlaxe,
+._117rQTHH1RIewY7sSlvg3Z ._34F9wkevkmNM4yJfpPQ0GL {
+  color: var(--atv-text) !important;
+}
+._3kXEpnxa2qb5znYMSbKT0p:hover {
+  text-decoration: underline;
+}
+
+/* ProgressBar: rede em branco, disco em verde, como no gráfico */
+._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR {
+  background-color: rgba(255, 255, 255, .16) !important;
+  border-radius: 999px;
+  overflow: hidden;
+}
+._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR:not(._2XedpgsgZ3gMAUuPRtnfld) div {
+  background-color: var(--atv-text);
+  border-radius: 999px;
+}
+._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR.HifZB5TP6WNuubp1dzyxS:not(._2XedpgsgZ3gMAUuPRtnfld) div {
+  background-color: #30d158;
+}
+
+/* SectionItem > Button: baixar, pausar. No download ativo o botão é branco. RemoveFromQueue: o X */
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi.DialogButton {
+  background: rgba(255, 255, 255, .16) !important;
+  border-radius: 50% !important;
+}
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:hover {
+  background: rgba(255, 255, 255, .32) !important;
+}
+._1VNuYHM6BPBOJspC6zPf5r.IbePLaw-vSvhG1GTenYFg ._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:enabled:not(._2xR-V97DWI7svSjgiCb3N-) {
+  background: var(--atv-text) !important;
+  color: #111 !important;
+}
+/* Botão "Jogar" dos concluídos e seu ButtonText */
+._1bq4x9pa4-9RLY-dXWUZTp .FmfZJt_PKB2p0mdDnNZ1a {
+  background: var(--atv-text) !important;
+  border-radius: 999px !important;
+  color: #111 !important;
+}
+._1bq4x9pa4-9RLY-dXWUZTp .FmfZJt_PKB2p0mdDnNZ1a::after {
+  display: none;
+}
+._1bq4x9pa4-9RLY-dXWUZTp .FmfZJt_PKB2p0mdDnNZ1a :is(svg, .y1eG27fzZOCSnL-oCjTZZ) {
+  color: #111 !important;
+}
+/* RemoveAllButton: "Limpar tudo". PauseResumeButton */
+._1GdR5LbENV7LOGROJBxohI._1GdR5LbENV7LOGROJBxohI.DialogButton:enabled {
+  background: rgba(255, 255, 255, .14) !important;
+  border-radius: 999px !important;
+}
+._1GdR5LbENV7LOGROJBxohI._1GdR5LbENV7LOGROJBxohI.DialogButton:enabled:hover {
+  background: rgba(255, 255, 255, .26) !important;
+}
+.wLQrwye_1FusReFo2MyGF.DialogButton {
+  border-radius: 999px !important;
+}
+
+/* HoverRing, DropOption e DragOver: arrastar um jogo na fila */
+._2sCvZTD6ZTZz3p9_ekH_gI ._3B3J2qtE6ozU_VXMMN2L51 {
+  border-radius: 12px;
+}
+._2sCvZTD6ZTZz3p9_ekH_gI:hover ._3B3J2qtE6ozU_VXMMN2L51 {
+  border-color: rgba(255, 255, 255, .14);
+}
+.OINnOU8K5HzPe2nzczpZi {
+  border-radius: 14px;
+}
+.OINnOU8K5HzPe2nzczpZi._2m6Q3ca-wXeLIVShFCO51T,
+._2m6Q3ca-wXeLIVShFCO51T ._2sCvZTD6ZTZz3p9_ekH_gI ._3B3J2qtE6ozU_VXMMN2L51 {
+  border-color: rgba(255, 255, 255, .5) !important;
+}
+.OINnOU8K5HzPe2nzczpZi._2m6Q3ca-wXeLIVShFCO51T.d9VKGABvFZQGmdqtaicMo {
+  background: rgba(255, 255, 255, .12) !important;
+}
+/* LocalNetworkTransferBar: envio para outro computador da casa */
+.E77_ojZbdMlTc1bWOUTC8 {
+  background: rgba(255, 255, 255, .12);
+}
+.E77_ojZbdMlTc1bWOUTC8 .KcRa846RbZ2rrdSwwY5r6 {
+  border-radius: 999px;
+}
+
+/* Barra de baixo. StatusLine, ProgressBar: o download em andamento */
+._2_FomluqqgQ2Hx8ON3AVep ._1xCcFYWIrJ7W8WRDmGvR3y {
+  color: var(--atv-text);
+}
+._2_FomluqqgQ2Hx8ON3AVep .wi0pDywRgOCxhG7OqQNaA {
+  --color-progress-bar-foreground: var(--atv-text) !important;
+  --color-progress-bar-background: rgba(255, 255, 255, .18) !important;
+}
+/* Status, Queue, Icon e Text: Adicionar jogo, Gerenciar downloads, Amigos e conversas */
+.ip-YZhijAMZcuRoXBGiye :is(._1sCy-pm412Smb0wJx0W-4, ._3wJnTtcTLEp0R7eQj_mK8Y),
+:is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR):not(._2Sdix9OOEHP6z_b4W2oaU9):not(:hover) ._3OhUxFVlQYr9W5ThxstR8k {
+  color: var(--atv-muted);
+}
+
 /* ---------- Menus ---------- */
 
 /* SuperNav: Loja, Biblioteca e Comunidade em uma barra só. SuperNavMenu: cada aba */
