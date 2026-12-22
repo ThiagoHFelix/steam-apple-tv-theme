@@ -1,0 +1,8 @@
+/* Seda */
+html:root {
+  --vitral-luz-1: 88 96 214;
+  --vitral-luz-2: 178 92 206;
+  --vitral-bg: rgb(13 13 24);
+  --vitral-scene:
+    linear-gradient(118deg, transparent 8%, rgb(88 96 214 / calc(0.4 * var(--vitral-forca))) 24%, transparent 42%, rgb(178 92 206 / calc(0.34 * var(--vitral-forca))) 58%, transparent 74%, rgb(70 140 226 / calc(0.34 * var(--vitral-forca))) 92%);
+}

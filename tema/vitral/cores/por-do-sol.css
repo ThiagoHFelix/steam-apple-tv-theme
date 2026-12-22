@@ -1,0 +1,10 @@
+/* Pôr do sol */
+html:root {
+  --vitral-luz-1: 255 132 58;
+  --vitral-luz-2: 226 58 112;
+  --vitral-bg: rgb(20 12 26);
+  --vitral-scene:
+    radial-gradient(95% 55% at 62% 112%, rgb(255 132 58 / calc(0.6 * var(--vitral-forca))), rgb(255 132 58 / calc(0.372 * var(--vitral-forca))) 30%, rgb(255 132 58 / calc(0.12 * var(--vitral-forca))) 66%, rgb(255 132 58 / 0)),
+    radial-gradient(90% 70% at 20% 100%, rgb(226 58 112 / calc(0.42 * var(--vitral-forca))), rgb(226 58 112 / calc(0.26 * var(--vitral-forca))) 30%, rgb(226 58 112 / calc(0.084 * var(--vitral-forca))) 66%, rgb(226 58 112 / 0)),
+    radial-gradient(100% 70% at 60% -10%, rgb(88 54 168 / calc(0.48 * var(--vitral-forca))), rgb(88 54 168 / calc(0.298 * var(--vitral-forca))) 30%, rgb(88 54 168 / calc(0.096 * var(--vitral-forca))) 66%, rgb(88 54 168 / 0));
+}

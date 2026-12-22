@@ -1,0 +1,9 @@
+/* Holofote */
+html:root {
+  --vitral-luz-1: 190 208 255;
+  --vitral-luz-2: 76 92 168;
+  --vitral-bg: rgb(12 13 18);
+  --vitral-scene:
+    radial-gradient(52% 85% at 56% -14%, rgb(190 208 255 / calc(0.46 * var(--vitral-forca))), rgb(190 208 255 / calc(0.285 * var(--vitral-forca))) 30%, rgb(190 208 255 / calc(0.092 * var(--vitral-forca))) 66%, rgb(190 208 255 / 0)),
+    radial-gradient(95% 75% at 56% -20%, rgb(76 92 168 / calc(0.46 * var(--vitral-forca))), rgb(76 92 168 / calc(0.285 * var(--vitral-forca))) 30%, rgb(76 92 168 / calc(0.092 * var(--vitral-forca))) 66%, rgb(76 92 168 / 0));
+}

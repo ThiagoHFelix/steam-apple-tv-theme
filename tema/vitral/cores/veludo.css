@@ -1,0 +1,10 @@
+/* Veludo */
+html:root {
+  --vitral-luz-1: 92 44 190;
+  --vitral-luz-2: 224 92 190;
+  --vitral-bg: rgb(9 7 18);
+  --vitral-scene:
+    radial-gradient(85% 85% at 10% 0%, rgb(92 44 190 / calc(0.52 * var(--vitral-forca))), rgb(92 44 190 / calc(0.322 * var(--vitral-forca))) 30%, rgb(92 44 190 / calc(0.104 * var(--vitral-forca))) 66%, rgb(92 44 190 / 0)),
+    radial-gradient(55% 60% at 100% 100%, rgb(224 92 190 / calc(0.36 * var(--vitral-forca))), rgb(224 92 190 / calc(0.223 * var(--vitral-forca))) 30%, rgb(224 92 190 / calc(0.072 * var(--vitral-forca))) 66%, rgb(224 92 190 / 0)),
+    radial-gradient(70% 60% at 70% 30%, rgb(60 28 120 / calc(0.42 * var(--vitral-forca))), rgb(60 28 120 / calc(0.26 * var(--vitral-forca))) 30%, rgb(60 28 120 / calc(0.084 * var(--vitral-forca))) 66%, rgb(60 28 120 / 0));
+}

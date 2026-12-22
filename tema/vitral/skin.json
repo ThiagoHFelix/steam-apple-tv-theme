@@ -7,60 +7,10 @@
   "UseDefaultPatches": false,
   "Conditions": {
     "Cor": {
-      "description": "Cor da luz por trás do vidro.",
-      "default": "Grafite e gelo",
+      "description": "Fundo em degradê por trás do vidro.",
+      "default": "Aurora boreal",
       "values": {
-        "Grafite e gelo": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$",
-              "Menu$",
-              "Supernav$"
-            ],
-            "src": "cores/grafite.css"
-          }
-        },
-        "Azul e violeta": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$",
-              "Menu$",
-              "Supernav$"
-            ],
-            "src": "cores/azul-violeta.css"
-          }
-        },
-        "Azul-petróleo": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$",
-              "Menu$",
-              "Supernav$"
-            ],
-            "src": "cores/petroleo.css"
-          }
-        },
-        "Vinho e ameixa": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$",
-              "Menu$",
-              "Supernav$"
-            ],
-            "src": "cores/vinho.css"
-          }
-        },
-        "Âmbar e cobre": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$",
-              "Menu$",
-              "Supernav$"
-            ],
-            "src": "cores/ambar.css"
-          }
-        },
-        "Verde aurora": {
+        "Aurora boreal": {
           "TargetCss": {
             "affects": [
               "^Steam$",
@@ -68,6 +18,116 @@
               "Supernav$"
             ],
             "src": "cores/aurora.css"
+          }
+        },
+        "Meia-noite": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/meia-noite.css"
+          }
+        },
+        "Veludo": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/veludo.css"
+          }
+        },
+        "Pôr do sol": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/por-do-sol.css"
+          }
+        },
+        "Horizonte": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/horizonte.css"
+          }
+        },
+        "Seda": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/seda.css"
+          }
+        },
+        "Névoa grafite": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/nevoa.css"
+          }
+        },
+        "Brasa": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/brasa.css"
+          }
+        },
+        "Oceano": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/oceano.css"
+          }
+        },
+        "Holofote": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/holofote.css"
+          }
+        },
+        "Orquídea e ciano": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/orquidea.css"
+          }
+        },
+        "Mata dourada": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/mata.css"
           }
         },
         "Cinza original": {
@@ -117,6 +177,23 @@
         "step": 10,
         "unit": "",
         "cssVariable": "--vitral-intensidade"
+      }
+    },
+    "Textura de grão": {
+      "description": "Granulado leve que suaviza o degradê.",
+      "default": "yes",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/grao.css"
+          }
+        },
+        "no": {}
       }
     }
   },

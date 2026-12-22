@@ -1,0 +1,10 @@
+/* Meia-noite */
+html:root {
+  --vitral-luz-1: 62 104 178;
+  --vitral-luz-2: 40 66 118;
+  --vitral-bg: rgb(11 15 26);
+  --vitral-scene:
+    radial-gradient(90% 80% at 80% -10%, rgb(62 104 178 / calc(0.48 * var(--vitral-forca))), rgb(62 104 178 / calc(0.298 * var(--vitral-forca))) 30%, rgb(62 104 178 / calc(0.096 * var(--vitral-forca))) 66%, rgb(62 104 178 / 0)),
+    radial-gradient(70% 80% at 0% 100%, rgb(40 66 118 / calc(0.5 * var(--vitral-forca))), rgb(40 66 118 / calc(0.31 * var(--vitral-forca))) 30%, rgb(40 66 118 / calc(0.1 * var(--vitral-forca))) 66%, rgb(40 66 118 / 0)),
+    radial-gradient(40% 40% at 30% 20%, rgb(90 130 200 / calc(0.14 * var(--vitral-forca))), rgb(90 130 200 / calc(0.087 * var(--vitral-forca))) 30%, rgb(90 130 200 / calc(0.028 * var(--vitral-forca))) 66%, rgb(90 130 200 / 0));
+}

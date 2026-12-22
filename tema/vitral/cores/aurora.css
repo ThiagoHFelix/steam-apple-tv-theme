@@ -1,6 +1,11 @@
-/* Verde aurora */
+/* Aurora boreal */
 html:root {
-  --vitral-luz-1: 60 200 150;
-  --vitral-luz-2: 60 110 200;
-  --vitral-bg: rgb(21 30 31);
+  --vitral-luz-1: 38 208 170;
+  --vitral-luz-2: 54 130 246;
+  --vitral-bg: rgb(7 12 20);
+  --vitral-scene:
+    radial-gradient(80% 55% at 18% 0%, rgb(38 208 170 / calc(0.5 * var(--vitral-forca))), rgb(38 208 170 / calc(0.31 * var(--vitral-forca))) 30%, rgb(38 208 170 / calc(0.1 * var(--vitral-forca))) 66%, rgb(38 208 170 / 0)),
+    radial-gradient(60% 60% at 62% -8%, rgb(54 130 246 / calc(0.42 * var(--vitral-forca))), rgb(54 130 246 / calc(0.26 * var(--vitral-forca))) 30%, rgb(54 130 246 / calc(0.084 * var(--vitral-forca))) 66%, rgb(54 130 246 / 0)),
+    radial-gradient(60% 80% at 104% 62%, rgb(128 74 232 / calc(0.42 * var(--vitral-forca))), rgb(128 74 232 / calc(0.26 * var(--vitral-forca))) 30%, rgb(128 74 232 / calc(0.084 * var(--vitral-forca))) 66%, rgb(128 74 232 / 0)),
+    radial-gradient(70% 40% at 30% 108%, rgb(20 110 130 / calc(0.3 * var(--vitral-forca))), rgb(20 110 130 / calc(0.186 * var(--vitral-forca))) 30%, rgb(20 110 130 / calc(0.06 * var(--vitral-forca))) 66%, rgb(20 110 130 / 0));
 }

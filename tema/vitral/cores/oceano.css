@@ -1,0 +1,10 @@
+/* Oceano */
+html:root {
+  --vitral-luz-1: 34 180 206;
+  --vitral-luz-2: 14 88 128;
+  --vitral-bg: rgb(5 16 23);
+  --vitral-scene:
+    radial-gradient(85% 70% at 72% -12%, rgb(34 180 206 / calc(0.46 * var(--vitral-forca))), rgb(34 180 206 / calc(0.285 * var(--vitral-forca))) 30%, rgb(34 180 206 / calc(0.092 * var(--vitral-forca))) 66%, rgb(34 180 206 / 0)),
+    radial-gradient(80% 90% at 0% 100%, rgb(14 88 128 / calc(0.58 * var(--vitral-forca))), rgb(14 88 128 / calc(0.36 * var(--vitral-forca))) 30%, rgb(14 88 128 / calc(0.116 * var(--vitral-forca))) 66%, rgb(14 88 128 / 0)),
+    radial-gradient(50% 50% at 100% 90%, rgb(28 130 120 / calc(0.3 * var(--vitral-forca))), rgb(28 130 120 / calc(0.186 * var(--vitral-forca))) 30%, rgb(28 130 120 / calc(0.06 * var(--vitral-forca))) 66%, rgb(28 130 120 / 0));
+}

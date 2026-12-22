@@ -1,0 +1,10 @@
+/* Orquídea e ciano */
+html:root {
+  --vitral-luz-1: 34 170 232;
+  --vitral-luz-2: 222 60 168;
+  --vitral-bg: rgb(12 10 22);
+  --vitral-scene:
+    radial-gradient(75% 90% at 0% 10%, rgb(34 170 232 / calc(0.5 * var(--vitral-forca))), rgb(34 170 232 / calc(0.31 * var(--vitral-forca))) 30%, rgb(34 170 232 / calc(0.1 * var(--vitral-forca))) 66%, rgb(34 170 232 / 0)),
+    radial-gradient(75% 95% at 102% 88%, rgb(222 60 168 / calc(0.48 * var(--vitral-forca))), rgb(222 60 168 / calc(0.298 * var(--vitral-forca))) 30%, rgb(222 60 168 / calc(0.096 * var(--vitral-forca))) 66%, rgb(222 60 168 / 0)),
+    radial-gradient(60% 60% at 52% 50%, rgb(96 70 210 / calc(0.32 * var(--vitral-forca))), rgb(96 70 210 / calc(0.198 * var(--vitral-forca))) 30%, rgb(96 70 210 / calc(0.064 * var(--vitral-forca))) 66%, rgb(96 70 210 / 0));
+}

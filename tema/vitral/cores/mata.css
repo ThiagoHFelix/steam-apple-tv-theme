@@ -1,0 +1,10 @@
+/* Mata dourada */
+html:root {
+  --vitral-luz-1: 30 118 78;
+  --vitral-luz-2: 232 178 78;
+  --vitral-bg: rgb(10 17 14);
+  --vitral-scene:
+    radial-gradient(80% 90% at 0% 100%, rgb(30 118 78 / calc(0.5 * var(--vitral-forca))), rgb(30 118 78 / calc(0.31 * var(--vitral-forca))) 30%, rgb(30 118 78 / calc(0.1 * var(--vitral-forca))) 66%, rgb(30 118 78 / 0)),
+    radial-gradient(60% 65% at 100% 0%, rgb(232 178 78 / calc(0.36 * var(--vitral-forca))), rgb(232 178 78 / calc(0.223 * var(--vitral-forca))) 30%, rgb(232 178 78 / calc(0.072 * var(--vitral-forca))) 66%, rgb(232 178 78 / 0)),
+    radial-gradient(70% 60% at 50% 10%, rgb(42 92 72 / calc(0.36 * var(--vitral-forca))), rgb(42 92 72 / calc(0.223 * var(--vitral-forca))) 30%, rgb(42 92 72 / calc(0.072 * var(--vitral-forca))) 66%, rgb(42 92 72 / 0));
+}

@@ -3,15 +3,19 @@
    O nome original de cada um está no comentário do bloco. */
 
 :root {
-  /* Cor da luz: cada arquivo de cores/ troca estes três valores. --vitral-intensidade vem do Millennium */
-  --vitral-luz-1: 150 180 215;
-  --vitral-luz-2: 110 125 150;
-  --vitral-bg: rgb(30 32 37);
+  /* Fundo: cada arquivo de cores/ troca estes valores. --vitral-intensidade vem do Millennium.
+     --vitral-scene pode ter até 5 camadas; o grão é sempre a primeira do fundo. A posição vai escrita
+     para cada camada porque o Chromium não repete o "right" sozinho */
   --vitral-forca: calc(var(--vitral-intensidade, 100) / 100);
+  --vitral-grao: linear-gradient(transparent, transparent);
+  --vitral-luz-1: 38 208 170;
+  --vitral-luz-2: 54 130 246;
+  --vitral-bg: rgb(7 12 20);
   --vitral-scene:
-    radial-gradient(75% 85% at 5% 0%, rgb(var(--vitral-luz-1) / calc(.42 * var(--vitral-forca))), transparent),
-    radial-gradient(75% 90% at 98% 100%, rgb(var(--vitral-luz-2) / calc(.38 * var(--vitral-forca))), transparent),
-    radial-gradient(60% 60% at 75% 0%, rgb(var(--vitral-luz-2) / calc(.16 * var(--vitral-forca))), transparent);
+    radial-gradient(80% 55% at 18% 0%, rgb(38 208 170 / calc(0.5 * var(--vitral-forca))), rgb(38 208 170 / calc(0.31 * var(--vitral-forca))) 30%, rgb(38 208 170 / calc(0.1 * var(--vitral-forca))) 66%, rgb(38 208 170 / 0)),
+    radial-gradient(60% 60% at 62% -8%, rgb(54 130 246 / calc(0.42 * var(--vitral-forca))), rgb(54 130 246 / calc(0.26 * var(--vitral-forca))) 30%, rgb(54 130 246 / calc(0.084 * var(--vitral-forca))) 66%, rgb(54 130 246 / 0)),
+    radial-gradient(60% 80% at 104% 62%, rgb(128 74 232 / calc(0.42 * var(--vitral-forca))), rgb(128 74 232 / calc(0.26 * var(--vitral-forca))) 30%, rgb(128 74 232 / calc(0.084 * var(--vitral-forca))) 66%, rgb(128 74 232 / 0)),
+    radial-gradient(70% 40% at 30% 108%, rgb(20 110 130 / calc(0.3 * var(--vitral-forca))), rgb(20 110 130 / calc(0.186 * var(--vitral-forca))) 30%, rgb(20 110 130 / calc(0.06 * var(--vitral-forca))) 66%, rgb(20 110 130 / 0));
   --vitral-lado: linear-gradient(to bottom, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
   --vitral-glass: rgba(44, 45, 52, .72);
   --vitral-menu: #36373d;
@@ -32,7 +36,12 @@
 
 /* OuterFrame: um único fundo com luz suave no topo. Tudo por cima dele é transparente */
 ._3mz8wQ6Q44B8P7pzPP4Iyw {
-  background: var(--vitral-scene) var(--vitral-bg) !important;
+  background-color: var(--vitral-bg) !important;
+  background-image: var(--vitral-grao), var(--vitral-scene) !important;
+  background-position: right 0 top 0, right 0 top 0, right 0 top 0, right 0 top 0, right 0 top 0, right 0 top 0 !important;
+  background-size: 180px 180px, 100vw 100vh, 100vw 100vh, 100vw 100vh, 100vw 100vh, 100vw 100vh !important;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+  background-blend-mode: overlay, normal, normal, normal, normal, normal !important;
 }
 /* MainPanel, InitContainer, TopBar, URLBarReplacement, URLBar, BottomBar,
    UpdatesContainer (Novidades) e a lista da esquerda (Container, GameListHomeAndSearch) */
@@ -54,10 +63,11 @@
 ._2gSXCB6PbOlMxslr8hm6dm,
 :has(> ._2AUVZlzQq67qe3yhLZsPPB) {
   background-color: var(--vitral-bg) !important;
-  background-image: var(--vitral-scene) !important;
-  background-position: right 0 top -79px !important;
-  background-size: 100vw 100vh !important;
-  background-repeat: no-repeat !important;
+  background-image: var(--vitral-grao), var(--vitral-scene) !important;
+  background-position: right 0 top -79px, right 0 top -79px, right 0 top -79px, right 0 top -79px, right 0 top -79px, right 0 top -79px !important;
+  background-size: 180px 180px, 100vw 100vh, 100vw 100vh, 100vw 100vh, 100vw 100vh, 100vw 100vh !important;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+  background-blend-mode: overlay, normal, normal, normal, normal, normal !important;
 }
 /* AppDetailsMain: linha fina no topo do conteúdo */
 ._2Nq6ov7A1hGcHXVOXNt_OE {
@@ -802,10 +812,11 @@
 /* DownloadsPage: o mesmo fundo da janela, alinhado a ela */
 ._1bq4x9pa4-9RLY-dXWUZTp {
   background-color: var(--vitral-bg) !important;
-  background-image: var(--vitral-scene) !important;
-  background-position: right 0 top -79px !important;
-  background-size: 100vw 100vh !important;
-  background-repeat: no-repeat !important;
+  background-image: var(--vitral-grao), var(--vitral-scene) !important;
+  background-position: right 0 top -79px, right 0 top -79px, right 0 top -79px, right 0 top -79px, right 0 top -79px, right 0 top -79px !important;
+  background-size: 180px 180px, 100vw 100vh, 100vw 100vh, 100vw 100vh, 100vw 100vh, 100vw 100vh !important;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+  background-blend-mode: overlay, normal, normal, normal, normal, normal !important;
 }
 /* Section Active Empty, RightSection e HeroAndLogo Empty: topo sem nenhum download */
 ._3Mbhnlk1Go2j8yCdjthzc7.IbePLaw-vSvhG1GTenYFg._2KB3yVOsiRCK9qK6mwKl9c,
@@ -1053,6 +1064,11 @@
   background: var(--vitral-menu) !important;
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 12px;
+}
+/* contextMenu: camada da Steam atrás do menu. Reta e cinza, aparecia nos cantos redondos */
+.PP7LM0Ow1K5qkR8WElLpt:has(._3pofGqV0buiKAfMPEs3_82) {
+  background: transparent !important;
+  box-shadow: none !important;
 }
 /* MenuPopup do SuperNav: 6 px até a barra. O espaço é uma borda transparente, então ainda conta
    como menu e ele não fecha no caminho. O raio de cima soma esses 6 px */

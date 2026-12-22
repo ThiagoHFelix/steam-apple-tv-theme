@@ -1,0 +1,10 @@
+/* Brasa */
+html:root {
+  --vitral-luz-1: 226 78 38;
+  --vitral-luz-2: 150 24 48;
+  --vitral-bg: rgb(17 9 10);
+  --vitral-scene:
+    radial-gradient(80% 80% at 100% 100%, rgb(226 78 38 / calc(0.5 * var(--vitral-forca))), rgb(226 78 38 / calc(0.31 * var(--vitral-forca))) 30%, rgb(226 78 38 / calc(0.1 * var(--vitral-forca))) 66%, rgb(226 78 38 / 0)),
+    radial-gradient(70% 70% at 6% 0%, rgb(150 24 48 / calc(0.52 * var(--vitral-forca))), rgb(150 24 48 / calc(0.322 * var(--vitral-forca))) 30%, rgb(150 24 48 / calc(0.104 * var(--vitral-forca))) 66%, rgb(150 24 48 / 0)),
+    radial-gradient(40% 40% at 78% 70%, rgb(255 170 80 / calc(0.2 * var(--vitral-forca))), rgb(255 170 80 / calc(0.124 * var(--vitral-forca))) 30%, rgb(255 170 80 / calc(0.04 * var(--vitral-forca))) 66%, rgb(255 170 80 / 0));
+}

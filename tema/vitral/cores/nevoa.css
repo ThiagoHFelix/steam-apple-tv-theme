@@ -1,0 +1,10 @@
+/* Névoa grafite */
+html:root {
+  --vitral-luz-1: 176 186 206;
+  --vitral-luz-2: 126 130 150;
+  --vitral-bg: rgb(22 23 27);
+  --vitral-scene:
+    radial-gradient(80% 70% at 12% -5%, rgb(176 186 206 / calc(0.3 * var(--vitral-forca))), rgb(176 186 206 / calc(0.186 * var(--vitral-forca))) 30%, rgb(176 186 206 / calc(0.06 * var(--vitral-forca))) 66%, rgb(176 186 206 / 0)),
+    radial-gradient(70% 80% at 100% 90%, rgb(126 130 150 / calc(0.28 * var(--vitral-forca))), rgb(126 130 150 / calc(0.174 * var(--vitral-forca))) 30%, rgb(126 130 150 / calc(0.056 * var(--vitral-forca))) 66%, rgb(126 130 150 / 0)),
+    radial-gradient(50% 40% at 60% 30%, rgb(200 205 220 / calc(0.08 * var(--vitral-forca))), rgb(200 205 220 / calc(0.05 * var(--vitral-forca))) 30%, rgb(200 205 220 / calc(0.016 * var(--vitral-forca))) 66%, rgb(200 205 220 / 0));
+}
