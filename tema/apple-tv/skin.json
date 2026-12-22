@@ -13,6 +13,8 @@
     { "MatchRegexString": "^Steam$", "TargetCss": "notificacoes.css" },
     { "MatchRegexString": "Notifications Menu$", "TargetCss": "notificacoes.css" },
     { "MatchRegexString": "^notificationtoasts_", "TargetCss": "notificacoes.css" },
+    { "MatchRegexString": "^Steam$", "TargetCss": "janelas.css" },
+    { "MatchRegexString": ".ModalDialogPopup", "TargetCss": "janelas.css" },
     { "MatchRegexString": ".*Big Picture.*", "TargetCss": "bigpicture.css" }
   ]
 }

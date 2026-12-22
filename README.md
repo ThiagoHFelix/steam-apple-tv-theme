@@ -44,6 +44,7 @@ Para instalar só o visual, sem os sons, acrescente `-SemSons`.
 | `tema/apple-tv/apple-tv.css` | Janela normal e menus |
 | `tema/apple-tv/amigos.css` | Lista de amigos e conversas |
 | `tema/apple-tv/notificacoes.css` | Sino e avisos no canto da tela |
+| `tema/apple-tv/janelas.css` | Configurações, propriedades, confirmações e avisos |
 | `tema/apple-tv/bigpicture.css` | Big Picture |
 | `tema/apple-tv/skin.json` | Dados do tema e janelas em que ele entra |
 | `sons/` | Sons do Big Picture |
