@@ -1,0 +1,511 @@
+/* Apple TV para Steam, v0.3.0
+   Os nomes de classe são gerados pela Steam e podem mudar em atualizações.
+   O nome original de cada um está no comentário do bloco. */
+
+:root {
+  --atv-bg: #15161a;
+  --atv-scene: radial-gradient(120% 75% at 62% -12%, #3b3f52 0%, #22242d 42%, #15161a 78%);
+  --atv-glass: rgba(44, 45, 52, .72);
+  --atv-menu: #26272d;
+  --atv-text: #f5f5f7;
+  --atv-muted: #a1a1a8;
+  --atv-radius: 14px;
+  --atv-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Fundo ---------- */
+
+/* Library Container, LibraryHome, AppDetailsRoot */
+._3xRRJfD2xy95i9NhJxLTp0,
+._3Sb2o_mQ30IDRh0C72QUUu,
+._3fp5y6tdU77MdrCQZt_aS9 {
+  background: transparent !important;
+}
+
+/* OuterFrame: um único fundo com luz suave no topo. Tudo por cima dele é transparente */
+._3mz8wQ6Q44B8P7pzPP4Iyw {
+  background: var(--atv-scene) var(--atv-bg) !important;
+}
+/* MainPanel, InitContainer, TopBar, URLBarReplacement, URLBar, BottomBar,
+   UpdatesContainer (Novidades) e a lista da esquerda (Container, GameListHomeAndSearch) */
+._3BFcmjAaMyP6GTPwc0VyWi,
+._2YwTwqFtU04JgwfzXSAcSV,
+._3Z7VQ1IMk4E3HsHvrkLNgo,
+.RGNMWtyj73_-WdhflrmuY ._2CmrnGY-Amtd83ScJkFvx2,
+._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K,
+._3vCzSrrXZzZjVJFZNg9SGu,
+._17uEBe5Ri8TMsnfELvs8-N,
+._3x1HklzyDs4TEjACrRO2tB,
+._2TKEazUUS3TlniZfpc8OOe {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* AppDetailsTransitionGroup e LibraryHome Container: a Steam pinta um degradê azulado por trás.
+   Eles repetem o fundo da janela, alinhado a ela: encostam na direita e começam 79 px abaixo do topo */
+._2Dd4T78PcCTUVgOtDGFY5j,
+._2gSXCB6PbOlMxslr8hm6dm,
+:has(> ._2AUVZlzQq67qe3yhLZsPPB) {
+  background: var(--atv-scene) right 0 top -79px / 100vw 100vh no-repeat var(--atv-bg) !important;
+}
+/* AppDetailsMain: linha fina no topo do conteúdo */
+._2Nq6ov7A1hGcHXVOXNt_OE {
+  border-top-color: transparent !important;
+}
+
+/* LibraryWindowDivider: continua arrastável, só fica discreto */
+._276E6ijBpjMA2_iTxNhhjc {
+  background-color: transparent !important;
+}
+._276E6ijBpjMA2_iTxNhhjc:hover {
+  background-color: rgba(255, 255, 255, .18) !important;
+}
+
+/* ---------- Lista da esquerda ---------- */
+
+/* Container: painel de vidro flutuante. Sem overflow hidden, para não cortar o painel do filtro */
+._9sPoVBFyE_vE87mnZJ5aB ._3x1HklzyDs4TEjACrRO2tB {
+  height: calc(100% - 16px);
+  margin: 8px 4px 8px 8px;
+  padding: 4px 2px 8px;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .085), rgba(255, 255, 255, .045)) !important;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .32) !important;
+}
+
+/* HomeBox (Página inicial) e CollectionsButton (grade): sem as caixas quadradas */
+._3AhYljPF4e4E8LaBt-FoY0,
+._2CEKFex6JMsAse2lqMMjUp {
+  border-radius: 10px;
+}
+._3AhYljPF4e4E8LaBt-FoY0 > *,
+._2CEKFex6JMsAse2lqMMjUp > * {
+  background: rgba(255, 255, 255, .09) !important;
+  border-color: transparent !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+._2CEKFex6JMsAse2lqMMjUp > * {
+  background: transparent !important;
+}
+._3AhYljPF4e4E8LaBt-FoY0 > *:hover,
+._2CEKFex6JMsAse2lqMMjUp > *:hover {
+  background: rgba(255, 255, 255, .15) !important;
+}
+
+/* SectionHeader (FAVORITOS etc.): Container > SectionHeaderContent.
+   DropOption e DropTarget ficam de fora para manter o aviso ao arrastar jogos */
+._2sYIghGVXJr6tsQVvcryy8:not(._3zHMJ5G47DFRWd_Mld_lU2) {
+  background: transparent !important;
+  border-radius: 8px;
+}
+._2sYIghGVXJr6tsQVvcryy8:not(._3zHMJ5G47DFRWd_Mld_lU2):hover {
+  background: rgba(255, 255, 255, .06) !important;
+}
+._2sYIghGVXJr6tsQVvcryy8.sXMOsx8OIRalBMxO9yFY5 {
+  background: rgba(255, 255, 255, .15) !important;
+  box-shadow: none;
+}
+._3cV3O8FnPQqpJO5kIMUlLX {
+  color: var(--atv-muted);
+}
+
+/* GameListEntry: a altura da linha é calculada pela Steam, então não muda aqui.
+   As cores de baixando, rodando e erro continuam as originais */
+._2-O4ZG0KrnSrzISHBKctFQ {
+  border-radius: 8px;
+}
+._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph {
+  color: var(--atv-muted);
+}
+._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj {
+  background-color: rgba(255, 255, 255, .09);
+  border-radius: 8px;
+}
+._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9,
+._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ {
+  background-color: rgba(255, 255, 255, .17);
+  box-shadow: none;
+}
+._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ:hover,
+._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj,
+._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9:hover {
+  background-color: rgba(255, 255, 255, .24) !important;
+}
+._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 :hover,
+._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ :hover {
+  background-color: transparent !important;
+}
+._3km84Vscc0uS91f0RN_30C,
+._3km84Vscc0uS91f0RN_30C._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj,
+._2sYIghGVXJr6tsQVvcryy8._1dcGFHhye9BeEOg7CkFNQG {
+  background-color: rgba(255, 255, 255, .13);
+  border-color: rgba(255, 255, 255, .28);
+}
+/* GameIcon */
+._2-O4ZG0KrnSrzISHBKctFQ .ga1hyw11cdBVodrCAidPF {
+  border-radius: 5px;
+}
+
+/* ---------- Busca e filtro ---------- */
+
+/* Bar > MenuHeader: "Jogos e Softwares" */
+._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC {
+  background-color: transparent;
+  border-color: transparent;
+  border-radius: 9px;
+  color: var(--atv-text);
+}
+._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC:hover {
+  background-color: rgba(255, 255, 255, .1);
+}
+
+/* Container: campo de busca em formato de pílula */
+._20QAC4WMXm8qFE8waUT5oo:not(._3qwXPrhpZYqVbJxrZDrvjy) {
+  background: rgba(255, 255, 255, .08) !important;
+  border-color: transparent;
+  border-radius: 16px;
+}
+._20QAC4WMXm8qFE8waUT5oo:focus-within {
+  outline: 1px solid rgba(255, 255, 255, .35);
+}
+
+/* AdvancedSearchContainer: botão que abre o filtro. Continua reto à direita quando aberto */
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU {
+  background-color: transparent;
+  border-radius: 16px;
+}
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU:not(._1Gjk27xaRIzt2zOSwOSP0N):hover {
+  background-color: rgba(255, 255, 255, .12);
+}
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU._31r1_h2SmzwQtP9ZLLyA0I {
+  background-color: var(--atv-menu);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* AdvancedSearchPane: painel do filtro, opaco para o texto ficar legível */
+.vCCmYvn9yQ_V8CpKupllU ._1dgAMymUAUYzUcZjUjOFm7 .Woh0kBQCmatzC1daBX9i6 {
+  background-color: var(--atv-menu) !important;
+  border-radius: var(--atv-radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
+}
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU ._1dgAMymUAUYzUcZjUjOFm7:before {
+  background-color: var(--atv-menu);
+}
+/* Active: filtro ligado. FilterTag: etiqueta do filtro no campo de busca */
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU ._2rILnoW6swWh4_9TDWWc31 {
+  background-color: var(--atv-text);
+  border-radius: 14px;
+  color: #111;
+}
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU ._2rILnoW6swWh4_9TDWWc31 svg {
+  color: #111;
+  fill: #111;
+}
+._172OFJhtx4Jt2ydY6-9IUm ._3gzh_NvTKey56JeHY7Q1WW:not(._2cpSBApqycTLpwhqkkTLNf):not(._14AvU_6vgC36GW48AJ2o6A) {
+  background-color: rgba(255, 255, 255, .2);
+  border-radius: 10px;
+}
+
+/* HeaderListFadeTop: sombra sob a busca, agora na cor do fundo */
+._20QAC4WMXm8qFE8waUT5oo ._2_ts8Ie0B4UnLKd-WZfTDK,
+._1ZS_xta5HMXzR8JgxDH6n7 ._2ryPgV3cJuO9ZNSR1ge1Ja {
+  background: none;
+}
+
+/* ---------- Títulos das fileiras ---------- */
+
+/* LibraryHomeSection > Header > Name */
+._1NCHRjqdjqGE3JbG4b0rLF ._1QOqxv1IVU4TSd_6unnCY0 ._1p4KV0LZCs0tnDlcOahdCN {
+  color: var(--atv-text);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Rule: a linha ao lado do título */
+._1NCHRjqdjqGE3JbG4b0rLF ._1QOqxv1IVU4TSd_6unnCY0 ._1MYMREA5xYFsdsMnorH64r {
+  background-color: transparent;
+}
+
+/* ---------- Capas ---------- */
+
+/* LibraryItemBox parada: rente ao fundo, sem borda nem sombra */
+.WYgDg9NyCcMIVuMyZ_NBC {
+  border: 0 !important;
+  outline: 1px solid transparent !important;
+  border-radius: var(--atv-radius) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  filter: brightness(.8) saturate(.88) !important;
+  transition: transform .38s var(--atv-ease), filter .38s var(--atv-ease),
+    box-shadow .38s var(--atv-ease), outline-color .38s var(--atv-ease) !important;
+}
+
+/* HoversEnabled + LibraryItemBox: ao passar o mouse, a capa se solta da tela */
+._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC:hover,
+._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC._2YsY_x7hLyKlUqjX9bhn0R {
+  transform: scale(1.07) !important;
+  filter: brightness(1.06) saturate(1.06) !important;
+  outline-color: rgba(255, 255, 255, .55) !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .6), 0 4px 10px rgba(0, 0, 0, .4) !important;
+  z-index: 12;
+}
+._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC:hover:active {
+  transform: scale(1.03) !important;
+  transition-duration: .08s !important;
+}
+
+/* LibraryItemBoxShine: vira um reflexo de vidro que só passa no destaque */
+.MyNb5dG3FsBnKdp8j_ntk {
+  width: 100%;
+  opacity: 0 !important;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .34) 48%, transparent 64%);
+  transform: translateX(-100%) !important;
+  transition: none !important;
+}
+._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC:hover .MyNb5dG3FsBnKdp8j_ntk {
+  opacity: 1 !important;
+  transform: translateX(100%) !important;
+  transition: transform .8s var(--atv-ease) !important;
+}
+
+/* LibraryItemBoxSubscript: a data (ou horas, nota etc.) da ordenação escolhida */
+._1LJqx_qFOC8199RBQO5kU8 {
+  display: none !important;
+}
+
+/* AppPortraitBanner: "NOVO". ComingSoonBanner fica como está */
+.N8aJrSpxQ6II4CY_aFdYI:not(.QTJZotuAt67vK7Sa2Wjus) {
+  background-color: var(--atv-text);
+  border-radius: 0 0 9px 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+  color: #111;
+}
+
+/* ShowcaseGrid: mural. O espaço de 16x24 px faz parte da conta de rolagem da Steam,
+   então ele não muda: cada capa é que cresce 4x12 px dentro dele e sobram 12 px */
+.V7RuDNUxhxoBRaiGWbk3B ._3DJLGrqzoQ5vMDI_4VG502 {
+  justify-content: center;
+}
+._3DJLGrqzoQ5vMDI_4VG502 .WYgDg9NyCcMIVuMyZ_NBC {
+  width: calc(100% + 4px);
+  height: calc(100% + 12px);
+  margin: -6px -2px;
+  border-radius: 10px !important;
+}
+._3DJLGrqzoQ5vMDI_4VG502 ._2IYf7aM4eYQ2Oh-ntmzHbm {
+  object-fit: cover;
+}
+/* Draggable e o que houver entre ele e a grade: cada um é uma camada própria (perspective,
+   will-change). A da capa em destaque sobe, senão as vizinhas à direita e abaixo a cobrem */
+._3DJLGrqzoQ5vMDI_4VG502 *:has(.WYgDg9NyCcMIVuMyZ_NBC:hover) {
+  z-index: 20 !important;
+}
+._3DJLGrqzoQ5vMDI_4VG502 ._1pwP4eeP1zQD7PEgmsep0W {
+  position: relative;
+}
+/* Uma capa em destaque: as vizinhas escurecem */
+._3DJLGrqzoQ5vMDI_4VG502:has(.WYgDg9NyCcMIVuMyZ_NBC:hover) .WYgDg9NyCcMIVuMyZ_NBC:not(:hover) {
+  filter: brightness(.62) saturate(.8) !important;
+}
+._3DJLGrqzoQ5vMDI_4VG502._3DJLGrqzoQ5vMDI_4VG502 .WYgDg9NyCcMIVuMyZ_NBC:hover {
+  transform: scale(1.12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, .7), 0 6px 14px rgba(0, 0, 0, .45) !important;
+}
+
+/* ScrollToTopButton: "Ir para o topo" */
+._1J21tLst5SEhBPkVRT53UV {
+  color: var(--atv-text);
+}
+._1J21tLst5SEhBPkVRT53UV div {
+  background: rgba(70, 72, 82, .82);
+  border-radius: 12px 12px 0 0;
+  text-transform: none;
+}
+
+/* ---------- Página do jogo ---------- */
+
+/* TopCapsule > ImgContainer: a arte se funde ao fundo */
+.NZMJ6g2iVnFsOOp-lDmIP {
+  background-color: transparent;
+}
+.NZMJ6g2iVnFsOOp-lDmIP .QlR9EFwTdUNm_J5vx54_Z {
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+
+/* PlayBar normal e fixa no topo (StickyHeader) */
+._3fLo166MlaNqP8r8tTyRz {
+  background: transparent !important;
+}
+._39RheXihcN6H2k2muQTjkI ._3fLo166MlaNqP8r8tTyRz {
+  background: var(--atv-glass) !important;
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+
+/* PlayButton: formato de pílula em todos os estados */
+._3ydigb6zZAjJ0JCDgHwSYA {
+  border-radius: 999px !important;
+}
+/* Com o seletor de streaming ao lado, os dois formam uma pílula só */
+._1hhB2Wf7iExA15zh_lDQ_y ._3ydigb6zZAjJ0JCDgHwSYA:first-child {
+  border-radius: 999px 0 0 999px !important;
+}
+/* PlayButton Green > ButtonChild: só o "Jogar" fica branco */
+._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX,
+:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
+  background: var(--atv-text) !important;
+  color: #111 !important;
+}
+._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
+  filter: brightness(1.08);
+}
+._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX svg {
+  color: #111 !important;
+  fill: #111 !important;
+}
+/* ButtonChild azul: "Instalar", "Atualizar" etc. ficam brancos também. Disabled não muda */
+:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX,
+:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
+  background: var(--atv-text) !important;
+  color: #111 !important;
+}
+:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX :is(svg, ._33cnXIqTRgRr49_FNXIHj6) {
+  color: #111 !important;
+}
+/* Botões de ícone à direita: configurações, controle, informações, favorito */
+._3qDWQGB0rtwM3qpXTb11Q- {
+  border-radius: 50%;
+}
+/* PartnerEventLargeImage_Container: cartões de notícia. PartnerEventFeatured: "Destaque" */
+.LibriMVXcLl1HB60ZUp78,
+._1HZy7BvOZuPT8feUwadL4W,
+._3QRf-tp5VddAF00vWY5Gn8 {
+  background: rgba(255, 255, 255, .06) !important;
+  border-radius: var(--atv-radius);
+  overflow: hidden;
+}
+.LibriMVXcLl1HB60ZUp78:hover,
+._1HZy7BvOZuPT8feUwadL4W:hover,
+._3QRf-tp5VddAF00vWY5Gn8:hover {
+  background: rgba(255, 255, 255, .11) !important;
+}
+._3QRf-tp5VddAF00vWY5Gn8 {
+  border-image: none;
+}
+.UVeN0kaD3zv1feMj_mMw5._3xi-HLpFVHaakihoqhQ_6C {
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-image: none;
+}
+.UVeN0kaD3zv1feMj_mMw5 ._1WdC0YUP8FT0dYWZ-QIVZL {
+  background: rgba(255, 255, 255, .12);
+}
+/* ButtonText */
+._3ydigb6zZAjJ0JCDgHwSYA ._33cnXIqTRgRr49_FNXIHj6 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+._3cI5TXsFX3bvpR-7EBOtxq ._33cnXIqTRgRr49_FNXIHj6 {
+  color: #111 !important;
+}
+
+/* AppDetailsSectionContainer + RightColumnSection, e Highlight: cartões de vidro */
+._31ptFGGMZrSQc5BCX1e5lm._3KfxIwlXEvum7FCD_AM2_t {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-image: none;
+  border-radius: var(--atv-radius);
+  overflow: hidden;
+}
+._38t1mljBjmJfqjpVzMT1CG {
+  background: rgba(255, 255, 255, .08);
+  border-radius: 12px;
+  box-shadow: none;
+}
+/* LinksSection > InnerContainer: Página da loja, DLC, Central da Comunidade... */
+._3-V8vjmrwuJM6Ws3tsjFJj ._1Ak5Eixho9KoGUXjyp1zKD {
+  background: rgba(255, 255, 255, .06);
+  border-radius: 12px;
+}
+._2NqVq4PVcmWt9enYtvzRf- {
+  background-color: rgba(255, 255, 255, .1);
+  border-radius: 999px;
+}
+._2NqVq4PVcmWt9enYtvzRf-:hover {
+  background-color: rgba(255, 255, 255, .2);
+}
+
+/* ---------- Menus ---------- */
+
+/* SuperNav: Loja, Biblioteca e Comunidade em uma barra só. SuperNavMenu: cada aba */
+._2D64jIEK7wpUR_NlObDW76 {
+  width: auto;
+  flex-grow: 0;
+  padding: 0 3px 0 8px;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 999px;
+}
+._7AlhCx3XGzBeIrQaCneUD,
+._7AlhCx3XGzBeIrQaCneUD:first-child,
+._7AlhCx3XGzBeIrQaCneUD:last-child {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+}
+._7AlhCx3XGzBeIrQaCneUD:hover {
+  background: rgba(255, 255, 255, .1);
+}
+/* Selected: aba atual em branco, sem o traço embaixo */
+._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) {
+  background: var(--atv-text);
+}
+._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ {
+  color: #111;
+  text-shadow: none;
+}
+._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ::after {
+  display: none;
+}
+
+/* contextMenu, contextMenuItem. Opaco: são janelas próprias, sem nada atrás para desfocar */
+._2LigNhjmULtkRCXW5237ai {
+  background: var(--atv-menu) !important;
+}
+._34o03-8cUc3fQX1u650c0L {
+  background: transparent;
+  color: var(--atv-text);
+}
+._34o03-8cUc3fQX1u650c0L:hover:not(.disabled) {
+  background: rgba(255, 255, 255, .14);
+}
+
+/* ---------- Barras de rolagem ---------- */
+
+._3xRRJfD2xy95i9NhJxLTp0 *::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, .22);
+  border-radius: 999px;
+}
+
+/* ---------- Menos movimento, se o Windows pedir ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .WYgDg9NyCcMIVuMyZ_NBC,
+  ._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC:hover .MyNb5dG3FsBnKdp8j_ntk {
+    transition: none !important;
+  }
+  ._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC:hover,
+  ._3DJLGrqzoQ5vMDI_4VG502._3DJLGrqzoQ5vMDI_4VG502 .WYgDg9NyCcMIVuMyZ_NBC:hover {
+    transform: none !important;
+  }
+}

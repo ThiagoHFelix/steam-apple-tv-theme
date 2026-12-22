@@ -1,0 +1,150 @@
+/* Apple TV para Steam, v0.3.0: Big Picture
+   O destaque segue o controle (.gpfocus), não só o mouse. */
+
+:root {
+  --atv-bg: #15161a;
+  --atv-scene: radial-gradient(120% 75% at 62% -12%, #3b3f52 0%, #22242d 42%, #15161a 78%);
+  --atv-menu: #26272d;
+  --atv-text: #f5f5f7;
+  --atv-radius: 14px;
+  --atv-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Fundo ---------- */
+
+/* GamepadLibrary e BasicHome */
+.ZBBhezbBR4VJYysmVhF3_,
+._3LYP1SIxyoky-yW9Ug_1fq.b084mAvY8rgVMr3H04g9g {
+  background: var(--atv-scene) var(--atv-bg) !important;
+}
+/* QuickAccessMenu: menu rápido */
+.V0cr-SAnDhzAWmPZdrJQJ {
+  background: var(--atv-bg);
+}
+
+/* ---------- Capas ---------- */
+
+/* LibraryItemBox parada: rente ao fundo. overflow continua visível, como a Steam usa aqui */
+.BasicUI .WYgDg9NyCcMIVuMyZ_NBC {
+  border-radius: var(--atv-radius) !important;
+  outline: 2px solid transparent;
+  box-shadow: none;
+  filter: brightness(.72) saturate(.85);
+  transition: transform .32s var(--atv-ease), filter .32s var(--atv-ease),
+    box-shadow .32s var(--atv-ease), outline-color .32s var(--atv-ease);
+}
+/* PortraitImage e o reflexo (::after) acompanham os cantos */
+.BasicUI .WYgDg9NyCcMIVuMyZ_NBC ._2IYf7aM4eYQ2Oh-ntmzHbm,
+.BasicUI .WYgDg9NyCcMIVuMyZ_NBC img,
+.BasicUI .WYgDg9NyCcMIVuMyZ_NBC::after {
+  border-radius: var(--atv-radius) !important;
+}
+/* Selecionada pelo controle: se solta da tela */
+.BasicUI .WYgDg9NyCcMIVuMyZ_NBC.gpfocus,
+.BasicUI .WYgDg9NyCcMIVuMyZ_NBC.Focusable:focus {
+  transform: scale(1.08) !important;
+  filter: brightness(1.05) saturate(1.05);
+  outline-color: rgba(255, 255, 255, .8);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, .7), 0 6px 14px rgba(0, 0, 0, .45);
+  z-index: 12;
+}
+/* LibraryItemBoxSubscript: data ou outro dado da ordenação */
+._1LJqx_qFOC8199RBQO5kU8 {
+  display: none !important;
+}
+/* AppPortraitBanner: "NOVO" */
+.N8aJrSpxQ6II4CY_aFdYI:not(.QTJZotuAt67vK7Sa2Wjus) {
+  background-color: var(--atv-text);
+  border-radius: 9px;
+  color: #111;
+}
+
+/* ---------- Abas da biblioteca ---------- */
+
+/* Tab e Tab Selected */
+._3eEbSktrstBdLk0dVpnKVI {
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+._3eEbSktrstBdLk0dVpnKVI._3Gp1bACHx__POxmy6Gd3kG,
+._3eEbSktrstBdLk0dVpnKVI._3Gp1bACHx__POxmy6Gd3kG:hover {
+  background-color: var(--atv-text);
+  color: #111;
+}
+
+/* ---------- Página do jogo ---------- */
+
+/* AppDetailsRoot */
+.BasicUI ._3fp5y6tdU77MdrCQZt_aS9 {
+  background: var(--atv-bg);
+}
+/* TopCapsule > ImgContainer: a arte se funde ao fundo */
+.BasicUI .NZMJ6g2iVnFsOOp-lDmIP {
+  background: transparent !important;
+}
+.NZMJ6g2iVnFsOOp-lDmIP .QlR9EFwTdUNm_J5vx54_Z {
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+/* PlayBar */
+.BasicUI ._3fLo166MlaNqP8r8tTyRz {
+  background: transparent;
+}
+/* PlayButton em pílula; o verde "Jogar" fica branco */
+.BasicUI ._3ydigb6zZAjJ0JCDgHwSYA {
+  border-radius: 999px;
+  overflow: hidden;
+}
+.BasicUI ._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX {
+  background: rgba(245, 245, 247, .82) !important;
+  color: #111 !important;
+}
+.BasicUI ._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX:focus {
+  background: #fff !important;
+}
+.BasicUI ._3cI5TXsFX3bvpR-7EBOtxq:focus-within {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .45), 0 14px 30px rgba(0, 0, 0, .5);
+}
+.BasicUI ._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX svg {
+  color: #111 !important;
+  fill: #111 !important;
+}
+.BasicUI ._3cI5TXsFX3bvpR-7EBOtxq ._33cnXIqTRgRr49_FNXIHj6 {
+  color: #111 !important;
+}
+/* ButtonChild azul: "Instalar" etc. */
+.BasicUI :not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX {
+  background: rgba(245, 245, 247, .82) !important;
+  color: #111 !important;
+}
+.BasicUI :not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:focus {
+  background: #fff !important;
+}
+.BasicUI :not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX :is(svg, ._33cnXIqTRgRr49_FNXIHj6) {
+  color: #111 !important;
+}
+/* AppActionButton: configurações, controle, favorito */
+.BasicUI .QsZdWtHTlIK9KIKbscNTt,
+.BasicUI ._3qDWQGB0rtwM3qpXTb11Q- {
+  border-radius: 999px;
+}
+/* RightColumnSection e Highlight: cartões */
+.BasicUI ._31ptFGGMZrSQc5BCX1e5lm._3KfxIwlXEvum7FCD_AM2_t,
+.BasicUI ._38t1mljBjmJfqjpVzMT1CG {
+  background: rgba(255, 255, 255, .07);
+  border-radius: var(--atv-radius);
+}
+
+/* ---------- Menos movimento, se o Windows pedir ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .BasicUI .WYgDg9NyCcMIVuMyZ_NBC {
+    transition: none;
+  }
+  .BasicUI .WYgDg9NyCcMIVuMyZ_NBC.gpfocus,
+  .BasicUI .WYgDg9NyCcMIVuMyZ_NBC.Focusable:focus {
+    transform: none !important;
+  }
+}

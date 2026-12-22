@@ -1,0 +1,15 @@
+{
+  "name": "Apple TV",
+  "author": "ThiagoHFelix",
+  "description": "Tema escuro inspirado no aplicativo Apple TV: capas integradas ao fundo que se destacam ao passar o mouse.",
+  "version": "0.3.0",
+  "tags": ["Dark", "Minimal"],
+  "UseDefaultPatches": false,
+  "Patches": [
+    { "MatchRegexString": "^Steam$", "TargetCss": "apple-tv.css" },
+    { "MatchRegexString": "Menu$", "TargetCss": "apple-tv.css" },
+    { "MatchRegexString": "Supernav$", "TargetCss": "apple-tv.css" },
+    { "MatchRegexString": ".*Big Picture.*", "TargetCss": "bigpicture.css" },
+    { "MatchRegexString": "^QuickAccess_.*", "TargetCss": "bigpicture.css" }
+  ]
+}
