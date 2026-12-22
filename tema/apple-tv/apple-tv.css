@@ -455,6 +455,292 @@
   background-color: rgba(255, 255, 255, .2);
 }
 
+/* ---------- Página do jogo: detalhes ---------- */
+
+/* PlayBarLabel, PlayBarDetailLabel, LastPlayedInfo: "ÚLTIMA SESSÃO" e os valores ao lado do Jogar */
+._34lrt5-Fc3usZU6trA1P0- {
+  color: var(--atv-text) !important;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+._2TYVGoD27ZMfjRirKQNLfk,
+._3pS8kMrtScuY1Qf-W8tmRV ._1nfJNsQjTOXSQQyFahGnRi {
+  color: var(--atv-muted) !important;
+}
+/* GameStat, CloudIconSVG, AchievementSVG, Playtime: ícones */
+._1kiZKVbDe-9Ikootk57kpA {
+  border-radius: 10px;
+}
+._1kiZKVbDe-9Ikootk57kpA :is(.MbTRimZpGCATmn39ae8RT, .k-QNT9kzOEOvG0U_kGmwr),
+._1aKegVl9_lSdNAyWYZQlr9 :is(._1GZdosVXnfrf69yU8DWASl, ._1UXbBdCvbg9tyZhc4owO4W) svg {
+  color: rgba(255, 255, 255, .7);
+}
+/* DetailsProgressContainer, DetailsProgressBar, PortraitBar: barras de progresso */
+._25YVDTaClw6Y2COPsU0UaV {
+  background-color: rgba(255, 255, 255, .16) !important;
+  border-radius: 999px !important;
+}
+._25YVDTaClw6Y2COPsU0UaV :is(._1FnTqlsi2_-TJf1d5apoS6, .YWYPgSU8yPU8RyknVtCY3) {
+  background-color: var(--atv-text) !important;
+  border-radius: 999px !important;
+}
+._25YVDTaClw6Y2COPsU0UaV._16orP4-o053UqiV86mSNVj ._1FnTqlsi2_-TJf1d5apoS6 {
+  background-color: rgba(255, 255, 255, .45) !important;
+}
+
+/* AppGameInfoContainer: painel que abre no botão "i". GameInfoShadow */
+._25oBZpa3dUcMw8QAsa2u67 {
+  background-color: rgba(255, 255, 255, .05) !important;
+}
+._25oBZpa3dUcMw8QAsa2u67 ._1FXWy2UilVZIppT-PetDWw {
+  background-color: rgba(0, 0, 0, .3);
+  border-radius: var(--atv-radius);
+}
+/* BoxArt, GameDescription, Label, Name */
+._37mmOlZM_8n5yJAG5CHiW7 ._3JzkHhrsBKThuVrwsu3Q7T img {
+  border-radius: 12px;
+}
+._37mmOlZM_8n5yJAG5CHiW7 ._3GkV1NVDKuXYTLyRt2Uirz {
+  color: var(--atv-text);
+}
+._37mmOlZM_8n5yJAG5CHiW7 ._1vYL2q-91QLy-FBzntE7E5 {
+  color: var(--atv-muted);
+}
+/* ZoomInButton: lupa da capa. DeckVerifiedInfo: compatibilidade com o Steam Deck */
+._2mMT5wI35EZKZ_XeO7BfPu {
+  border-radius: 50%;
+}
+.IIJeieZ-ZPRfIULY7uSDG {
+  background: rgba(255, 255, 255, .07) !important;
+  border-radius: 12px;
+}
+
+/* RatingContainer, OptionsContainer, ReviewContainer: "Você recomenda este jogo?" */
+._2SAb6geDpe6toA1GaP0GjH,
+.lNPFwADeWOcU-YOPlwMzV,
+._3LE-6w1ItIAB4CKJFCa3Od {
+  background-color: rgba(255, 255, 255, .06) !important;
+  border-radius: var(--atv-radius);
+}
+._2SAb6geDpe6toA1GaP0GjH ._2aeAnRfwltWfd9Hb9M_1uE .qX4kNo6O0M-mYntdErKSJ,
+._27mfPohuGzwxwaotA5Pk9 {
+  color: var(--atv-text);
+}
+/* ReviewThumbButton, CompactThumbButton, OptionButton. Selected em branco */
+._1kCN0pAntrcGCSmcc-vYdk,
+._35_OgqfHHZfSzTYfv367K6,
+.lNPFwADeWOcU-YOPlwMzV ._2gJ9F_Ox8xa-jD-JD0eNrB {
+  background: rgba(255, 255, 255, .14) !important;
+  border-radius: 999px;
+  color: var(--atv-text) !important;
+}
+._1kCN0pAntrcGCSmcc-vYdk:hover,
+._35_OgqfHHZfSzTYfv367K6:hover,
+.lNPFwADeWOcU-YOPlwMzV ._2gJ9F_Ox8xa-jD-JD0eNrB:hover {
+  background: rgba(255, 255, 255, .26) !important;
+}
+._1kCN0pAntrcGCSmcc-vYdk.Z3L6KGVxi4ZjGUzbYUjBC {
+  background: var(--atv-text) !important;
+  color: #111 !important;
+}
+/* ReviewTextArea */
+._392iEmqj65Eac9ealm4Pmi {
+  background: rgba(255, 255, 255, .08) !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  border-radius: 12px;
+  color: var(--atv-text);
+}
+
+/* AppActivityDate e Rule: data e linha da atividade */
+.S2Fu9HxHCA5MaCLGrN2ib ._19LfMT7PFWg2xHOqNjR99q {
+  color: var(--atv-muted);
+  font-weight: 600;
+}
+.S2Fu9HxHCA5MaCLGrN2ib ._19LfMT7PFWg2xHOqNjR99q ._3pcPRPvuGH7hEM33zLknZO {
+  background: rgba(255, 255, 255, .1);
+}
+/* EventBody, EventBodyDivider, EventHeadline: conquistas, capturas e textos dos amigos */
+.UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
+  background: rgba(255, 255, 255, .06) !important;
+}
+.UVeN0kaD3zv1feMj_mMw5 .NaIUAhNNISCMZymTaSPtz {
+  background: rgba(255, 255, 255, .1);
+}
+.UVeN0kaD3zv1feMj_mMw5 .QCKBqF2k_sRLcXJ5qQIEl {
+  color: var(--atv-muted);
+}
+/* LeftSideMajorUpdateBar: faixa azul das grandes atualizações */
+._3oMUSjOFNB0E9LWcL2sE7 {
+  background: linear-gradient(90deg, transparent 18px, var(--atv-text) 18px 22px);
+}
+/* ActivityCommentThread, MakeCommentsVisible, MaximizeButton: comentários */
+._39nnaT_CLE0m_WXVIrAwaG {
+  background: rgba(255, 255, 255, .05);
+  border-radius: 12px;
+}
+._39nnaT_CLE0m_WXVIrAwaG .FPxfNOUIyMTxA5iyxVWGX,
+.EhWKRN0QCGwfB7zcx7DwQ ._2ox3wM56Ewt8IfxzNUE3Lv {
+  background: rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  color: var(--atv-text);
+}
+._39nnaT_CLE0m_WXVIrAwaG .FPxfNOUIyMTxA5iyxVWGX:hover,
+.EhWKRN0QCGwfB7zcx7DwQ ._2ox3wM56Ewt8IfxzNUE3Lv:hover {
+  background: rgba(255, 255, 255, .2);
+}
+._39nnaT_CLE0m_WXVIrAwaG ._515RL2DZmyqkYq3yOP_m7 {
+  color: var(--atv-text);
+}
+._39nnaT_CLE0m_WXVIrAwaG ._515RL2DZmyqkYq3yOP_m7 ._25wbocZtxiwZhUeWpm1pWF ._2310BE4LDI9G7LhkIKV0xI {
+  color: var(--atv-muted);
+}
+/* CommentButton, Reactions, LikeButton: curtir, comentar e reagir */
+._1yWgPveQ73QeYCdLcs6oFQ ._3i62HEXIhsNTd5-Z4uL3K,
+._1yWgPveQ73QeYCdLcs6oFQ ._35yrbgVC5TQttl8IPVlKQB,
+._161IKq84RwQO4abJSCqv7q {
+  border-radius: 999px !important;
+}
+/* FetchMoreContainer: "Carregar mais". ViewLastNews: "Ver últimas notícias" */
+._3yTl3RiWfo-Itg-xp967wP ._39ZurKJQex6v69aXzvc_nj {
+  background-color: rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  color: var(--atv-text);
+}
+._3yTl3RiWfo-Itg-xp967wP ._39ZurKJQex6v69aXzvc_nj:hover {
+  background-color: rgba(255, 255, 255, .2);
+}
+._1EC1xjjUGqI7fqX6PVzJA3 {
+  border-radius: 999px;
+  color: var(--atv-muted);
+}
+._1EC1xjjUGqI7fqX6PVzJA3:hover {
+  background-color: rgba(255, 255, 255, .14);
+}
+/* NoActivity e Loading */
+:is(._2-kDc3UDR-GN6V1lBpSupb, ._3UShzJcf4CyVupLSI3kqfD) {
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: var(--atv-radius);
+  color: var(--atv-muted);
+}
+/* PostTextEntryArea, EmoticonButton e PostButton: "Diga algo sobre o jogo" */
+._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X {
+  background: rgba(255, 255, 255, .08) !important;
+  box-shadow: none !important;
+  color: var(--atv-text);
+}
+._3x31AgESSlUqX3D4MTHv2m ._37e7DrDNmf1FmsMGA5y0A0 :is(.bACIuqv-b_9TztCczFK19, ._2JSyABqFEh-v_dwaTnBydR) {
+  background: rgba(255, 255, 255, .12) !important;
+}
+._3x31AgESSlUqX3D4MTHv2m ._37e7DrDNmf1FmsMGA5y0A0 .bACIuqv-b_9TztCczFK19:hover {
+  background: rgba(255, 255, 255, .24) !important;
+}
+._3x31AgESSlUqX3D4MTHv2m ._37e7DrDNmf1FmsMGA5y0A0 ._2JSyABqFEh-v_dwaTnBydR.bGfjajFo4DI-ULSQxw1KY {
+  background: var(--atv-text) !important;
+}
+._3x31AgESSlUqX3D4MTHv2m ._37e7DrDNmf1FmsMGA5y0A0 ._2JSyABqFEh-v_dwaTnBydR.bGfjajFo4DI-ULSQxw1KY ._3jvEkfXhmZjvEbkpEv5EsH {
+  color: #111;
+}
+
+/* Coluna direita. SubsectionHeader, AvatarAndLabel, PlaytimeSection: amigos que jogam */
+._39bm0CkBxBjJsnPpAzoZlv .nTb1NqsRSnwl0UTOYn_JA {
+  color: var(--atv-muted);
+}
+._1GCZAht_W2I3Elndk5cU0- {
+  border-radius: 10px;
+}
+._1GCZAht_W2I3Elndk5cU0-:hover {
+  background-color: rgba(255, 255, 255, .12);
+}
+._1GCZAht_W2I3Elndk5cU0- ._1xGH4bGLz6sI7erzB8VWff {
+  color: var(--atv-muted) !important;
+}
+._1s3b90MDEzWiXAzyEg4vu2 {
+  background: rgba(255, 255, 255, .06);
+}
+._1s3b90MDEzWiXAzyEg4vu2 ._28NsonuduTy4g7L-pE1ocN {
+  color: var(--atv-muted);
+}
+._1s3b90MDEzWiXAzyEg4vu2 ._28NsonuduTy4g7L-pE1ocN .KiUMH-qZUhdrtWF93sxVo {
+  color: var(--atv-text);
+}
+/* SingleAchievementProgressBar, AchievementProgress: progresso das conquistas */
+._1OIatPEED_bSmd_CNyMv7C {
+  background-color: rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+._1OIatPEED_bSmd_CNyMv7C ._3Rm36_oeAhvIg6ZYP9l1Jj {
+  background-color: var(--atv-text);
+}
+._3dGOJTL8GRXpyosK3ooTdO .zpBMRpPhaI6jqMh9-UQAi {
+  color: var(--atv-muted);
+}
+/* Thumbnail: capturas de tela. InstructionText, NoneTaken, NoRecent */
+._2_TE0KLOU7kWWxa9LS7iXA ._2B8NkDc3EmF3XM6hl1qpQ8 {
+  background-color: transparent;
+  border-radius: 10px;
+  overflow: hidden;
+}
+._2_TE0KLOU7kWWxa9LS7iXA :is(._2QCkjbh7DpjfulLt-gMSxB, ._2_WwnsAHFIrNtqmPP5HSYz, ._1XRnApz7l5qm2BkR5hzzvS) {
+  color: var(--atv-muted);
+}
+/* DLCSection > InnerContainer, DLCArt, Gloss: DLC */
+._2ycfNEAjDWvJwI6a-Wef4Q ._1dnSK2Mfg0BLZEr7qHSm_m {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .07);
+  border-image: none;
+  border-radius: var(--atv-radius);
+}
+._2bF7XkQZA1M7jTj6txLFp- {
+  border-radius: 10px;
+  overflow: hidden;
+}
+._2bF7XkQZA1M7jTj6txLFp- .HAvWsE0-ycDj77SdyLXE- {
+  background: none;
+}
+/* SpotlightDLC: aviso roxo de DLC. GotItMessage */
+.ut0YcLYGAoSTz2Dnjw9U1,
+._1dq9vBNujFmK1CJvR7nWhX {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .12);
+  border-image: none;
+  border-radius: 12px;
+}
+.ut0YcLYGAoSTz2Dnjw9U1:hover,
+._1dq9vBNujFmK1CJvR7nWhX:hover {
+  background: rgba(255, 255, 255, .18);
+}
+/* WorkshopSubCountFooter, WorkshopItem, FeaturedItem: Oficina Steam */
+._2PfKaNON59JOghsxPPjc0t ._3CjORFwzxfq-db-nt23JTu {
+  background-color: rgba(255, 255, 255, .06);
+  border-radius: 10px;
+}
+._24o0BfHEhe2j1W_TA4IJo9 {
+  background: rgba(255, 255, 255, .06) !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+._24o0BfHEhe2j1W_TA4IJo9 ._2KEhzb49sK6-JC-_xqbhIK :is(._2FIU6NyTwuUOLHelTdOwx_, ._1DAY6gv1MeZjwxNkDQy_Zb) {
+  color: var(--atv-muted);
+}
+._1W34WpqfvufNgueNdZozwC ._3DyemX0QGhW2mipZQwVfnS ._1jkfJdGTyndLlXdB9WkfL3 {
+  color: var(--atv-text);
+}
+/* ItemActionButton e VisitButton */
+._1W34WpqfvufNgueNdZozwC .qAIK8FN-klfB_C6klw2R7 {
+  background: var(--atv-text);
+  border-radius: 999px;
+}
+._1W34WpqfvufNgueNdZozwC .qAIK8FN-klfB_C6klw2R7 ._1dEbu0C0zFAzFYAP2K3d9z {
+  color: #111;
+}
+._1GHKpND6jEdTV1vZBE2Q6L .AQr83kgA1rrqU-saL_WRI {
+  background-color: rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  color: var(--atv-text);
+}
+
 /* ---------- Menus ---------- */
 
 /* SuperNav: Loja, Biblioteca e Comunidade em uma barra só. SuperNavMenu: cada aba */
