@@ -1,0 +1,138 @@
+/* Vitral para Steam: tela de login e escolha de conta
+   Carregado só na janela de login, que o skin.json reconhece pelo título em cada idioma.
+   Tudo começa pela moldura da janela. Os nomes de classe são gerados; o comentário diz o que é
+   cada um. O QR Code e a tela de atualização ficam como a Steam desenha. */
+
+:root {
+  --vitral-login-bg: #26272b;
+  --vitral-login-text: #f5f5f7;
+  --vitral-login-muted: #c0c0c7;
+  --vitral-login-glass: rgba(255, 255, 255, .08);
+  --vitral-login-hover: rgba(255, 255, 255, .14);
+  --vitral-login-line: rgba(255, 255, 255, .12);
+  --vitral-login-error: #ff6961;
+}
+
+/* ---------- Fundo ---------- */
+
+/* Moldura da janela. A imagem quadriculada vem logo antes dela e só fica invisível, sem sair da
+   página, porque a Steam espera a imagem carregar para mostrar a janela */
+.VZ6x_grhNkIYJG__jEEyp.DesktopUI {
+  background: var(--vitral-login-bg);
+  border-color: var(--vitral-login-line);
+  box-shadow: none;
+}
+img:has(+ .VZ6x_grhNkIYJG__jEEyp.DesktopUI) { visibility: hidden; }
+/* Áreas do formulário, que têm degradê próprio */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw :is(.TvElg4VsyN1GxOEpTVQc1, .yJskfS6UJMuhCvWheUjae) { background: transparent !important; }
+
+/* ---------- Entrar ---------- */
+
+/* Rótulos dos campos */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._3b5iWfynCg_r6hD9d08oXV {
+  color: var(--vitral-login-muted) !important;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Rótulo sobre o QR Code */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw .K_2Ai5_jvZtY4oUCBDwQR ._2EGclwCQC0ib8xDSUC_hHh {
+  color: var(--vitral-login-muted);
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Campos de conta e senha */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._12BVjL3eO97hYIP0GX9FM4 {
+  background-color: var(--vitral-login-glass);
+  border: 1px solid var(--vitral-login-line);
+  border-radius: 10px;
+  color: var(--vitral-login-text);
+}
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._12BVjL3eO97hYIP0GX9FM4:hover { background-color: var(--vitral-login-hover); }
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._12BVjL3eO97hYIP0GX9FM4:focus { border-color: rgba(255, 255, 255, .6); }
+/* Campo com erro */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._12BVjL3eO97hYIP0GX9FM4._3fknRtD-7H3DjZylCHp5Vk { border-color: var(--vitral-login-error); }
+
+/* Lembrar-me: a caixa e o texto */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._2yqO16VrJmXTQtsz8EQTY9 {
+  background-color: var(--vitral-login-hover);
+  border-radius: 5px;
+}
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._1zuuucB7YqhY_RMCWAJp6G:hover ._2yqO16VrJmXTQtsz8EQTY9 { background-color: rgba(255, 255, 255, .24); }
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._2yqO16VrJmXTQtsz8EQTY9:focus { outline-color: rgba(255, 255, 255, .6); }
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._1zuuucB7YqhY_RMCWAJp6G ._2cCWZqqqazcW4NU2qo0MR9 { color: var(--vitral-login-muted); }
+
+/* Iniciar sessão */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._3r0A-NOc7ara3PHSF3Irh {
+  background: var(--vitral-login-text);
+  border-radius: 999px;
+  color: #111;
+  font-weight: 600;
+}
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._3r0A-NOc7ara3PHSF3Irh:is(:hover, :active) { background: #fff; }
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._3r0A-NOc7ara3PHSF3Irh:focus-visible { outline: 2px solid rgba(255, 255, 255, .6); outline-offset: 2px; }
+/* Enquanto carrega, o texto some e aparece o círculo, que é branco por padrão */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._3r0A-NOc7ara3PHSF3Irh._3MgO_F_9ZP02EzKnnt1nv6 {
+  background: var(--vitral-login-hover);
+  color: transparent;
+}
+/* Sair da Steam, ficar offline e tentar de novo */
+.VZ6x_grhNkIYJG__jEEyp :is(._3a20KLIkla_4hh7nOwjF0s, .LlCy5xHhJOBsK0dwvwFiZ, ._3_ywpZx7p0NUA6i6aDRhG0) {
+  background: var(--vitral-login-hover) !important;
+  border-radius: 999px !important;
+  color: var(--vitral-login-text) !important;
+}
+.VZ6x_grhNkIYJG__jEEyp :is(._3a20KLIkla_4hh7nOwjF0s, .LlCy5xHhJOBsK0dwvwFiZ, ._3_ywpZx7p0NUA6i6aDRhG0):hover { background: rgba(255, 255, 255, .24) !important; }
+
+/* Mensagem de erro */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw ._3QfTGN2Nik8ZpRND4qHypV { color: var(--vitral-login-error); }
+
+/* ---------- Código do Steam Guard ---------- */
+
+/* Os quadradinhos do código */
+.VZ6x_grhNkIYJG__jEEyp ._1gzkmmy_XA39rp9MtxJfZJ {
+  gap: 10px;
+  background-color: transparent;
+}
+.VZ6x_grhNkIYJG__jEEyp ._1gzkmmy_XA39rp9MtxJfZJ ._3xcXqLVteTNHmk-gh9W65d {
+  height: 48px;
+  background: var(--vitral-login-glass);
+  border: 1px solid var(--vitral-login-line);
+  border-radius: 10px;
+  color: var(--vitral-login-text);
+}
+.VZ6x_grhNkIYJG__jEEyp ._1gzkmmy_XA39rp9MtxJfZJ ._3xcXqLVteTNHmk-gh9W65d:focus { border-color: rgba(255, 255, 255, .6); }
+/* Código errado */
+.VZ6x_grhNkIYJG__jEEyp ._1gzkmmy_XA39rp9MtxJfZJ._3lEvxoIfUV21o8WAfErUcA { border-color: transparent; }
+.VZ6x_grhNkIYJG__jEEyp ._1gzkmmy_XA39rp9MtxJfZJ._3lEvxoIfUV21o8WAfErUcA ._3xcXqLVteTNHmk-gh9W65d { border-color: var(--vitral-login-error); }
+/* Avisos de confirmação pelo celular e pelo e-mail. O Millennium não traduz o primeiro, então vai o
+   nome atual da Steam. Se o aviso voltar ao visual antigo, troque riI5q82cESo- */
+.VZ6x_grhNkIYJG__jEEyp ._3EoMsOmqpdSZOFkxEPOqTw :is(.riI5q82cESo-, ._150fBMw5kqH2Cz_p4RTp5Z) {
+  background-color: var(--vitral-login-glass);
+  border: 1px solid var(--vitral-login-line);
+  border-radius: 14px;
+}
+
+/* ---------- Escolha de conta ---------- */
+
+/* Título */
+.VZ6x_grhNkIYJG__jEEyp ._1Tsmp8q3Beodvix_OSedxk ._2OLQBEFErC3eaxHeD7--LU { color: var(--vitral-login-text) !important; }
+/* Foto da conta */
+.VZ6x_grhNkIYJG__jEEyp .hPf0QcicQJpY6-6E43gi6.szwarX82VO26tR6sfO_XV ._1q5iGs9FEBhJcXc2mY3HPG {
+  background-color: #36373d !important;
+  border: 2px solid transparent !important;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3) !important;
+  overflow: hidden;
+}
+/* Adicionar conta */
+.VZ6x_grhNkIYJG__jEEyp .hPf0QcicQJpY6-6E43gi6._1vFy9XM83l2YQ2QjmWl1CK ._1q5iGs9FEBhJcXc2mY3HPG {
+  background: var(--vitral-login-glass) !important;
+  border: 2px solid transparent !important;
+  border-radius: 16px;
+  box-shadow: none !important;
+}
+.VZ6x_grhNkIYJG__jEEyp .hPf0QcicQJpY6-6E43gi6._1vFy9XM83l2YQ2QjmWl1CK:hover ._1q5iGs9FEBhJcXc2mY3HPG { background: var(--vitral-login-hover) !important; }
+/* Mouse em cima */
+.VZ6x_grhNkIYJG__jEEyp .hPf0QcicQJpY6-6E43gi6:hover ._1q5iGs9FEBhJcXc2mY3HPG { border-color: rgba(255, 255, 255, .55) !important; }
+/* Nome da conta, embaixo do nome de exibição */
+.VZ6x_grhNkIYJG__jEEyp .hPf0QcicQJpY6-6E43gi6 .cG5NAvF5GI4xApThQ-oON { color: var(--vitral-login-muted) !important; }
