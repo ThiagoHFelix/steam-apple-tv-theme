@@ -6,9 +6,9 @@ $temas = Join-Path $Steam 'millennium\themes'
 $sons = Join-Path $Steam 'steamui\sounds'
 if (-not (Test-Path $temas)) { throw "Millennium nao encontrado em $Steam. Instale em https://steambrew.app e tente de novo." }
 
-$destino = Join-Path $temas 'apple-tv'
+$destino = Join-Path $temas 'vitral'
 New-Item -ItemType Directory -Force $destino | Out-Null
-Copy-Item (Join-Path $PSScriptRoot 'tema\apple-tv\*') $destino -Force
+Copy-Item (Join-Path $PSScriptRoot 'tema\vitral\*') $destino -Force
 Write-Output "Tema copiado para $destino"
 
 if (-not $SemSons) {

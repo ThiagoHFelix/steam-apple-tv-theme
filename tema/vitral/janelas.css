@@ -1,26 +1,26 @@
-/* Apple TV para Steam: janelas (configurações, propriedades do jogo, confirmações e avisos)
+/* Vitral para Steam: janelas (configurações, propriedades do jogo, confirmações e avisos)
    Carregado nas janelas de diálogo e na janela principal, onde alguns avisos abrem por cima.
    Tudo começa por ModalDialogBody.DesktopUI ou FullModalOverlay, para não atingir o resto da Steam
    nem o Big Picture. Os nomes de classe são gerados; o original de cada um está no comentário. */
 
 :root {
-  --atv-win-bg: #26272b;
-  --atv-win-side: #2f3036;
-  --atv-win-text: #f5f5f7;
-  --atv-win-muted: #c0c0c7;
-  --atv-win-glass: rgba(255, 255, 255, .06);
-  --atv-win-line: rgba(255, 255, 255, .08);
+  --vitral-win-bg: #26272b;
+  --vitral-win-side: #2f3036;
+  --vitral-win-text: #f5f5f7;
+  --vitral-win-muted: #c0c0c7;
+  --vitral-win-glass: rgba(255, 255, 255, .06);
+  --vitral-win-line: rgba(255, 255, 255, .08);
 }
 
 /* ---------- Fundo ---------- */
 
 .ModalDialogBody.DesktopUI .ModalPosition_Content,
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogContent {
-  background: var(--atv-win-bg);
+  background: var(--vitral-win-bg);
 }
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogContentTransition { background: transparent; }
 .FullModalOverlay .ModalPosition_Content {
-  background: var(--atv-win-bg);
+  background: var(--vitral-win-bg);
   border-radius: 16px;
   overflow: hidden;
 }
@@ -28,19 +28,19 @@
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) div.ModalPosition_TopBar { background: transparent; }
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .Destructive div.ModalPosition_TopBar { background: #ff453a; }
 
-:is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogHeader { color: var(--atv-win-text); }
-:is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogBodyText { color: var(--atv-win-muted); }
+:is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogHeader { color: var(--vitral-win-text); }
+:is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogBodyText { color: var(--vitral-win-muted); }
 
 /* ---------- Menu lateral das configurações e propriedades ---------- */
 
 /* PagedSettingsDialog_PageListColumn, _PageContent e _Title */
 .ModalDialogBody.DesktopUI ._2kwFFHckg8jvnwJfg9-la8 {
-  background: var(--atv-win-side);
-  border-inline-end: 1px solid var(--atv-win-line);
+  background: var(--vitral-win-side);
+  border-inline-end: 1px solid var(--vitral-win-line);
 }
-.ModalDialogBody.DesktopUI .CFTLX2wIKOK3hNV-fS7_V { background: var(--atv-win-bg); }
+.ModalDialogBody.DesktopUI .CFTLX2wIKOK3hNV-fS7_V { background: var(--vitral-win-bg); }
 .ModalDialogBody.DesktopUI ._2rjVTGz8aLvqOdz5v2gq5C {
-  color: var(--atv-win-text);
+  color: var(--vitral-win-text);
   text-transform: none;
 }
 /* PagedSettingsDialog_PageListItem, PageListItem_Icon; Active: página aberta */
@@ -48,21 +48,21 @@
   margin: 1px 10px;
   padding-inline: 14px 8px;
   border-radius: 10px;
-  color: var(--atv-win-muted);
+  color: var(--vitral-win-muted);
 }
 .ModalDialogBody.DesktopUI ._1-vlriAtKYDViAEunue4VO ._1rD8X96FdnksZLvRRlEiCR { color: inherit; }
 .ModalDialogBody.DesktopUI ._1-vlriAtKYDViAEunue4VO:hover:not(._2DpXjzK3WWsOtUWUrcuOG7) {
   background-color: rgba(255, 255, 255, .1);
-  color: var(--atv-win-text);
+  color: var(--vitral-win-text);
 }
 .ModalDialogBody.DesktopUI ._1-vlriAtKYDViAEunue4VO:hover:not(._2DpXjzK3WWsOtUWUrcuOG7) ._1rD8X96FdnksZLvRRlEiCR { color: inherit; }
 .ModalDialogBody.DesktopUI ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7,
 .ModalDialogBody.DesktopUI ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7:hover {
-  background-color: var(--atv-win-text);
+  background-color: var(--vitral-win-text);
   color: #111;
 }
 /* PageListSeparator */
-.ModalDialogBody.DesktopUI ._1Hye7o1wYIfc9TE9QKRW4T { margin-inline: 24px; background: var(--atv-win-line); }
+.ModalDialogBody.DesktopUI ._1Hye7o1wYIfc9TE9QKRW4T { margin-inline: 24px; background: var(--vitral-win-line); }
 
 /* ---------- Botões ---------- */
 
@@ -70,7 +70,7 @@
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogFooter button.DialogButton,
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) button.DialogButton._3epr8QYWw_FqFgMx38YEEm {
   background: rgba(255, 255, 255, .14);
-  color: var(--atv-win-text);
+  color: var(--vitral-win-text);
   border-radius: 999px;
 }
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogFooter button.DialogButton { padding: 0 20px; }
@@ -80,7 +80,7 @@
 }
 /* Botão principal */
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) button.DialogButton.Primary:not(:disabled, .Disabled) {
-  background: var(--atv-win-text) !important;
+  background: var(--vitral-win-text) !important;
   color: #111 !important;
   border-radius: 999px;
 }
@@ -91,7 +91,7 @@
   color: #fff !important;
 }
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) button.DialogButton:is(:disabled, .Disabled) {
-  background: var(--atv-win-glass);
+  background: var(--vitral-win-glass);
   color: rgba(255, 255, 255, .35);
   border-radius: 999px;
 }
@@ -100,21 +100,21 @@
 
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogInput.DialogTextInputBase {
   background: rgba(0, 0, 0, .25);
-  color: var(--atv-win-text);
+  color: var(--vitral-win-text);
   border-radius: 10px;
-  box-shadow: inset 0 0 0 1px var(--atv-win-line);
+  box-shadow: inset 0 0 0 1px var(--vitral-win-line);
 }
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogInput.DialogTextInputBase:focus {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
 }
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogDropDown._DialogInputContainer {
   background: rgba(255, 255, 255, .1);
-  color: var(--atv-win-text);
+  color: var(--vitral-win-text);
   border-radius: 10px;
   box-shadow: none;
 }
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogDropDown._DialogInputContainer:hover:not(.Disabled) { background: rgba(255, 255, 255, .18); }
-:is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu { fill: var(--atv-win-muted); }
+:is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu { fill: var(--vitral-win-muted); }
 
 /* Trilho da chave ligada, em verde como no iPhone */
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) ._2bl0iQ9xigbq4Zd1NI6NZl::before { background: #30d158; }
@@ -131,8 +131,8 @@
 :is(.ModalDialogBody.DesktopUI, .FullModalOverlay) .DialogCheckbox_Container:hover .DialogCheckbox:not(.Disabled) { background-color: rgba(255, 255, 255, .22); }
 
 /* FieldLabel e FieldDescription: nome e explicação de cada opção */
-.ModalDialogBody.DesktopUI ._3jMlJm4PQCA8SfNlUR99Fo { color: var(--atv-win-text); }
-.ModalDialogBody.DesktopUI ._1W1to_azoBRG95oNAFpf9Q { color: var(--atv-win-muted); }
+.ModalDialogBody.DesktopUI ._3jMlJm4PQCA8SfNlUR99Fo { color: var(--vitral-win-text); }
+.ModalDialogBody.DesktopUI ._1W1to_azoBRG95oNAFpf9Q { color: var(--vitral-win-muted); }
 
 /* ---------- Quadros dentro das janelas ---------- */
 
@@ -143,7 +143,7 @@
 .ModalDialogBody.DesktopUI ._1dbgUdk0xgEX7E4Db_r5mb,
 .ModalDialogBody.DesktopUI ._3Vl2zkYPoCpw1q_1n28D3z,
 .ModalDialogBody.DesktopUI ._3lj3-GDYOlcoIFB3fFo1ko {
-  background: var(--atv-win-glass) !important;
+  background: var(--vitral-win-glass) !important;
   border: 1px solid transparent !important;
   border-radius: 12px !important;
   box-shadow: none !important;

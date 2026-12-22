@@ -1,13 +1,13 @@
-/* Apple TV para Steam, v0.4.0: Big Picture
+/* Vitral para Steam, v0.4.0: Big Picture
    O destaque segue o controle (.gpfocus), não só o mouse. */
 
 :root {
-  --atv-bg: #26272b;
-  --atv-scene: radial-gradient(120% 75% at 62% -12%, #494b55 0%, #32333a 42%, #26272b 78%);
-  --atv-menu: #36373d;
-  --atv-text: #f5f5f7;
-  --atv-radius: 14px;
-  --atv-ease: cubic-bezier(.2, .8, .2, 1);
+  --vitral-bg: #26272b;
+  --vitral-scene: radial-gradient(120% 75% at 62% -12%, #494b55 0%, #32333a 42%, #26272b 78%);
+  --vitral-menu: #36373d;
+  --vitral-text: #f5f5f7;
+  --vitral-radius: 14px;
+  --vitral-ease: cubic-bezier(.2, .8, .2, 1);
 }
 
 /* ---------- Fundo ---------- */
@@ -15,29 +15,29 @@
 /* GamepadLibrary e BasicHome */
 .ZBBhezbBR4VJYysmVhF3_,
 ._3LYP1SIxyoky-yW9Ug_1fq.b084mAvY8rgVMr3H04g9g {
-  background: var(--atv-scene) var(--atv-bg) !important;
+  background: var(--vitral-scene) var(--vitral-bg) !important;
 }
 /* QuickAccessMenu: menu rápido */
 .V0cr-SAnDhzAWmPZdrJQJ {
-  background: var(--atv-bg);
+  background: var(--vitral-bg);
 }
 
 /* ---------- Capas ---------- */
 
 /* LibraryItemBox parada: rente ao fundo. overflow continua visível, como a Steam usa aqui */
 .BasicUI .WYgDg9NyCcMIVuMyZ_NBC {
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
   outline: 2px solid transparent;
   box-shadow: none;
   filter: none;
-  transition: transform .32s var(--atv-ease), filter .32s var(--atv-ease),
-    box-shadow .32s var(--atv-ease), outline-color .32s var(--atv-ease);
+  transition: transform .32s var(--vitral-ease), filter .32s var(--vitral-ease),
+    box-shadow .32s var(--vitral-ease), outline-color .32s var(--vitral-ease);
 }
 /* PortraitImage e o reflexo (::after) acompanham os cantos */
 .BasicUI .WYgDg9NyCcMIVuMyZ_NBC ._2IYf7aM4eYQ2Oh-ntmzHbm,
 .BasicUI .WYgDg9NyCcMIVuMyZ_NBC img,
 .BasicUI .WYgDg9NyCcMIVuMyZ_NBC::after {
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
 }
 /* Selecionada pelo controle: se solta da tela */
 .BasicUI .WYgDg9NyCcMIVuMyZ_NBC.gpfocus,
@@ -58,7 +58,7 @@
 }
 /* AppPortraitBanner: "NOVO" */
 .N8aJrSpxQ6II4CY_aFdYI:not(.QTJZotuAt67vK7Sa2Wjus) {
-  background-color: var(--atv-text);
+  background-color: var(--vitral-text);
   border-radius: 9px;
   color: #111;
 }
@@ -74,7 +74,7 @@
 }
 ._3eEbSktrstBdLk0dVpnKVI._3Gp1bACHx__POxmy6Gd3kG,
 ._3eEbSktrstBdLk0dVpnKVI._3Gp1bACHx__POxmy6Gd3kG:hover {
-  background-color: var(--atv-text);
+  background-color: var(--vitral-text);
   color: #111;
 }
 
@@ -82,7 +82,7 @@
 
 /* AppDetailsRoot */
 .BasicUI ._3fp5y6tdU77MdrCQZt_aS9 {
-  background: var(--atv-bg);
+  background: var(--vitral-bg);
 }
 /* TopCapsule > ImgContainer: a arte se funde ao fundo */
 .BasicUI .NZMJ6g2iVnFsOOp-lDmIP {
@@ -138,7 +138,7 @@
 .BasicUI ._31ptFGGMZrSQc5BCX1e5lm._3KfxIwlXEvum7FCD_AM2_t,
 .BasicUI ._38t1mljBjmJfqjpVzMT1CG {
   background: rgba(255, 255, 255, .07);
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
 }
 
 /* ---------- Cartões, notícias e campos: cantos arredondados ---------- */
@@ -154,7 +154,7 @@
 .UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
   border-image: none !important;
   border-color: transparent !important;
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
   overflow: hidden;
 }
 /* Imagens dentro dos cartões */
@@ -185,7 +185,7 @@
 ._3IWn-2rn7x98o5fDd0rAxb {
   background: rgba(255, 255, 255, .09) !important;
   border: 0 !important;
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
 }
 ._3IWn-2rn7x98o5fDd0rAxb .sZaUDqkKPd-EtHyaNfoKG svg {
   border-radius: 8px !important;
@@ -193,7 +193,7 @@
 
 /* FocusRing: contorno do que está selecionado */
 ._1wPplsegQqCoe06wXPhzKT {
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
 }
 /* Collection: troca a moldura quadrada do foco por um contorno arredondado */
 .BasicUI ._3IWn-2rn7x98o5fDd0rAxb::after {
@@ -208,7 +208,7 @@
 ._3OC7iN2ubQiHWLB7r6Bugz,
 ._2yuwUNFQ2ww14fydp8mCYB,
 ._3YYQ98HSj-wh5uljwl12bW ._3bvCHoWj4rDdZr3mnKlXaf {
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
   overflow: hidden;
 }
 /* Banner de promoção e cartões de notícia. O Millennium não traduz estes nomes,
@@ -217,13 +217,13 @@
 .z6FCTQJDaHI-,
 .z6FCTQJDaHI- .P0naxJwHWW8-,
 .ErxhA6nTITA- .WDVDeuwBnzs- {
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
   overflow: hidden;
 }
 
 /* GameCapsule: "Populares entre amigos" e ofertas. du24oM6x28s- é a imagem (nome atual da Steam) */
 .fXdhjvKWFQqnjxUzju3jk {
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
   overflow: hidden;
 }
 .fXdhjvKWFQqnjxUzju3jk .du24oM6x28s- {
@@ -232,7 +232,7 @@
 }
 /* Aba Amigos. EventHeadline: faixa com o nome; EventBody: imagens e conquistas */
 .BasicUI .UVeN0kaD3zv1feMj_mMw5 .QCKBqF2k_sRLcXJ5qQIEl {
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
   margin-bottom: 6px;
 }
 .BasicUI .UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT img {
@@ -251,11 +251,11 @@
   border-radius: 12px;
 }
 .BasicUIContextMenu ._34o03-8cUc3fQX1u650c0L:not(._2XVTVAadkIvrBujZYN5jbL, :hover) {
-  background: var(--atv-menu);
+  background: var(--vitral-menu);
 }
 /* CompatFilterDialog, CompatFilterDialogRow e FilterBucket: filtro da biblioteca (F3) */
 ._21qvBvPytuUH_A5_jX87K5 {
-  background-color: var(--atv-bg);
+  background-color: var(--vitral-bg);
   border-color: transparent;
   border-radius: 20px;
 }
@@ -263,11 +263,11 @@
   border-radius: 12px;
 }
 .BasicUI ._170Npw5h84elypMSQ8zNDI ._1axoiZsC1RBp22JQmxiBIc {
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
 }
 .O7cW3FbZwmFjlnkBXHSAc:not(.gpfocus),
 .BasicUI ._170Npw5h84elypMSQ8zNDI ._1axoiZsC1RBp22JQmxiBIc {
-  background-color: var(--atv-menu);
+  background-color: var(--vitral-menu);
 }
 
 /* ---------- Menos movimento, se o Windows pedir ---------- */

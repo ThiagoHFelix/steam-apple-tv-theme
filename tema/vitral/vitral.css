@@ -1,16 +1,16 @@
-/* Apple TV para Steam, v0.4.0
+/* Vitral para Steam, v0.4.0
    Os nomes de classe são gerados pela Steam e podem mudar em atualizações.
    O nome original de cada um está no comentário do bloco. */
 
 :root {
-  --atv-bg: #26272b;
-  --atv-scene: radial-gradient(120% 75% at 62% -12%, #494b55 0%, #32333a 42%, #26272b 78%);
-  --atv-glass: rgba(44, 45, 52, .72);
-  --atv-menu: #36373d;
-  --atv-text: #f5f5f7;
-  --atv-muted: #c0c0c7;
-  --atv-radius: 14px;
-  --atv-ease: cubic-bezier(.2, .8, .2, 1);
+  --vitral-bg: #26272b;
+  --vitral-scene: radial-gradient(120% 75% at 62% -12%, #494b55 0%, #32333a 42%, #26272b 78%);
+  --vitral-glass: rgba(44, 45, 52, .72);
+  --vitral-menu: #36373d;
+  --vitral-text: #f5f5f7;
+  --vitral-muted: #c0c0c7;
+  --vitral-radius: 14px;
+  --vitral-ease: cubic-bezier(.2, .8, .2, 1);
 }
 
 /* ---------- Fundo ---------- */
@@ -24,7 +24,7 @@
 
 /* OuterFrame: um único fundo com luz suave no topo. Tudo por cima dele é transparente */
 ._3mz8wQ6Q44B8P7pzPP4Iyw {
-  background: var(--atv-scene) var(--atv-bg) !important;
+  background: var(--vitral-scene) var(--vitral-bg) !important;
 }
 /* MainPanel, InitContainer, TopBar, URLBarReplacement, URLBar, BottomBar,
    UpdatesContainer (Novidades) e a lista da esquerda (Container, GameListHomeAndSearch) */
@@ -45,7 +45,7 @@
 ._2Dd4T78PcCTUVgOtDGFY5j,
 ._2gSXCB6PbOlMxslr8hm6dm,
 :has(> ._2AUVZlzQq67qe3yhLZsPPB) {
-  background: var(--atv-scene) right 0 top -79px / 100vw 100vh no-repeat var(--atv-bg) !important;
+  background: var(--vitral-scene) right 0 top -79px / 100vw 100vh no-repeat var(--vitral-bg) !important;
 }
 /* AppDetailsMain: linha fina no topo do conteúdo */
 ._2Nq6ov7A1hGcHXVOXNt_OE {
@@ -108,7 +108,7 @@
   box-shadow: none;
 }
 ._3cV3O8FnPQqpJO5kIMUlLX {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 
 /* GameListEntry: a altura da linha é calculada pela Steam, então não muda aqui.
@@ -117,7 +117,7 @@
   border-radius: 8px;
 }
 ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 ._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj {
   background-color: rgba(255, 255, 255, .09);
@@ -155,7 +155,7 @@
   background-color: transparent;
   border-color: transparent;
   border-radius: 9px;
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC:hover {
   background-color: rgba(255, 255, 255, .1);
@@ -180,23 +180,23 @@
   background-color: rgba(255, 255, 255, .12);
 }
 ._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU._31r1_h2SmzwQtP9ZLLyA0I {
-  background-color: var(--atv-menu);
+  background-color: var(--vitral-menu);
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }
 
 /* AdvancedSearchPane: painel do filtro, opaco para o texto ficar legível */
 .vCCmYvn9yQ_V8CpKupllU ._1dgAMymUAUYzUcZjUjOFm7 .Woh0kBQCmatzC1daBX9i6 {
-  background-color: var(--atv-menu) !important;
-  border-radius: var(--atv-radius);
+  background-color: var(--vitral-menu) !important;
+  border-radius: var(--vitral-radius);
   box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
 }
 ._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU ._1dgAMymUAUYzUcZjUjOFm7:before {
-  background-color: var(--atv-menu);
+  background-color: var(--vitral-menu);
 }
 /* Active: filtro ligado. FilterTag: etiqueta do filtro no campo de busca */
 ._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU ._2rILnoW6swWh4_9TDWWc31 {
-  background-color: var(--atv-text);
+  background-color: var(--vitral-text);
   border-radius: 14px;
   color: #111;
 }
@@ -219,7 +219,7 @@
 
 /* LibraryHomeSection > Header > Name */
 ._1NCHRjqdjqGE3JbG4b0rLF ._1QOqxv1IVU4TSd_6unnCY0 ._1p4KV0LZCs0tnDlcOahdCN {
-  color: var(--atv-text);
+  color: var(--vitral-text);
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 0;
@@ -236,12 +236,12 @@
 .WYgDg9NyCcMIVuMyZ_NBC {
   border: 0 !important;
   outline: 1px solid transparent !important;
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
   box-shadow: none !important;
   overflow: hidden;
   filter: none !important;
-  transition: transform .38s var(--atv-ease), filter .38s var(--atv-ease),
-    box-shadow .38s var(--atv-ease), outline-color .38s var(--atv-ease) !important;
+  transition: transform .38s var(--vitral-ease), filter .38s var(--vitral-ease),
+    box-shadow .38s var(--vitral-ease), outline-color .38s var(--vitral-ease) !important;
 }
 
 /* HoversEnabled + LibraryItemBox: ao passar o mouse, a capa se solta da tela */
@@ -269,7 +269,7 @@
 ._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC:hover .MyNb5dG3FsBnKdp8j_ntk {
   opacity: 1 !important;
   transform: translateX(100%) !important;
-  transition: transform .8s var(--atv-ease) !important;
+  transition: transform .8s var(--vitral-ease) !important;
 }
 
 /* LibraryItemBoxSubscript: a data (ou horas, nota etc.) da ordenação escolhida */
@@ -279,7 +279,7 @@
 
 /* AppPortraitBanner: "NOVO". ComingSoonBanner fica como está */
 .N8aJrSpxQ6II4CY_aFdYI:not(.QTJZotuAt67vK7Sa2Wjus) {
-  background-color: var(--atv-text);
+  background-color: var(--vitral-text);
   border-radius: 0 0 9px 9px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
   color: #111;
@@ -318,7 +318,7 @@
 
 /* ScrollToTopButton: "Ir para o topo" */
 ._1J21tLst5SEhBPkVRT53UV {
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._1J21tLst5SEhBPkVRT53UV div {
   background: rgba(70, 72, 82, .82);
@@ -397,7 +397,7 @@
   background: transparent !important;
 }
 ._39RheXihcN6H2k2muQTjkI ._3fLo166MlaNqP8r8tTyRz {
-  background: var(--atv-glass) !important;
+  background: var(--vitral-glass) !important;
   backdrop-filter: blur(24px) saturate(1.5);
 }
 
@@ -412,7 +412,7 @@
 /* PlayButton Green > ButtonChild: só o "Jogar" fica branco */
 ._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX,
 :not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
-  background: var(--atv-text) !important;
+  background: var(--vitral-text) !important;
   color: #111 !important;
 }
 ._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
@@ -425,7 +425,7 @@
 /* ButtonChild azul: "Instalar", "Atualizar" etc. ficam brancos também. Disabled não muda */
 :not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX,
 :not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
-  background: var(--atv-text) !important;
+  background: var(--vitral-text) !important;
   color: #111 !important;
 }
 :not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX :is(svg, ._33cnXIqTRgRr49_FNXIHj6) {
@@ -440,7 +440,7 @@
 ._1HZy7BvOZuPT8feUwadL4W,
 ._3QRf-tp5VddAF00vWY5Gn8 {
   background: rgba(255, 255, 255, .06) !important;
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
   overflow: hidden;
 }
 .LibriMVXcLl1HB60ZUp78:hover,
@@ -474,7 +474,7 @@
   background: rgba(255, 255, 255, .06);
   border: 1px solid rgba(255, 255, 255, .07);
   border-image: none;
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
   overflow: hidden;
 }
 ._38t1mljBjmJfqjpVzMT1CG {
@@ -499,14 +499,14 @@
 
 /* PlayBarLabel, PlayBarDetailLabel, LastPlayedInfo: "ÚLTIMA SESSÃO" e os valores ao lado do Jogar */
 ._34lrt5-Fc3usZU6trA1P0- {
-  color: var(--atv-text) !important;
+  color: var(--vitral-text) !important;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
 }
 ._2TYVGoD27ZMfjRirKQNLfk,
 ._3pS8kMrtScuY1Qf-W8tmRV ._1nfJNsQjTOXSQQyFahGnRi {
-  color: var(--atv-muted) !important;
+  color: var(--vitral-muted) !important;
 }
 /* GameStat, CloudIconSVG, AchievementSVG, Playtime: ícones */
 ._1kiZKVbDe-9Ikootk57kpA {
@@ -522,7 +522,7 @@
   border-radius: 999px !important;
 }
 ._25YVDTaClw6Y2COPsU0UaV :is(._1FnTqlsi2_-TJf1d5apoS6, .YWYPgSU8yPU8RyknVtCY3) {
-  background-color: var(--atv-text) !important;
+  background-color: var(--vitral-text) !important;
   border-radius: 999px !important;
 }
 ._25YVDTaClw6Y2COPsU0UaV._16orP4-o053UqiV86mSNVj ._1FnTqlsi2_-TJf1d5apoS6 {
@@ -535,17 +535,17 @@
 }
 ._25oBZpa3dUcMw8QAsa2u67 ._1FXWy2UilVZIppT-PetDWw {
   background-color: rgba(0, 0, 0, .3);
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
 }
 /* BoxArt, GameDescription, Label, Name */
 ._37mmOlZM_8n5yJAG5CHiW7 ._3JzkHhrsBKThuVrwsu3Q7T img {
   border-radius: 12px;
 }
 ._37mmOlZM_8n5yJAG5CHiW7 ._3GkV1NVDKuXYTLyRt2Uirz {
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._37mmOlZM_8n5yJAG5CHiW7 ._1vYL2q-91QLy-FBzntE7E5 {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 /* ZoomInButton: lupa da capa. DeckVerifiedInfo: compatibilidade com o Steam Deck */
 ._2mMT5wI35EZKZ_XeO7BfPu {
@@ -561,11 +561,11 @@
 .lNPFwADeWOcU-YOPlwMzV,
 ._3LE-6w1ItIAB4CKJFCa3Od {
   background-color: rgba(255, 255, 255, .06) !important;
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
 }
 ._2SAb6geDpe6toA1GaP0GjH ._2aeAnRfwltWfd9Hb9M_1uE .qX4kNo6O0M-mYntdErKSJ,
 ._27mfPohuGzwxwaotA5Pk9 {
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 /* ReviewThumbButton, CompactThumbButton, OptionButton. Selected em branco */
 ._1kCN0pAntrcGCSmcc-vYdk,
@@ -573,7 +573,7 @@
 .lNPFwADeWOcU-YOPlwMzV ._2gJ9F_Ox8xa-jD-JD0eNrB {
   background: rgba(255, 255, 255, .14) !important;
   border-radius: 999px;
-  color: var(--atv-text) !important;
+  color: var(--vitral-text) !important;
 }
 ._1kCN0pAntrcGCSmcc-vYdk:hover,
 ._35_OgqfHHZfSzTYfv367K6:hover,
@@ -581,7 +581,7 @@
   background: rgba(255, 255, 255, .26) !important;
 }
 ._1kCN0pAntrcGCSmcc-vYdk.Z3L6KGVxi4ZjGUzbYUjBC {
-  background: var(--atv-text) !important;
+  background: var(--vitral-text) !important;
   color: #111 !important;
 }
 /* ReviewTextArea */
@@ -589,12 +589,12 @@
   background: rgba(255, 255, 255, .08) !important;
   border-color: rgba(255, 255, 255, .14) !important;
   border-radius: 12px;
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 
 /* AppActivityDate e Rule: data e linha da atividade */
 .S2Fu9HxHCA5MaCLGrN2ib ._19LfMT7PFWg2xHOqNjR99q {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
   font-weight: 600;
 }
 .S2Fu9HxHCA5MaCLGrN2ib ._19LfMT7PFWg2xHOqNjR99q ._3pcPRPvuGH7hEM33zLknZO {
@@ -608,11 +608,11 @@
   background: rgba(255, 255, 255, .1);
 }
 .UVeN0kaD3zv1feMj_mMw5 .QCKBqF2k_sRLcXJ5qQIEl {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 /* LeftSideMajorUpdateBar: faixa azul das grandes atualizações */
 ._3oMUSjOFNB0E9LWcL2sE7 {
-  background: linear-gradient(90deg, transparent 18px, var(--atv-text) 18px 22px);
+  background: linear-gradient(90deg, transparent 18px, var(--vitral-text) 18px 22px);
 }
 /* ActivityCommentThread, MakeCommentsVisible, MaximizeButton: comentários */
 ._39nnaT_CLE0m_WXVIrAwaG {
@@ -623,17 +623,17 @@
 .EhWKRN0QCGwfB7zcx7DwQ ._2ox3wM56Ewt8IfxzNUE3Lv {
   background: rgba(255, 255, 255, .1);
   border-radius: 999px;
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._39nnaT_CLE0m_WXVIrAwaG .FPxfNOUIyMTxA5iyxVWGX:hover,
 .EhWKRN0QCGwfB7zcx7DwQ ._2ox3wM56Ewt8IfxzNUE3Lv:hover {
   background: rgba(255, 255, 255, .2);
 }
 ._39nnaT_CLE0m_WXVIrAwaG ._515RL2DZmyqkYq3yOP_m7 {
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._39nnaT_CLE0m_WXVIrAwaG ._515RL2DZmyqkYq3yOP_m7 ._25wbocZtxiwZhUeWpm1pWF ._2310BE4LDI9G7LhkIKV0xI {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 /* CommentButton, Reactions, LikeButton: curtir, comentar e reagir */
 ._1yWgPveQ73QeYCdLcs6oFQ ._3i62HEXIhsNTd5-Z4uL3K,
@@ -645,14 +645,14 @@
 ._3yTl3RiWfo-Itg-xp967wP ._39ZurKJQex6v69aXzvc_nj {
   background-color: rgba(255, 255, 255, .1);
   border-radius: 999px;
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._3yTl3RiWfo-Itg-xp967wP ._39ZurKJQex6v69aXzvc_nj:hover {
   background-color: rgba(255, 255, 255, .2);
 }
 ._1EC1xjjUGqI7fqX6PVzJA3 {
   border-radius: 999px;
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 ._1EC1xjjUGqI7fqX6PVzJA3:hover {
   background-color: rgba(255, 255, 255, .14);
@@ -660,14 +660,14 @@
 /* NoActivity e Loading */
 :is(._2-kDc3UDR-GN6V1lBpSupb, ._3UShzJcf4CyVupLSI3kqfD) {
   border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: var(--atv-radius);
-  color: var(--atv-muted);
+  border-radius: var(--vitral-radius);
+  color: var(--vitral-muted);
 }
 /* PostTextEntryArea, EmoticonButton e PostButton: "Diga algo sobre o jogo" */
 ._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X {
   background: rgba(255, 255, 255, .08) !important;
   box-shadow: none !important;
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._3x31AgESSlUqX3D4MTHv2m ._37e7DrDNmf1FmsMGA5y0A0 :is(.bACIuqv-b_9TztCczFK19, ._2JSyABqFEh-v_dwaTnBydR) {
   background: rgba(255, 255, 255, .12) !important;
@@ -676,7 +676,7 @@
   background: rgba(255, 255, 255, .24) !important;
 }
 ._3x31AgESSlUqX3D4MTHv2m ._37e7DrDNmf1FmsMGA5y0A0 ._2JSyABqFEh-v_dwaTnBydR.bGfjajFo4DI-ULSQxw1KY {
-  background: var(--atv-text) !important;
+  background: var(--vitral-text) !important;
 }
 ._3x31AgESSlUqX3D4MTHv2m ._37e7DrDNmf1FmsMGA5y0A0 ._2JSyABqFEh-v_dwaTnBydR.bGfjajFo4DI-ULSQxw1KY ._3jvEkfXhmZjvEbkpEv5EsH {
   color: #111;
@@ -684,7 +684,7 @@
 
 /* Coluna direita. SubsectionHeader, AvatarAndLabel, PlaytimeSection: amigos que jogam */
 ._39bm0CkBxBjJsnPpAzoZlv .nTb1NqsRSnwl0UTOYn_JA {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 ._1GCZAht_W2I3Elndk5cU0- {
   border-radius: 10px;
@@ -693,16 +693,16 @@
   background-color: rgba(255, 255, 255, .12);
 }
 ._1GCZAht_W2I3Elndk5cU0- ._1xGH4bGLz6sI7erzB8VWff {
-  color: var(--atv-muted) !important;
+  color: var(--vitral-muted) !important;
 }
 ._1s3b90MDEzWiXAzyEg4vu2 {
   background: rgba(255, 255, 255, .06);
 }
 ._1s3b90MDEzWiXAzyEg4vu2 ._28NsonuduTy4g7L-pE1ocN {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 ._1s3b90MDEzWiXAzyEg4vu2 ._28NsonuduTy4g7L-pE1ocN .KiUMH-qZUhdrtWF93sxVo {
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 /* SingleAchievementProgressBar, AchievementProgress: progresso das conquistas */
 ._1OIatPEED_bSmd_CNyMv7C {
@@ -711,10 +711,10 @@
   overflow: hidden;
 }
 ._1OIatPEED_bSmd_CNyMv7C ._3Rm36_oeAhvIg6ZYP9l1Jj {
-  background-color: var(--atv-text);
+  background-color: var(--vitral-text);
 }
 ._3dGOJTL8GRXpyosK3ooTdO .zpBMRpPhaI6jqMh9-UQAi {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 /* Thumbnail: capturas de tela. InstructionText, NoneTaken, NoRecent */
 ._2_TE0KLOU7kWWxa9LS7iXA ._2B8NkDc3EmF3XM6hl1qpQ8 {
@@ -723,14 +723,14 @@
   overflow: hidden;
 }
 ._2_TE0KLOU7kWWxa9LS7iXA :is(._2QCkjbh7DpjfulLt-gMSxB, ._2_WwnsAHFIrNtqmPP5HSYz, ._1XRnApz7l5qm2BkR5hzzvS) {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 /* DLCSection > InnerContainer, DLCArt, Gloss: DLC */
 ._2ycfNEAjDWvJwI6a-Wef4Q ._1dnSK2Mfg0BLZEr7qHSm_m {
   background: rgba(255, 255, 255, .06);
   border-color: rgba(255, 255, 255, .07);
   border-image: none;
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
 }
 ._2bF7XkQZA1M7jTj6txLFp- {
   border-radius: 10px;
@@ -762,14 +762,14 @@
   overflow: hidden;
 }
 ._24o0BfHEhe2j1W_TA4IJo9 ._2KEhzb49sK6-JC-_xqbhIK :is(._2FIU6NyTwuUOLHelTdOwx_, ._1DAY6gv1MeZjwxNkDQy_Zb) {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 ._1W34WpqfvufNgueNdZozwC ._3DyemX0QGhW2mipZQwVfnS ._1jkfJdGTyndLlXdB9WkfL3 {
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 /* ItemActionButton e VisitButton */
 ._1W34WpqfvufNgueNdZozwC .qAIK8FN-klfB_C6klw2R7 {
-  background: var(--atv-text);
+  background: var(--vitral-text);
   border-radius: 999px;
 }
 ._1W34WpqfvufNgueNdZozwC .qAIK8FN-klfB_C6klw2R7 ._1dEbu0C0zFAzFYAP2K3d9z {
@@ -778,14 +778,14 @@
 ._1GHKpND6jEdTV1vZBE2Q6L .AQr83kgA1rrqU-saL_WRI {
   background-color: rgba(255, 255, 255, .1);
   border-radius: 999px;
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 
 /* ---------- Downloads ---------- */
 
 /* DownloadsPage: o mesmo fundo da janela, alinhado a ela */
 ._1bq4x9pa4-9RLY-dXWUZTp {
-  background: var(--atv-scene) right 0 top -79px / 100vw 100vh no-repeat var(--atv-bg) !important;
+  background: var(--vitral-scene) right 0 top -79px / 100vw 100vh no-repeat var(--vitral-bg) !important;
 }
 /* Section Active Empty, RightSection e HeroAndLogo Empty: topo sem nenhum download */
 ._3Mbhnlk1Go2j8yCdjthzc7.IbePLaw-vSvhG1GTenYFg._2KB3yVOsiRCK9qK6mwKl9c,
@@ -821,7 +821,7 @@
 /* Stat, LegendText: números do gráfico */
 ._5TdA4FjU9OYsTIaHzloD,
 :is(.Ayu--dDVVaKmP2gNYPAQ0, .hGZq446tJ_aWpDLU9rRSM) ._1iulCOMUxV6sBbqoKo_yXw {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 /* TopBar: a linha azul embaixo do gráfico */
 .SEmVpmXrYVl3OxL1sDFTg {
@@ -838,7 +838,7 @@
 
 /* SectionTitle: Count e Rule */
 .qq2xItSXjpCsNrcxyPJtO ._1CGnw50aAma6AYKF51Qzsm {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 .qq2xItSXjpCsNrcxyPJtO ._1CTr1yKRkOXnJ4gSS1-1A3 {
   height: 1px;
@@ -846,7 +846,7 @@
 }
 /* EmptyTransfers > Text: "Não há downloads na fila" */
 ._1zv2D9H37p5yuOJNsCemS3 ._1nCT-M7nZcoNzedbVzbXha {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 /* SectionItem: cada jogo da lista. O do topo (Active) continua sem cartão */
 ._1VNuYHM6BPBOJspC6zPf5r:not(.IbePLaw-vSvhG1GTenYFg) {
@@ -863,13 +863,13 @@
 ._2LWo2qq9d-zuglW2VlM_Xu,
 .sv3ZHPWbrD7yjwx5Mi3u5,
 .sv3ZHPWbrD7yjwx5Mi3u5 ._1dHjjSl-57o1KQsQ1m1HSA {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 /* PatchNotes, ThrottleValue, UpdateHours: links sem azul */
 ._3kXEpnxa2qb5znYMSbKT0p,
 ._2LWo2qq9d-zuglW2VlM_Xu ._35T9nZ2RsVs8kf7OMPlaxe,
 ._117rQTHH1RIewY7sSlvg3Z ._34F9wkevkmNM4yJfpPQ0GL {
-  color: var(--atv-text) !important;
+  color: var(--vitral-text) !important;
 }
 ._3kXEpnxa2qb5znYMSbKT0p:hover {
   text-decoration: underline;
@@ -882,7 +882,7 @@
   overflow: hidden;
 }
 ._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR:not(._2XedpgsgZ3gMAUuPRtnfld) div {
-  background-color: var(--atv-text);
+  background-color: var(--vitral-text);
   border-radius: 999px;
 }
 ._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR.HifZB5TP6WNuubp1dzyxS:not(._2XedpgsgZ3gMAUuPRtnfld) div {
@@ -898,12 +898,12 @@
   background: rgba(255, 255, 255, .32) !important;
 }
 ._1VNuYHM6BPBOJspC6zPf5r.IbePLaw-vSvhG1GTenYFg ._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:enabled:not(._2xR-V97DWI7svSjgiCb3N-) {
-  background: var(--atv-text) !important;
+  background: var(--vitral-text) !important;
   color: #111 !important;
 }
 /* Botão "Jogar" dos concluídos e seu ButtonText */
 ._1bq4x9pa4-9RLY-dXWUZTp .FmfZJt_PKB2p0mdDnNZ1a {
-  background: var(--atv-text) !important;
+  background: var(--vitral-text) !important;
   border-radius: 999px !important;
   color: #111 !important;
 }
@@ -952,16 +952,16 @@
 
 /* Barra de baixo. StatusLine, ProgressBar: o download em andamento */
 ._2_FomluqqgQ2Hx8ON3AVep ._1xCcFYWIrJ7W8WRDmGvR3y {
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._2_FomluqqgQ2Hx8ON3AVep .wi0pDywRgOCxhG7OqQNaA {
-  --color-progress-bar-foreground: var(--atv-text) !important;
+  --color-progress-bar-foreground: var(--vitral-text) !important;
   --color-progress-bar-background: rgba(255, 255, 255, .18) !important;
 }
 /* Status, Queue, Icon e Text: Adicionar jogo, Gerenciar downloads, Amigos e conversas */
 .ip-YZhijAMZcuRoXBGiye :is(._1sCy-pm412Smb0wJx0W-4, ._3wJnTtcTLEp0R7eQj_mK8Y),
 :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR):not(._2Sdix9OOEHP6z_b4W2oaU9):not(:hover) ._3OhUxFVlQYr9W5ThxstR8k {
-  color: var(--atv-muted);
+  color: var(--vitral-muted);
 }
 
 /* ---------- Menus ---------- */
@@ -991,7 +991,7 @@
 }
 /* Selected: aba atual em branco, sem o traço embaixo */
 ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) {
-  background: var(--atv-text);
+  background: var(--vitral-text);
 }
 ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ {
   color: #111;
@@ -1007,19 +1007,19 @@
   color: rgba(255, 255, 255, .28) !important;
 }
 ._25lBLzuVeYAUG279up4xP8._1LYTHQzcI1u6tcxbbcc5V3 {
-  color: var(--atv-muted) !important;
+  color: var(--vitral-muted) !important;
 }
 ._25lBLzuVeYAUG279up4xP8._1LYTHQzcI1u6tcxbbcc5V3:hover {
-  color: var(--atv-text) !important;
+  color: var(--vitral-text) !important;
 }
 
 /* contextMenu, contextMenuItem. Opaco: são janelas próprias, sem nada atrás para desfocar */
 ._2LigNhjmULtkRCXW5237ai {
-  background: var(--atv-menu) !important;
+  background: var(--vitral-menu) !important;
 }
 ._34o03-8cUc3fQX1u650c0L {
   background: transparent;
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._34o03-8cUc3fQX1u650c0L:hover:not(.disabled) {
   background: rgba(255, 255, 255, .14);
@@ -1030,7 +1030,7 @@
 ._3pofGqV0buiKAfMPEs3_82 {
   padding: 6px !important;
   box-sizing: border-box;
-  background: var(--atv-menu) !important;
+  background: var(--vitral-menu) !important;
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 12px;
 }
@@ -1044,14 +1044,14 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
 }
 ._2jXHP0742MyApMUVUM8IFn {
-  color: var(--atv-text);
+  color: var(--vitral-text);
 }
 ._2jXHP0742MyApMUVUM8IFn._2uiDecKkKjAq7nimy3uLhG {
   padding: 8px 14px;
   border-radius: 8px;
 }
 ._2jXHP0742MyApMUVUM8IFn._2uiDecKkKjAq7nimy3uLhG:hover:not(.d8GPmAyQdRQwoHiPbc8Js) {
-  background-color: var(--atv-text) !important;
+  background-color: var(--vitral-text) !important;
   color: #111 !important;
 }
 ._2jXHP0742MyApMUVUM8IFn.d8GPmAyQdRQwoHiPbc8Js {
@@ -1084,7 +1084,7 @@
 .UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
   border-image: none !important;
   border-color: transparent !important;
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
   overflow: hidden;
 }
 /* Imagens dentro dos cartões */
@@ -1115,7 +1115,7 @@
 ._3IWn-2rn7x98o5fDd0rAxb {
   background: rgba(255, 255, 255, .09) !important;
   border: 0 !important;
-  border-radius: var(--atv-radius) !important;
+  border-radius: var(--vitral-radius) !important;
 }
 ._3IWn-2rn7x98o5fDd0rAxb .sZaUDqkKPd-EtHyaNfoKG svg {
   border-radius: 8px !important;
@@ -1123,7 +1123,7 @@
 
 /* AppPortraitHover: janelinha com os detalhes do jogo */
 ._2sGn0cBsD44TjnUIh-lx9d {
-  border-radius: var(--atv-radius);
+  border-radius: var(--vitral-radius);
 }
 /* GameIconAndName: nome do jogo embaixo da notícia. GameIcon */
 ._3_xMyCJAh_Dv99KgZ54P3j {
@@ -1143,7 +1143,7 @@
 }
 /* FeaturedCapsule: o botão do primeiro jogo fica branco, com o ícone escuro */
 .xp7A-08Y404Of3FBHqX32 ._3AjoLnMNKxYmNTGTJCLfgs {
-  background: var(--atv-text) !important;
+  background: var(--vitral-text) !important;
 }
 .xp7A-08Y404Of3FBHqX32 ._3AjoLnMNKxYmNTGTJCLfgs svg {
   filter: invert(1);
