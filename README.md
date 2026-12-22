@@ -4,11 +4,21 @@ Tema escuro para a Steam, com painéis de vidro e cantos arredondados. Feito par
 
 ![Biblioteca](imagens/biblioteca.jpg)
 
+![Menus e capas em movimento](imagens/menus.gif)
+
 ![Página do jogo](imagens/jogo.jpg)
 
 ![Configurações](imagens/configuracoes.jpg)
 
 Também muda downloads, amigos e conversas, notificações, menus, a sobreposição dos jogos, a tela de login e o Big Picture, que ganha sons próprios.
+
+## Cores
+
+![Alguns dos fundos](imagens/cores.gif)
+
+![Os doze fundos](imagens/cores.jpg)
+
+São doze fundos em degradê, mais o cinza original. Em **Steam > Gerenciador de biblioteca do Millennium > Vitral**, escolha a cor, a intensidade, onde a luz aparece e a textura de grão. Depois clique em **Aplicar**.
 
 ## Instalar
 
