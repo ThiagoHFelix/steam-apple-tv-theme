@@ -343,13 +343,53 @@
 
 /* ---------- Página do jogo ---------- */
 
-/* TopCapsule > ImgContainer: a arte se funde ao fundo */
-.NZMJ6g2iVnFsOOp-lDmIP {
-  background-color: transparent;
+/* Área da arte. O respiro de cima é padding para não somar altura à rolagem */
+._6-WKlwpwjgMWFow-NM_W4 {
+  box-sizing: border-box;
+  padding-top: 16px;
 }
+/* TopCapsule: a arte é um cartão de vidro, alinhado ao botão Jogar.
+   position: relative prende o logo e os selos dentro do cartão */
+.NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  margin: 0 20px;
+  background: rgba(255, 255, 255, .06) !important;
+  border-radius: 20px;
+  overflow: hidden !important;
+  transform-style: flat !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+}
+/* Brilho suave no topo, por cima da imagem */
+.NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .12), transparent 28%);
+}
+/* HeaderBackgroundImage: sem a rolagem mais lenta, que tiraria a arte do cartão */
+.NZMJ6g2iVnFsOOp-lDmIP ._1IX7FPSY9Jb82KhBVBSkZa {
+  transform: none !important;
+}
+/* ImgBlurBackdrop: o reflexo borrado atrás do botão Jogar */
+.NZMJ6g2iVnFsOOp-lDmIP ._3_IUVzR9tpG_JKEjhwXEAb {
+  display: none;
+}
+/* ImgContainer > ImgSrc: a arte preenche o cartão até as bordas */
 .NZMJ6g2iVnFsOOp-lDmIP .QlR9EFwTdUNm_J5vx54_Z {
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  height: 100%;
+}
+.NZMJ6g2iVnFsOOp-lDmIP .QlR9EFwTdUNm_J5vx54_Z .HNbe3eZf6H7dtJ042x1vM {
+  width: 100%;
+  max-width: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  object-position: center 35%;
 }
 
 /* PlayBar normal e fixa no topo (StickyHeader) */
