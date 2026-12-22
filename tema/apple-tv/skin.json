@@ -9,6 +9,7 @@
     { "MatchRegexString": "^Steam$", "TargetCss": "apple-tv.css" },
     { "MatchRegexString": "Menu$", "TargetCss": "apple-tv.css" },
     { "MatchRegexString": "Supernav$", "TargetCss": "apple-tv.css" },
+    { "MatchRegexString": ".friendsui-container", "TargetCss": "amigos.css" },
     { "MatchRegexString": ".*Big Picture.*", "TargetCss": "bigpicture.css" }
   ]
 }

@@ -1,0 +1,295 @@
+/* Apple TV para Steam: lista de amigos e conversas
+   Carregado só nas janelas .friendsui-container. A maioria das classes aqui tem nome legível na própria Steam;
+   nas geradas, o nome original está no comentário.
+   As cores de status (online, em jogo, ausente) e as de aviso continuam as da Steam. */
+
+:root {
+  --atv-bg: #26272b;
+  --atv-scene: radial-gradient(120% 75% at 62% -12%, #494b55 0%, #32333a 42%, #26272b 78%);
+  --atv-menu: #36373d;
+  --atv-text: #f5f5f7;
+  --atv-muted: #c0c0c7;
+  --atv-line: rgba(255, 255, 255, .08);
+  --atv-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Janela ---------- */
+
+html.friendsui-container .popup_chat_frame { background: var(--atv-bg); }
+
+.title-area-highlight,
+.statusHeaderGlow,
+.singleWindowFocusBar { display: none !important; }
+
+.friendsui-container .singleWindowDivider {
+  background-color: rgba(255, 255, 255, .06);
+  border-color: transparent;
+}
+.friendsui-container .singleWindowDivider:hover { background-color: rgba(255, 255, 255, .18); }
+
+.friendsui-container .friendlistListContainer::-webkit-scrollbar-thumb,
+.friendsui-container .ChatRoomList::-webkit-scrollbar-thumb { border-radius: 999px; }
+.friendsui-container .friendlistListContainer:hover::-webkit-scrollbar-thumb,
+.friendsui-container .ChatRoomList:hover::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, .2); }
+
+/* ---------- Lista de amigos ---------- */
+
+.friendsui-container .popup_chat_frame .friendlist { background: var(--atv-scene); }
+
+.friendsui-container .friendListHeaderContainer,
+.friendsui-container .FriendsListContent .friendlistListContainer,
+.friendsui-container .chatRoomListContainer {
+  background: transparent;
+  box-shadow: none;
+}
+.friendsui-container .currentUserContainer { border-bottom-color: transparent; }
+.friendsui-container .currentUserAvatar,
+.friendsui-container .friend .avatarHolder img.avatar { border-radius: 6px; }
+
+.friendsui-container .friendListFooter {
+  background: rgba(255, 255, 255, .04);
+  box-shadow: none;
+}
+
+/* Título da lista e busca */
+.friendsui-container .socialListTab {
+  color: var(--atv-muted);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.friendsui-container .socialSearchContainer { background: transparent; }
+.friendsui-container .friendSearchInput[type=text] {
+  --friend-search-placeholder-color: #a5a5ae;
+  color: var(--atv-text);
+  letter-spacing: 0;
+  background-color: rgba(255, 255, 255, .1);
+  background-position: 9px center;
+  border-radius: 999px;
+  box-shadow: none;
+  padding-inline-start: 31px;
+}
+.friendsui-container .friendSearchInput[type=text]:hover { background-color: rgba(255, 255, 255, .14); }
+.friendsui-container .friendSearchInput[type=text]:focus {
+  color: var(--atv-text);
+  background-color: rgba(255, 255, 255, .18);
+  background-position: 9px center;
+  box-shadow: none;
+  padding-inline-start: 31px;
+}
+.friendsui-container .friendSearchInput::placeholder { font-style: normal; }
+
+/* Grupos */
+.friendsui-container .FriendsListContent .friendlistListContainer .friendGroup.onlineFriends,
+.friendsui-container .FriendsListContent .friendlistListContainer .friendGroup.offlineFriends {
+  background: transparent;
+  border-top-color: var(--atv-line);
+}
+.friendsui-container .friendGroup.taggedGroup,
+.friendsui-container .friendGroup.gameGroup { border-top-color: var(--atv-line); }
+.friendsui-container .FriendsListContent .friendlistListContainer .friendGroup:not(.friendRequests) .groupName {
+  color: var(--atv-text);
+  font-weight: 600;
+}
+
+/* Pessoas */
+.friendsui-container .friendStatusHover {
+  border-radius: 10px;
+  transition: background-color .2s var(--atv-ease);
+}
+.friendsui-container .friendStatusHover:hover,
+.friendsui-container .friendStatusHover.Friend_ContextMenuActive { background-color: rgba(255, 255, 255, .1); }
+.friendsui-container .friendGroup.friendRequests .friend:hover { background-color: transparent; }
+
+/* Conversas em grupo na lista */
+.friendsui-container .friendsListSectionTitle {
+  color: var(--atv-text);
+  letter-spacing: 0;
+  text-transform: none;
+  background-color: rgba(255, 255, 255, .06);
+}
+.friendsui-container .friendsListSectionTitle.chatSectionTitle:hover { background-color: rgba(255, 255, 255, .1); }
+.friendsui-container .ChatRoomListGroupItem,
+.friendsui-container .ChatRoomListGroupItem_header { border-radius: 10px; }
+.friendsui-container .ChatRoomListGroupItem.expanded {
+  background-color: rgba(255, 255, 255, .06);
+  box-shadow: none;
+}
+.friendsui-container .ChatRoomListGroupItem:hover .ChatRoomListGroupItem_header { background-color: rgba(255, 255, 255, .08); }
+.friendsui-container .ChatRoomListGroupItem .groupNameStatusContainer .chatRoomName { color: var(--atv-text); }
+.friendsui-container .ChatRoomListGroupItem .openGroupButton:hover { background-color: rgba(255, 255, 255, .16); }
+
+/* ---------- Conversas: abas ---------- */
+
+.friendsui-container .chatDialogs { background: var(--atv-bg); }
+.friendsui-container .chatWindow,
+.friendsui-container .chatWindow.SingleUserChat { background: var(--atv-bg); }
+
+.friendsui-container .titleBarContainer.ChatTabs {
+  background: #1f2024;
+  border-color: transparent;
+  box-shadow: none;
+}
+/* ChatTab, Active */
+.friendsui-container ._2XZq-_f6npaQdAgeRzKIkz { border-radius: 10px 10px 0 0; }
+.friendsui-container ._2XZq-_f6npaQdAgeRzKIkz::before,
+.friendsui-container ._2XZq-_f6npaQdAgeRzKIkz:last-of-type::after { background: var(--atv-line); }
+.friendsui-container ._2XZq-_f6npaQdAgeRzKIkz:hover:not(.Yd-DsWkYiFiYwpci--Yk_) { background-color: rgba(255, 255, 255, .08); }
+.friendsui-container ._2XZq-_f6npaQdAgeRzKIkz.Yd-DsWkYiFiYwpci--Yk_ { background-color: var(--atv-menu); }
+
+.friendsui-container .chatTabOpenFriendsList {
+  background-color: transparent;
+  box-shadow: none;
+}
+.friendsui-container .chatTabOpenFriendsList:hover { background-color: rgba(255, 255, 255, .1); }
+
+.friendsui-container .chatWindow .chatHeader,
+.friendsui-container .chatWindow.SingleUserChat .chatHeader { background: var(--atv-menu); }
+.friendsui-container .chatWindow .chatHeaderGradient { background: none; }
+
+/* ChatNoticeCtn: aviso no topo da conversa */
+.friendsui-container ._3wFuYH9O5rw8qUqBzD1L7w { box-shadow: none; }
+
+/* ---------- Conversas: mensagens ---------- */
+
+.friendsui-container .msgText:not(.MessageFromBlockedUser) { line-height: 1.45; }
+.friendsui-container .msg:not(.serverMsg):not(.ChatMsgSlashEmote):not(.ChatMessageErrorSending) .msgText:not(.MessageFromBlockedUser) { color: #e6e6ea; }
+.friendsui-container .ChatMessageBlock.SingletonMsg .FriendChatTimeStamp { background: linear-gradient(var(--atv-bg) 0% 60%, transparent 100%); }
+.friendsui-container .FriendChatTypingNotification {
+  color: var(--atv-muted);
+  background: linear-gradient(0deg, var(--atv-bg) 0 12px, transparent 80%);
+}
+.friendsui-container .msg.timeDivision:not(.new_messages) { color: #92929b; }
+
+.friendsui-container .chatImageContainer,
+.friendsui-container .chatImageContainer img,
+.friendsui-container .chatVideoContainer,
+.friendsui-container .BBCodeImageWrapper,
+.friendsui-container .OpenGraphImgContainer,
+.friendsui-container .ChatLargeImageContainer { border-radius: 12px; }
+.friendsui-container .BBCodeImageWrapper { background-color: transparent; }
+
+.friendsui-container .msg div.ChatMessageOpenGraph,
+.friendsui-container .msg div.SteamPublishedFile,
+.friendsui-container .chatRoomInviteInline.msg {
+  background: rgba(255, 255, 255, .07);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.friendsui-container .ChatMessageInvite,
+.friendsui-container .ChatMessageInvite.GroupAlreadyJoined,
+.friendsui-container .ChatMessageInvite.Inviter,
+.friendsui-container .ChatMessageInvite.InviteExpired {
+  background: rgba(255, 255, 255, .07);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+/* Addons: botões que aparecem sobre a mensagem */
+.friendsui-container ._3qYm9oxf8MdyvQDJgbfCrF ._10OzYaCdn7cgVMec9ozEJG {
+  background: var(--atv-menu);
+  border-radius: 999px;
+  padding: 5px 9px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+/* MessageReaction */
+.friendsui-container .UA15KlVbtDSJkqSpIAMIN {
+  background-color: rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.friendsui-container .UA15KlVbtDSJkqSpIAMIN:hover { background-color: rgba(255, 255, 255, .18); }
+
+.friendsui-container .ScrollToBottomButton { padding-bottom: 8px; }
+.friendsui-container .ScrollToBottomButton > span {
+  color: var(--atv-text);
+  background: var(--atv-menu);
+  border-radius: 999px;
+  padding: 6px 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+}
+
+/* ---------- Conversas: campo de mensagem ---------- */
+
+.friendsui-container .chatWindow .chatEntry { background-color: transparent; }
+
+/* chatEntryControls, com o campo e o botão de enviar */
+.friendsui-container ._3Ule3rolhZJiBN4yNNtk1s {
+  background-color: rgba(255, 255, 255, .1);
+  border-radius: 23px;
+  box-shadow: none;
+}
+/* chatTextarea */
+.friendsui-container ._113iuw_HlE_qSgt9cGWCSv {
+  color: var(--atv-text);
+  padding-inline-start: 16px;
+}
+/* chatSubmitButton; disabled é quando não há texto para enviar */
+.friendsui-container .RVIs84dAE6wHcjH9tkinc {
+  border-color: transparent;
+  border-radius: 999px;
+}
+.friendsui-container ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc { background: transparent; }
+.friendsui-container ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc:not(.jaQN2IyN4P8LZXJ6P11qy) { background: #0a84ff; }
+/* chatEntryActionsGroup */
+.friendsui-container ._2WfNoLBdfKwyutA6ho4aSH {
+  background: transparent;
+  box-shadow: none;
+}
+/* EmbedButton, EmoticonPickerButton e voz */
+.friendsui-container .RVIs84dAE6wHcjH9tkinc._3zOBeq5W4cNK3lRz_7aroW,
+.friendsui-container .RVIs84dAE6wHcjH9tkinc.Aupswi7-c-w3XwNO5cp2i,
+.friendsui-container .VoiceToggle.Inactive { background-color: transparent; }
+.friendsui-container .RVIs84dAE6wHcjH9tkinc._3zOBeq5W4cNK3lRz_7aroW:hover,
+.friendsui-container .RVIs84dAE6wHcjH9tkinc.Aupswi7-c-w3XwNO5cp2i:hover,
+.friendsui-container .VoiceToggle.Inactive:hover { background-color: rgba(255, 255, 255, .14); }
+.friendsui-container .ChatMessageEntryVoice { background-color: transparent; }
+.friendsui-container .VoiceToggle { border-radius: 999px; }
+.friendsui-container .VoiceToggle.Inactive { border-color: transparent; }
+
+/* Envio de arquivo */
+.friendsui-container .chatFileUploadPreviewContainer,
+.friendsui-container .chatFileUploadProgressContainer {
+  background: var(--atv-menu);
+  border-radius: 14px;
+}
+.friendsui-container .chatFileUploadPreviewContainer img { border-radius: 10px; }
+.friendsui-container .chatFileUploadBtn {
+  color: #111;
+  background: var(--atv-text);
+  border-radius: 999px;
+}
+
+/* ---------- Conversas em grupo ---------- */
+
+.friendsui-container .chatRoomGroupNavFooter { background-color: transparent; }
+.friendsui-container .chatRoomGroupNavColumn { box-shadow: none; }
+.friendsui-container .chatRoomMembers { border-inline-start-color: var(--atv-line); }
+.friendsui-container .chatRoomGroupHeader { border-bottom-color: var(--atv-line); }
+.friendsui-container .chatBody .ChatBodyControls { border-bottom-color: var(--atv-line); }
+.friendsui-container .chatBody .InnerChatTab,
+.friendsui-container .chatBody .ChatBodyControls .InnerChatTabs .InnerChatTab {
+  background-color: transparent;
+  border-radius: 10px 10px 0 0;
+}
+.friendsui-container .chatBody .ChatBodyControls .InnerChatTabs .InnerChatTab.Active {
+  color: var(--atv-text);
+  background-color: rgba(255, 255, 255, .1);
+}
+.friendsui-container .chatRoomVoiceChannel {
+  border-color: var(--atv-line);
+  border-radius: 10px;
+}
+.friendsui-container .chatRoomVoiceChannel:not(.ActiveVoiceChannel):hover {
+  background-color: rgba(255, 255, 255, .08);
+  box-shadow: none;
+}
+.friendsui-container .chatRoomVoiceChannel.ActiveVoiceChannel {
+  background-color: rgba(255, 255, 255, .12);
+  box-shadow: none;
+}
+.friendsui-container .chatMemberGameButton {
+  color: var(--atv-muted);
+  background-color: rgba(255, 255, 255, .1);
+  border-radius: 999px;
+}
+.friendsui-container .chatMemberGameButton:hover { background-color: rgba(255, 255, 255, .2); }
