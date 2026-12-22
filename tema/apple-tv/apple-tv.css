@@ -1,4 +1,4 @@
-/* Apple TV para Steam, v0.3.0
+/* Apple TV para Steam, v0.4.0
    Os nomes de classe são gerados pela Steam e podem mudar em atualizações.
    O nome original de cada um está no comentário do bloco. */
 
@@ -327,6 +327,21 @@
   text-transform: none;
 }
 
+/* RecentGame, ListElement: a fileira corta o que sai dela. O primeiro item cresce só para a
+   direita, e o largo (Landscape) cresce menos, para caber no espaço de 16 px até o vizinho */
+:is(._1esfEVxhqNfh8fzr_kEGKa, .b3wFR-A7udxD-EIp_rbqC):first-child .WYgDg9NyCcMIVuMyZ_NBC {
+  transform-origin: left center !important;
+}
+.WYgDg9NyCcMIVuMyZ_NBC {
+  outline-offset: -1px !important;
+}
+._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5:is(:hover, ._2YsY_x7hLyKlUqjX9bhn0R) {
+  transform: scale(1.03) !important;
+}
+._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5:hover:active {
+  transform: scale(1.01) !important;
+}
+
 /* ---------- Página do jogo ---------- */
 
 /* TopCapsule > ImgContainer: a arte se funde ao fundo */
@@ -497,6 +512,112 @@
   border-radius: 999px;
 }
 
+/* ---------- Cartões, notícias e campos: cantos arredondados ---------- */
+
+/* PartnerEvent*, EventBody: cartões de atividade. border-image impede o canto redondo */
+.LibriMVXcLl1HB60ZUp78,
+._1HZy7BvOZuPT8feUwadL4W,
+._1cTQlOcbPwx6RW55bVgCN,
+._1wJJQwnV-ssGrL0xveFujy,
+._1AYE16384J_ecLpN0sEYc5,
+.fmLfuqm0Lxq5iPS5EHCAW,
+._39Zk32AvV5cr6g-83IVRVS,
+.UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
+  border-image: none !important;
+  border-color: transparent !important;
+  border-radius: var(--atv-radius) !important;
+  overflow: hidden;
+}
+/* Imagens dentro dos cartões */
+.VytJzt3Z_t6332-n24Yrc,
+.kEp14Rg7b1yktZsbEIkZ8,
+.B-vCdL38RiJlhfSRgZv78 .SPz0ipLqfF1oAO7tdrkdY {
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+/* AchievementIconWrapper: ícones de conquista */
+._1fEbX-PfpZ2FhkhttWcm-V img {
+  border-radius: 8px;
+}
+/* PostTextEntryArea: "Diga algo sobre o jogo" */
+._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X {
+  border-radius: 12px !important;
+}
+._3x31AgESSlUqX3D4MTHv2m ._37e7DrDNmf1FmsMGA5y0A0 :is(.bACIuqv-b_9TztCczFK19, ._2JSyABqFEh-v_dwaTnBydR) {
+  border-radius: 10px;
+}
+/* DialogButton, DialogDropDown e campos de texto */
+.DialogButton,
+.DialogDropDown,
+.DialogTextInputBase {
+  border-radius: 10px !important;
+}
+/* Collection: cartões das coleções */
+._3IWn-2rn7x98o5fDd0rAxb {
+  background: rgba(255, 255, 255, .09) !important;
+  border: 0 !important;
+  border-radius: var(--atv-radius) !important;
+}
+._3IWn-2rn7x98o5fDd0rAxb .sZaUDqkKPd-EtHyaNfoKG svg {
+  border-radius: 8px !important;
+}
+
+/* AppPortraitHover: janelinha com os detalhes do jogo */
+._2sGn0cBsD44TjnUIh-lx9d {
+  border-radius: var(--atv-radius);
+}
+/* GameIconAndName: nome do jogo embaixo da notícia. GameIcon */
+._3_xMyCJAh_Dv99KgZ54P3j {
+  background-color: rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  padding-inline-end: 10px;
+}
+._3_xMyCJAh_Dv99KgZ54P3j:hover {
+  background-color: rgba(255, 255, 255, .2);
+}
+._3tdftHFf8tvdJW34S-KwjR {
+  border-radius: 6px;
+}
+/* LibraryItemActionButton: instalar, jogar etc. no canto da capa */
+._3AjoLnMNKxYmNTGTJCLfgs {
+  border-radius: 50% !important;
+}
+/* FeaturedCapsule: o botão do primeiro jogo fica branco, com o ícone escuro */
+.xp7A-08Y404Of3FBHqX32 ._3AjoLnMNKxYmNTGTJCLfgs {
+  background: var(--atv-text) !important;
+}
+.xp7A-08Y404Of3FBHqX32 ._3AjoLnMNKxYmNTGTJCLfgs svg {
+  filter: invert(1);
+}
+/* Bar e CollectionIcon: botão da grade de coleções. MenuHeader e filtros da lista */
+._2CEKFex6JMsAse2lqMMjUp ._3pSPluBgf0NeR1kkCLWMhR,
+._2CEKFex6JMsAse2lqMMjUp .nC-pL16iUnIRcaj1UVnwq {
+  background-color: transparent;
+  border-radius: 10px;
+}
+._2CEKFex6JMsAse2lqMMjUp ._3pSPluBgf0NeR1kkCLWMhR:hover {
+  background-color: rgba(255, 255, 255, .15);
+}
+._3mzKdQXht__YHo6PX1LmB6 {
+  border-radius: 8px;
+}
+/* Botões do topo: avisos, novidades, conta */
+._32TmRVFkc8HMIUZ-KnnKby,
+._1AcQ7PwcnBGsbAmuKOZHvd,
+._13vrqU6oOqmmxrsZSW5O39,
+._3arz-hc3FJ0QKXLPRUSaah,
+._5wILZhsLODVwGfcJ0hKmJ,
+.EdtW0igyTLSSiXq1Mcc8F,
+.RtSv39ZoBOySnb8XQ5hJf,
+._3yD46y5pd3zOGR7CzKs0mC,
+._2MD8aK_Q9dU8Sax4eiNYIp {
+  border-radius: 999px;
+}
+._3yD46y5pd3zOGR7CzKs0mC,
+._2MD8aK_Q9dU8Sax4eiNYIp {
+  overflow: hidden;
+}
+
 /* ---------- Menos movimento, se o Windows pedir ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -505,6 +626,7 @@
     transition: none !important;
   }
   ._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC:hover,
+  ._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5:hover,
   ._3DJLGrqzoQ5vMDI_4VG502._3DJLGrqzoQ5vMDI_4VG502 .WYgDg9NyCcMIVuMyZ_NBC:hover {
     transform: none !important;
   }

@@ -31,6 +31,11 @@ Para instalar só o visual, sem os sons, acrescente `-SemSons`.
 - Os sons antigos podem voltar. Rode o `instalar.ps1` de novo.
 - Ao abrir, a Steam restaura sons com tamanho diferente do original. Por isso os do tema são completados com silêncio até o mesmo tamanho.
 - Partes do visual podem parar de funcionar, porque a Steam gera os nomes das classes CSS e pode trocá-los. O nome original de cada uma está nos comentários do CSS.
+- O banner de promoção e os cartões de notícia do Big Picture usam nomes que o Millennium não traduz. Se voltarem a ficar quadrados, troque os nomes no comentário "Banner de promoção" do `bigpicture.css`.
+
+## Limites
+
+- O menu da esquerda (F1) e o menu rápido do Big Picture continuam com o visual da Steam: o Millennium não aplica temas nessas duas janelas.
 
 ## Pastas
 
