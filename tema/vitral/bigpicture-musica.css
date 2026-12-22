@@ -1,0 +1,5 @@
+/* Vitral para Steam: carregado pela opção "Música no Big Picture"; bigpicture.js lê esta marca. */
+
+:root {
+  --vitral-bp-musica: 1;
+}

@@ -195,6 +195,36 @@
         },
         "no": {}
       }
+    },
+    "Big Picture novo": {
+      "description": "Tela inicial com a arte do jogo em tela cheia e menu no topo. Desligado, volta ao visual anterior.",
+      "default": "yes",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-novo.css"
+          }
+        },
+        "no": {}
+      }
+    },
+    "Música no Big Picture": {
+      "description": "Trecho da trilha do jogo escolhido na tela inicial nova. O nome do jogo é pesquisado na Apple Music.",
+      "default": "yes",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-musica.css"
+          }
+        },
+        "no": {}
+      }
     }
   },
   "Patches": [
@@ -210,6 +240,6 @@
     { "MatchRegexString": "^SP Overlay:", "TargetCss": "sobreposicao.css" },
     { "MatchRegexString": ".ModalDialogPopup", "TargetCss": "sobreposicao.css" },
     { "MatchRegexString": "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$", "TargetCss": "login.css" },
-    { "MatchRegexString": ".*Big Picture.*", "TargetCss": "bigpicture.css" }
+    { "MatchRegexString": ".*Big Picture.*", "TargetCss": "bigpicture.css", "TargetJs": "bigpicture.js" }
   ]
 }

@@ -1,0 +1,103 @@
+/* Vitral para Steam: menu do botão Steam em linha, na parte de baixo do Big Picture.
+   Ele abre em uma janela própria da Steam, aonde o Millennium não chega: quem carrega este
+   arquivo é o bigpicture.js. Partes de cada item, em ordem: marca azul (só no atual), ícone e nome. */
+
+:root.vitral-lateral,
+.vitral-lateral body {
+  background: transparent !important;
+}
+.vitral-lateral [role="menu"] {
+  position: absolute !important;
+  inset: 0;
+  box-sizing: border-box;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: auto !important;
+  height: auto !important;
+  max-width: none;
+  margin: 0 !important;
+  padding-bottom: 34px;
+  overflow: visible !important;
+  background: linear-gradient(to bottom, rgba(10, 11, 15, 0), rgba(10, 11, 15, .8) 60%, rgba(10, 11, 15, .92)) !important;
+  opacity: 0;
+  transform: translateY(40px) !important;
+  transition: opacity .25s, transform .35s cubic-bezier(.2, .8, .2, 1) !important;
+}
+.vitral-lateral.vitral-aberto [role="menu"] {
+  opacity: 1;
+  transform: none !important;
+}
+/* Sombra do fim da coluna original */
+.vitral-lateral [role="menu"] > :last-child:not(:has([role="menuitem"])) {
+  display: none;
+}
+.vitral-lateral [role="menu"] > :has([role="menuitem"]) {
+  flex: none;
+  width: 56px;
+  overflow: visible;
+}
+.vitral-lateral [role="menuitem"] {
+  position: relative;
+  box-sizing: border-box;
+  justify-content: center !important;
+  width: 56px;
+  min-width: 56px;
+  height: 56px;
+  min-height: 56px;
+  max-height: none;
+  padding: 0 !important;
+  overflow: visible;
+  border-radius: 50%;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  background: none !important;
+  color: #d5d8e1 !important;
+  transform: none !important;
+  transform-origin: 50% !important;
+  animation: none !important;
+  transition: transform .2s, background .2s, outline-color .2s !important;
+}
+.vitral-lateral [role="menuitem"]:is(.gpfocus, :hover) {
+  background: #f7f8fb !important;
+  color: #111 !important;
+  outline-color: #fff;
+  transform: scale(1.18) !important;
+}
+.vitral-lateral [role="menuitem"] > :nth-last-child(3) {
+  display: none;
+}
+.vitral-lateral [role="menuitem"] > :nth-last-child(2) {
+  color: inherit !important;
+  transform: none !important;
+}
+.vitral-lateral [role="menuitem"] svg {
+  width: 23px;
+  height: 23px;
+}
+.vitral-lateral [role="menuitem"] > :last-child {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  opacity: 0 !important;
+  transform: translateX(-50%) !important;
+  transition: opacity .2s !important;
+}
+.vitral-lateral [role="menuitem"]:is(.gpfocus, :hover) > :last-child {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitral-lateral [role="menu"],
+  .vitral-lateral [role="menuitem"] {
+    transition: none !important;
+  }
+}

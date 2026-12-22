@@ -1,0 +1,298 @@
+/* Vitral para Steam: tela inicial nova do Big Picture.
+   Carregado pela opção "Big Picture novo"; bigpicture.js cuida da arte, do menu e da música. */
+
+:root {
+  --vitral-bp-novo: 1;
+  --vitral-noite: #111216;
+}
+
+/* RecentGamesContainer: a fila desce para o pé da tela. --vitral-inicio e --vitral-fila orientam o script */
+._2_cRkGdbegoIbiRsy_-I7 {
+  --vitral-inicio: 1;
+  position: relative;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  height: 100vh !important;
+  padding-bottom: 12px !important;
+  background: var(--vitral-noite);
+}
+/* RecentGamesInnerContainer */
+._282X0J4BtrSF1IXctmOe-X {
+  --vitral-fila: 1;
+  /* capas menores, sem mexer nas medidas que a Steam usa para andar na fila */
+  width: 138.89% !important;
+  transform: scale(.72);
+  transform-origin: 0 100%;
+}
+/* Sem a barra de baixo, a fila desce a altura que era dela */
+.vitral-sem-barra ._282X0J4BtrSF1IXctmOe-X {
+  translate: 0 40px;
+}
+/* Página fixa, só com os jogos: some tudo que vem depois da área de recentes
+  : novidades, amigos e recomendados. A rolagem fica travada */
+._39tNvaLedsTrVh0fFsP4Jm ~ * {
+  display: none !important;
+}
+._3PhGYbMWIcIaZCfllWN19N {
+  overflow: hidden !important;
+}
+/* GamepadLibrary e BasicHome */
+html .ZBBhezbBR4VJYysmVhF3_,
+html ._3LYP1SIxyoky-yW9Ug_1fq.b084mAvY8rgVMr3H04g9g {
+  background: var(--vitral-noite) !important;
+}
+/* RecentGamesBackgroundContainer: a arte original fica escondida, mas carregada */
+.QNkOtW3xS-yj6LviWHvnd {
+  opacity: 0 !important;
+}
+/* SubMessage: "Jogar" embaixo do nome */
+._282X0J4BtrSF1IXctmOe-X ._1BtXgm_u14cFdsGMjTpY59 {
+  display: none !important;
+}
+/* CarouselCapsuleBackgroundGlow: brilho atrás da capa */
+._282X0J4BtrSF1IXctmOe-X ._1H3KfkJV5jxe2CR41DtUi0 {
+  display: none !important;
+}
+/* CarouselGameLabel e título */
+._282X0J4BtrSF1IXctmOe-X .ZkD6We6MqGbOsa9K3yiY3,
+._35iRep_MLGWeAmkLbeny7R {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .7);
+}
+
+/* ---------- Arte ---------- */
+
+#vitral-palco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#vitral-palco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(17, 18, 22, .5), rgba(17, 18, 22, 0) 14%, rgba(17, 18, 22, 0) 52%, rgba(17, 18, 22, .72) 80%, #111216 100%);
+}
+.vitral-arte {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity .6s, transform 1.4s cubic-bezier(.2, .8, .2, 1);
+}
+.vitral-arte.vitral-on {
+  opacity: 1;
+  transform: none;
+}
+.vitral-arte img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+/* Arte larga: inteira na largura da tela, com ela mesma desfocada por trás */
+.vitral-faixa .fundo {
+  filter: blur(60px) brightness(.6);
+  transform: scale(1.2);
+}
+.vitral-faixa .frente {
+  height: auto;
+  bottom: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent);
+}
+
+/* ---------- Menu do topo ---------- */
+
+#vitral-menu {
+  position: fixed;
+  top: 5px;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(20, 21, 26, .72);
+  backdrop-filter: blur(24px);
+}
+#vitral-menu[hidden] {
+  display: none;
+}
+#vitral-menu button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 999px;
+  outline: 2px solid transparent;
+  background: none;
+  color: #d9dae0;
+  font: 600 13px/1.2 "Motiva Sans", "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: background .25s, color .25s, outline-color .2s;
+}
+#vitral-menu svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+#vitral-menu button:hover {
+  color: #fff;
+}
+#vitral-menu button[aria-current] {
+  background: #f5f5f7;
+  color: #111;
+}
+#vitral-menu button.vitral-foco {
+  outline-color: rgba(255, 255, 255, .6);
+  outline-offset: 2px;
+}
+#vitral-menu button.vitral-foco:not([aria-current]) {
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+}
+/* Com o menu escolhido, a capa perde força. LibraryItemBox */
+.vitral-no-menu .BasicUI .WYgDg9NyCcMIVuMyZ_NBC.gpfocus {
+  outline-color: rgba(255, 255, 255, .3);
+}
+
+/* Capa escolhida com o mouse: mesmo contorno do controle */
+.BasicUI [data-vitral-escolhida] .WYgDg9NyCcMIVuMyZ_NBC {
+  transform: scale(1.05) !important;
+  outline-color: rgba(255, 255, 255, .8);
+  z-index: 12;
+}
+
+/* ---------- Busca do cabeçalho ---------- */
+
+/* Fechada: só a lupa, primeiro ícone do canto. Partes do campo da Steam, em ordem:
+   fundo branco, lupa da esquerda, campo, lupa da direita */
+#header :has(> input[type="search"]) {
+  position: relative;
+  flex: 0 0 32px !important;
+  box-sizing: border-box;
+  width: 32px;
+  min-width: 32px !important;
+  height: 32px !important;
+  margin: 0 6px;
+  padding: 0 !important;
+  overflow: visible !important;
+  border-radius: 999px;
+  background: none !important;
+  color: #fff !important;
+}
+#header :has(> input[type="search"]):hover {
+  background: rgba(255, 255, 255, .16) !important;
+}
+#header :has(> input[type="search"]) > :first-child,
+#header :has(> input[type="search"]) > :nth-child(2) {
+  display: none !important;
+}
+#header input[type="search"] {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  min-width: 0 !important;
+  opacity: 0 !important;
+  cursor: pointer;
+}
+#header input[type="search"] + * {
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  color: inherit !important;
+  pointer-events: none;
+}
+:root:not(.vitral-busca) #header :has(> input[type="search"].gpfocus) {
+  background: #f5f5f7 !important;
+  color: #111 !important;
+}
+/* Aberta: o campo fica no lugar do menu, que some */
+.vitral-busca #header :has(> input[type="search"]) {
+  --searchbar-placeholder-color: #b4b6c0;
+  --searchbar-placeholder-opacity: 1;
+  --searchbar-placeholder-translate: 0px;
+  position: fixed;
+  top: 4px;
+  left: 50%;
+  width: min(560px, 42vw);
+  margin: 0;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(20, 21, 26, .8) !important;
+  backdrop-filter: blur(24px);
+}
+.vitral-busca #header input[type="search"] {
+  box-sizing: border-box;
+  padding: 0 14px 0 42px;
+  opacity: 1 !important;
+  color: #f5f5f7 !important;
+  caret-color: #fff !important;
+  border: 0;
+  outline: none;
+  background: none !important;
+  cursor: text;
+}
+.vitral-busca #header input[type="search"] + * {
+  right: auto;
+  left: 14px;
+}
+/* Na tela inicial, sem a faixa escura que aparece ao selecionar um ícone do canto */
+[data-vitral-tela="home"] #header::before {
+  background: none !important;
+  backdrop-filter: none !important;
+}
+/* Letras dos botões ao lado das abas da Biblioteca */
+[data-vitral-tela="library"] :has(> [role="tablist"]) > :not([role="tablist"]) {
+  visibility: hidden;
+}
+
+/* ---------- Menu do botão Steam ---------- */
+
+/* mV0XPo884B8- é o espaço que a Steam reserva para a janela desse menu (nome atual, dezembro de 2026):
+   passa da coluna da esquerda para uma faixa embaixo. O visual dele está em bigpicture-lateral.css.
+   Com um jogo aberto a Steam junta o painel do jogo ali, e tudo fica como no original */
+.vitral-lateral .mV0XPo884B8- {
+  top: auto;
+  right: 0;
+  bottom: 40px;
+  width: 100%;
+  height: 170px;
+}
+.vitral-lateral.vitral-sem-barra .mV0XPo884B8- {
+  bottom: 0;
+}
+.vitral-lateral[data-vitral-tela="home"] :has(> .mV0XPo884B8-) {
+  background: linear-gradient(to bottom, rgba(5, 6, 10, .2), rgba(5, 6, 10, .4) 45%, rgba(5, 6, 10, .95) 88%);
+  backdrop-filter: none;
+}
+._282X0J4BtrSF1IXctmOe-X,
+#vitral-menu {
+  transition: opacity .25s;
+}
+.vitral-aberto ._282X0J4BtrSF1IXctmOe-X,
+.vitral-aberto #vitral-menu {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitral-arte,
+  #vitral-menu,
+  #vitral-menu button {
+    transition: none;
+  }
+}
