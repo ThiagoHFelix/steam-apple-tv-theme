@@ -1,0 +1,99 @@
+/* Apple TV para Steam: notificações
+   Carregado na janela principal (botão do sino), no menu do sino e nos avisos do canto da tela.
+   Os nomes de classe são gerados pela Steam; o original de cada um está no comentário.
+   As cores de status (online, em jogo) continuam as da Steam. */
+
+:root {
+  --atv-menu: #36373d;
+  --atv-text: #f5f5f7;
+  --atv-muted: #c0c0c7;
+  --atv-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Botão do sino ---------- */
+
+/* NotificationsButton; HasNew, WasNew e NoNew: com novidade, recém-vista e sem novidade */
+.RtSv39ZoBOySnb8XQ5hJf { border-radius: 999px; }
+.RtSv39ZoBOySnb8XQ5hJf._9YK5IY219Pm_F53DAxyYp,
+.RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt { background-color: rgba(255, 255, 255, .1); }
+.RtSv39ZoBOySnb8XQ5hJf._9YK5IY219Pm_F53DAxyYp:not(._1QQWjaXmb1eTHZpeIhQA_5):hover,
+.RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt:not(._1QQWjaXmb1eTHZpeIhQA_5):hover { background-color: rgba(255, 255, 255, .2); }
+.RtSv39ZoBOySnb8XQ5hJf._3L1c8C0o_xXzPy26aoLBFd { background-color: #248a3d; }
+.RtSv39ZoBOySnb8XQ5hJf._3L1c8C0o_xXzPy26aoLBFd:not(._1QQWjaXmb1eTHZpeIhQA_5):hover { background-color: #2fa34b; }
+
+/* ---------- Menu do sino ---------- */
+
+/* NotificationsMenu */
+._1UgM1Pm8SbTWX7_2f-crGt {
+  color: var(--atv-text);
+  background: var(--atv-menu) !important;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  box-shadow: none;
+}
+/* NotificationHeader e AllNotificationsButton ("Ver tudo") */
+.MCa4RMSvWJwwWjcZP2wTT { padding: 8px 6px 8px 10px; }
+.MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva {
+  color: var(--atv-text);
+  background-color: rgba(255, 255, 255, .14);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva:hover { background-color: rgba(255, 255, 255, .26); }
+
+/* NotificationsMenuScrollable */
+._3sTMvhkGXqBzwhsP2-IA5P::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, .22);
+  border-radius: 999px;
+}
+/* NotificationsMenuEntriesContainer */
+._2m6H7Jmk-G-Nrbif_wDoTx { gap: 4px; }
+
+/* StandardTemplateDesktop e PinnedTemplateDesktop: cada notificação. Unread: ainda não lida */
+._1GcAugE5c4nbBUwrA4_xwS,
+.j9jQA6QaLJ23lyfuo9nY6 {
+  border-radius: 10px;
+  transition: background-color .2s var(--atv-ease);
+}
+._1GcAugE5c4nbBUwrA4_xwS { background: rgba(255, 255, 255, .04); }
+._1GcAugE5c4nbBUwrA4_xwS._1YAQHDHv4hsPaauccvAFtn { background: rgba(255, 255, 255, .12); }
+._1GcAugE5c4nbBUwrA4_xwS:hover,
+._1GcAugE5c4nbBUwrA4_xwS._1YAQHDHv4hsPaauccvAFtn:hover,
+.j9jQA6QaLJ23lyfuo9nY6:hover { background: rgba(255, 255, 255, .2); }
+
+/* EmptyNotificationsBody */
+.p2CKe5nuC_8YgWL_lZbNn .cam5nVZiJHP17RZlbXzmE { color: var(--atv-muted); }
+
+/* ---------- Avisos no canto da tela ---------- */
+
+/* DesktopToastPopup. O contorno fica por dentro para não mudar o tamanho da janela do aviso */
+._1OOQPJx0nCNP9ME9toCmV7 {
+  background: var(--atv-menu);
+  border-radius: 14px;
+  outline: 1px solid rgba(255, 255, 255, .12);
+  outline-offset: -1px;
+  overflow: hidden;
+  transition: background-color .2s var(--atv-ease);
+}
+._1OOQPJx0nCNP9ME9toCmV7:hover { background: #45464e; }
+/* DesktopToastBackground: marca d'água da Steam */
+._1OOQPJx0nCNP9ME9toCmV7 ._3RkGkNRNheAkoRA3migph5 { display: none; }
+
+/* ---------- Texto e imagem, no menu e nos avisos ---------- */
+
+/* DesktopToastTemplate; StandardLogoDimensions: imagem do jogo ou do amigo */
+._1GcAugE5c4nbBUwrA4_xwS ._1KIwOtwkYQUtRoPyxlh3G-,
+._3ENh9LzRnZgfTyfxp_J2rr ._1KIwOtwkYQUtRoPyxlh3G- {
+  border-radius: 9px;
+  overflow: hidden;
+}
+/* Title, Icon e StandardNotificationSubText */
+._1GcAugE5c4nbBUwrA4_xwS ._18PwvOcpWfW3M8j2-bEPPJ,
+._3ENh9LzRnZgfTyfxp_J2rr ._18PwvOcpWfW3M8j2-bEPPJ,
+._1GcAugE5c4nbBUwrA4_xwS ._2F0wqsu2mqsHxBSJcu1sPJ,
+._3ENh9LzRnZgfTyfxp_J2rr ._2F0wqsu2mqsHxBSJcu1sPJ,
+._1GcAugE5c4nbBUwrA4_xwS ._2yUEtF_eCucoxdu85zlOCp,
+._3ENh9LzRnZgfTyfxp_J2rr ._2yUEtF_eCucoxdu85zlOCp { color: var(--atv-muted); }
+/* StandardNotificationDescription */
+._1GcAugE5c4nbBUwrA4_xwS ._3fUrGm-WHq3qxIpSqRZDgc,
+._3ENh9LzRnZgfTyfxp_J2rr ._3fUrGm-WHq3qxIpSqRZDgc { color: var(--atv-text); }
