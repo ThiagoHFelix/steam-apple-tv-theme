@@ -1,0 +1,6 @@
+/* Grafite e gelo */
+html:root {
+  --vitral-luz-1: 150 180 215;
+  --vitral-luz-2: 110 125 150;
+  --vitral-bg: rgb(30 32 37);
+}

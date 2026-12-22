@@ -1,0 +1,6 @@
+/* Verde aurora */
+html:root {
+  --vitral-luz-1: 60 200 150;
+  --vitral-luz-2: 60 110 200;
+  --vitral-bg: rgb(21 30 31);
+}

@@ -1,0 +1,6 @@
+/* Vinho e ameixa */
+html:root {
+  --vitral-luz-1: 205 70 110;
+  --vitral-luz-2: 115 60 150;
+  --vitral-bg: rgb(31 23 31);
+}

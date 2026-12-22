@@ -8,7 +8,7 @@ if (-not (Test-Path $temas)) { throw "Millennium nao encontrado em $Steam. Insta
 
 $destino = Join-Path $temas 'vitral'
 New-Item -ItemType Directory -Force $destino | Out-Null
-Copy-Item (Join-Path $PSScriptRoot 'tema\vitral\*') $destino -Force
+Copy-Item (Join-Path $PSScriptRoot 'tema\vitral\*') $destino -Recurse -Force
 Write-Output "Tema copiado para $destino"
 
 if (-not $SemSons) {

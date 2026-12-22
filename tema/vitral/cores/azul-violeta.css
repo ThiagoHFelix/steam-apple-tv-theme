@@ -1,0 +1,6 @@
+/* Azul e violeta */
+html:root {
+  --vitral-luz-1: 72 132 255;
+  --vitral-luz-2: 152 84 255;
+  --vitral-bg: rgb(24 25 34);
+}

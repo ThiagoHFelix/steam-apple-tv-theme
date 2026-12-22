@@ -1,0 +1,6 @@
+/* Âmbar e cobre */
+html:root {
+  --vitral-luz-1: 235 150 70;
+  --vitral-luz-2: 165 75 60;
+  --vitral-bg: rgb(33 28 26);
+}

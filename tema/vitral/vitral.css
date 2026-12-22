@@ -3,8 +3,16 @@
    O nome original de cada um está no comentário do bloco. */
 
 :root {
-  --vitral-bg: #26272b;
-  --vitral-scene: radial-gradient(120% 75% at 62% -12%, #494b55 0%, #32333a 42%, #26272b 78%);
+  /* Cor da luz: cada arquivo de cores/ troca estes três valores. --vitral-intensidade vem do Millennium */
+  --vitral-luz-1: 150 180 215;
+  --vitral-luz-2: 110 125 150;
+  --vitral-bg: rgb(30 32 37);
+  --vitral-forca: calc(var(--vitral-intensidade, 100) / 100);
+  --vitral-scene:
+    radial-gradient(75% 85% at 5% 0%, rgb(var(--vitral-luz-1) / calc(.42 * var(--vitral-forca))), transparent),
+    radial-gradient(75% 90% at 98% 100%, rgb(var(--vitral-luz-2) / calc(.38 * var(--vitral-forca))), transparent),
+    radial-gradient(60% 60% at 75% 0%, rgb(var(--vitral-luz-2) / calc(.16 * var(--vitral-forca))), transparent);
+  --vitral-lado: linear-gradient(to bottom, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
   --vitral-glass: rgba(44, 45, 52, .72);
   --vitral-menu: #36373d;
   --vitral-text: #f5f5f7;
@@ -45,7 +53,11 @@
 ._2Dd4T78PcCTUVgOtDGFY5j,
 ._2gSXCB6PbOlMxslr8hm6dm,
 :has(> ._2AUVZlzQq67qe3yhLZsPPB) {
-  background: var(--vitral-scene) right 0 top -79px / 100vw 100vh no-repeat var(--vitral-bg) !important;
+  background-color: var(--vitral-bg) !important;
+  background-image: var(--vitral-scene) !important;
+  background-position: right 0 top -79px !important;
+  background-size: 100vw 100vh !important;
+  background-repeat: no-repeat !important;
 }
 /* AppDetailsMain: linha fina no topo do conteúdo */
 ._2Nq6ov7A1hGcHXVOXNt_OE {
@@ -62,28 +74,32 @@
 
 /* ---------- Lista da esquerda ---------- */
 
-/* Container: painel de vidro flutuante. Sem overflow hidden, para não cortar o painel do filtro */
+/* Container: painel de vidro fumê flutuante, com luz azul no alto e violeta embaixo.
+   A luz é desenhada no próprio painel, porque atrás dele só há cinza para desfocar.
+   Sem overflow hidden, para não cortar o painel do filtro */
 ._9sPoVBFyE_vE87mnZJ5aB ._3x1HklzyDs4TEjACrRO2tB {
   height: calc(100% - 16px);
   margin: 8px 4px 8px 8px;
   padding: 4px 2px 8px;
   box-sizing: border-box;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, .085), rgba(255, 255, 255, .045)) !important;
-  border: 1px solid rgba(255, 255, 255, .09);
+  background: var(--vitral-lado) !important;
+  border: 0;
   border-radius: 18px;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, .32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    0 14px 34px rgba(0, 0, 0, .34) !important;
 }
 
 /* HomeBox (Página inicial) e CollectionsButton (grade): sem as caixas quadradas */
 ._3AhYljPF4e4E8LaBt-FoY0,
 ._2CEKFex6JMsAse2lqMMjUp {
-  border-radius: 10px;
+  border-radius: 999px;
 }
 ._3AhYljPF4e4E8LaBt-FoY0 > *,
 ._2CEKFex6JMsAse2lqMMjUp > * {
-  background: rgba(255, 255, 255, .09) !important;
+  background: rgba(255, 255, 255, .12) !important;
   border-color: transparent !important;
-  border-radius: 10px !important;
+  border-radius: 999px !important;
   box-shadow: none !important;
 }
 ._2CEKFex6JMsAse2lqMMjUp > * {
@@ -91,7 +107,7 @@
 }
 ._3AhYljPF4e4E8LaBt-FoY0 > *:hover,
 ._2CEKFex6JMsAse2lqMMjUp > *:hover {
-  background: rgba(255, 255, 255, .15) !important;
+  background: rgba(255, 255, 255, .2) !important;
 }
 
 /* SectionHeader (FAVORITOS etc.): Container > SectionHeaderContent.
@@ -117,7 +133,7 @@
   border-radius: 8px;
 }
 ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph {
-  color: var(--vitral-muted);
+  color: #dcdce4;
 }
 ._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj {
   background-color: rgba(255, 255, 255, .09);
@@ -125,13 +141,13 @@
 }
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9,
 ._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ {
-  background-color: rgba(255, 255, 255, .17);
-  box-shadow: none;
+  background-color: rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
 }
 ._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ:hover,
 ._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj,
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9:hover {
-  background-color: rgba(255, 255, 255, .24) !important;
+  background-color: rgba(255, 255, 255, .28) !important;
 }
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 :hover,
 ._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ :hover {
@@ -163,7 +179,7 @@
 
 /* Container: campo de busca em formato de pílula */
 ._20QAC4WMXm8qFE8waUT5oo:not(._3qwXPrhpZYqVbJxrZDrvjy) {
-  background: rgba(255, 255, 255, .08) !important;
+  background: rgba(255, 255, 255, .12) !important;
   border-color: transparent;
   border-radius: 16px;
 }
@@ -785,7 +801,11 @@
 
 /* DownloadsPage: o mesmo fundo da janela, alinhado a ela */
 ._1bq4x9pa4-9RLY-dXWUZTp {
-  background: var(--vitral-scene) right 0 top -79px / 100vw 100vh no-repeat var(--vitral-bg) !important;
+  background-color: var(--vitral-bg) !important;
+  background-image: var(--vitral-scene) !important;
+  background-position: right 0 top -79px !important;
+  background-size: 100vw 100vh !important;
+  background-repeat: no-repeat !important;
 }
 /* Section Active Empty, RightSection e HeroAndLogo Empty: topo sem nenhum download */
 ._3Mbhnlk1Go2j8yCdjthzc7.IbePLaw-vSvhG1GTenYFg._2KB3yVOsiRCK9qK6mwKl9c,
@@ -1189,4 +1209,42 @@
   ._3DJLGrqzoQ5vMDI_4VG502._3DJLGrqzoQ5vMDI_4VG502 .WYgDg9NyCcMIVuMyZ_NBC:hover {
     transform: none !important;
   }
+}
+
+/* ---------- Opções do tema no painel do Millennium ---------- */
+
+/* FieldLabel, o valor escolhido e FieldDescription */
+.MillenniumDesktopSidebar[data-focused-item-type="THEME"] :is(._3jMlJm4PQCA8SfNlUR99Fo, .DialogDropDown, .MillenniumThemeSliderValue) {
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+.MillenniumDesktopSidebar[data-focused-item-type="THEME"] ._1W1to_azoBRG95oNAFpf9Q {
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+/* DialogDropDownMenu_Item: cada linha da lista que abre */
+._2oAiZidGyUxL-hfupFDQ2m {
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+/* Botão criado por aplicar.js */
+#vitral-aplicar {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vitral-text);
+  color: #111;
+  font: 500 13px/18px "Motiva Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+#vitral-aplicar:hover {
+  background: #fff;
+}
+#vitral-aplicar:focus-visible {
+  outline: 2px solid var(--vitral-text);
+  outline-offset: 2px;
 }

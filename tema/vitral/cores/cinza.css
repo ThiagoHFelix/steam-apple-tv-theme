@@ -1,0 +1,7 @@
+/* Cinza original */
+html:root {
+  --vitral-luz-1: 150 152 165;
+  --vitral-luz-2: 120 122 135;
+  --vitral-bg: rgb(38 39 43);
+  --vitral-scene: radial-gradient(120% 75% at 62% -12%, #494b55 0%, #32333a 42%, #26272b 78%);
+}

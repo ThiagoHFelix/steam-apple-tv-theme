@@ -5,8 +5,123 @@
   "version": "0.4.0",
   "tags": ["Dark", "Minimal"],
   "UseDefaultPatches": false,
+  "Conditions": {
+    "Cor": {
+      "description": "Cor da luz por trás do vidro.",
+      "default": "Grafite e gelo",
+      "values": {
+        "Grafite e gelo": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/grafite.css"
+          }
+        },
+        "Azul e violeta": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/azul-violeta.css"
+          }
+        },
+        "Azul-petróleo": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/petroleo.css"
+          }
+        },
+        "Vinho e ameixa": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/vinho.css"
+          }
+        },
+        "Âmbar e cobre": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/ambar.css"
+          }
+        },
+        "Verde aurora": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/aurora.css"
+          }
+        },
+        "Cinza original": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/cinza.css"
+          }
+        }
+      }
+    },
+    "Luz": {
+      "description": "Onde a cor aparece.",
+      "default": "Janela toda",
+      "values": {
+        "Janela toda": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/luz-janela.css"
+          }
+        },
+        "Só no menu da esquerda": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$"
+            ],
+            "src": "cores/luz-menu.css"
+          }
+        }
+      }
+    },
+    "Intensidade": {
+      "description": "Força da cor. Não muda o Cinza original com a luz na janela toda.",
+      "default": "100",
+      "slider": {
+        "min": 30,
+        "max": 150,
+        "step": 10,
+        "unit": "",
+        "cssVariable": "--vitral-intensidade"
+      }
+    }
+  },
   "Patches": [
-    { "MatchRegexString": "^Steam$", "TargetCss": "vitral.css" },
+    { "MatchRegexString": "^Steam$", "TargetCss": "vitral.css", "TargetJs": "aplicar.js" },
     { "MatchRegexString": "Menu$", "TargetCss": "vitral.css" },
     { "MatchRegexString": "Supernav$", "TargetCss": "vitral.css" },
     { "MatchRegexString": ".friendsui-container", "TargetCss": "amigos.css" },
