@@ -1,0 +1,139 @@
+/* Vitral para Steam: sobreposição dentro dos jogos (Shift+Tab)
+   Carregado na tela da sobreposição e nas janelas que ela abre. Os nomes de classe são gerados;
+   o original de cada um está no comentário.
+   Wrapper e OverlayPopup ficam de propósito com uma classe só e sem !important: quando há janelas
+   fixadas sobre o jogo, a Steam deixa os dois transparentes com um seletor mais específico. */
+
+:root {
+  --vitral-sob-bg: #26272b;
+  --vitral-sob-text: #f5f5f7;
+  --vitral-sob-muted: #c0c0c7;
+  --vitral-sob-glass: rgba(255, 255, 255, .06);
+  --vitral-sob-hover: rgba(255, 255, 255, .14);
+  --vitral-sob-line: rgba(255, 255, 255, .08);
+}
+
+/* ---------- Fundo ---------- */
+
+/* Wrapper: escurece o jogo */
+._3b_pllMxcr_an1aQ5goWvB {
+  background: linear-gradient(rgba(28, 29, 33, .72), rgba(28, 29, 33, .84));
+  box-shadow: none;
+}
+
+/* ---------- Topo ---------- */
+
+/* TopSection > BackToGameBtn */
+.fi6UDkxJq66MLo2z9wabQ .mh8m9p4PBg_Qrev1bfTzc {
+  background: var(--vitral-sob-text) !important;
+  color: #111 !important;
+  border-radius: 50%;
+}
+.fi6UDkxJq66MLo2z9wabQ .mh8m9p4PBg_Qrev1bfTzc:hover { background: #fff !important; }
+.fi6UDkxJq66MLo2z9wabQ .mh8m9p4PBg_Qrev1bfTzc > svg { color: #111; }
+/* GameName, CurrentTime e KBShortcut */
+.fi6UDkxJq66MLo2z9wabQ :is(._3mi5HRDMAPghEFc-zYaLdB, ._2gQ69IwRa_DeSORPxG5wu0) {
+  color: var(--vitral-sob-text) !important;
+  font-weight: 600 !important;
+}
+.fi6UDkxJq66MLo2z9wabQ ._2EuLvYoO3iAtbpE0XEao8d { color: var(--vitral-sob-muted) !important; }
+/* ExitGameBtn */
+.fi6UDkxJq66MLo2z9wabQ .BoygotvcKo4DC4dSix8G3 {
+  background: rgba(255, 255, 255, .12) !important;
+  color: var(--vitral-sob-text) !important;
+  filter: none !important;
+  border-radius: 999px;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.fi6UDkxJq66MLo2z9wabQ .BoygotvcKo4DC4dSix8G3:hover {
+  background: #d70015 !important;
+  color: #fff !important;
+}
+
+/* ---------- Barra de botões ---------- */
+
+/* ToolbarContainer > Toolbar: a altura fixa de 50px não acompanha a barra na lateral */
+._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n {
+  height: auto !important;
+  padding: 8px;
+  background: rgba(54, 55, 61, .88);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 34px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+}
+._3OzkVrQFFPv0aV41N4MrHV._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n { border-radius: 24px; }
+/* ToolbarButton */
+._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L {
+  background: transparent !important;
+  color: var(--vitral-sob-text);
+  border-radius: 999px;
+}
+._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L:hover { background: var(--vitral-sob-hover) !important; }
+/* Toggled: janela aberta. O Millennium ainda não traduz _1BXjK5v8XI_SEhGola5ftn, então o nome atual
+   da Steam vai junto. Se o botão aberto voltar a ficar sem destaque, troque KbOXXb3oaVo- */
+._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L:is(._1BXjK5v8XI_SEhGola5ftn, .KbOXXb3oaVo-),
+._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L:is(._1BXjK5v8XI_SEhGola5ftn, .KbOXXb3oaVo-):hover {
+  background: var(--vitral-sob-text) !important;
+  color: #111 !important;
+}
+/* TimelineHintContainer: Content e Triangle do aviso sobre a barra */
+._2Pb44QTSnDyc5GLNnVtegN ._2vsDU46uDOtqK3-Kv9HFyo {
+  background: #36373d;
+  border-radius: 14px;
+}
+._2Pb44QTSnDyc5GLNnVtegN ._2MX8QwL5Xjaa7uGP7hNIbc { background: #36373d; }
+
+/* ---------- Janelas da sobreposição ---------- */
+
+/* OverlayPopup */
+.C9tvuqqEXGcrkcAtHrQ_R { background: var(--vitral-sob-bg); }
+.C9tvuqqEXGcrkcAtHrQ_R .title-area-children { color: var(--vitral-sob-muted); }
+/* BrowserViewHost: só a moldura em volta da página */
+.C9tvuqqEXGcrkcAtHrQ_R ._3JV6-V6z0SKmNu6TlI1Bdr { background: var(--vitral-sob-bg); }
+/* PinWindowButton Pinned e FlipWindowButton Flipped: ligados */
+.C9tvuqqEXGcrkcAtHrQ_R :is(._3EcEdRFCaMHk3xQ16qirtm._1dJ6yrpvLYTTBOt2IhFPua, .EMpALkio49OZ9ttf0_k55._34zIwYKgEUJFl89eBq-bJh) { color: var(--vitral-sob-text); }
+/* OverlayBroadcast > Title */
+._261QWxD_M8BWs5NmrMGWOa ._8psoSufVYDVse0ipM3SkP { color: var(--vitral-sob-text); }
+
+/* ---------- Visão geral do jogo ---------- */
+
+/* GameOverview > GameOverviewSection */
+._27m9Qbg4ShilOgwvYZWV8l { background: var(--vitral-sob-bg); }
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 {
+  background: var(--vitral-sob-glass) !important;
+  border: 1px solid var(--vitral-sob-line);
+  border-radius: 14px;
+}
+/* GameOverviewSectionHeader; IsDragging: bloco sendo arrastado */
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2wBK7MqJSrj6QCxf3357yL {
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--vitral-sob-text);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+._27m9Qbg4ShilOgwvYZWV8l .-AETeIlbutpdtPQANmNIa ._1vG-vFfwpDeNStVbyo1Qy6 { background: #36373d !important; }
+/* ViewPlayersBtn */
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2NLwfYHr9KUJZ7LD9nkyva {
+  background: var(--vitral-sob-hover) !important;
+  color: var(--vitral-sob-text);
+  border-radius: 999px;
+}
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2NLwfYHr9KUJZ7LD9nkyva:hover { background: rgba(255, 255, 255, .24) !important; }
+/* Screenshot */
+._27m9Qbg4ShilOgwvYZWV8l .ZLlpmN3vSIU5A2UxyOrsd .f99W0tT-JFL_k2wpg5n07,
+._27m9Qbg4ShilOgwvYZWV8l .ZLlpmN3vSIU5A2UxyOrsd .f99W0tT-JFL_k2wpg5n07 img { border-radius: 10px; }
+/* RecentAchievement, GuideListItem e RecentNewsItem */
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 :is(.nzZlhFJAzKTdsKCWil0F9, ._2OwqXw1nhBL430bsYTeEr-, ._3eNE5TKtDTnfNBAsCqfcP0) {
+  background: var(--vitral-sob-glass) !important;
+  color: var(--vitral-sob-muted) !important;
+  border-radius: 10px;
+}
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 :is(._2OwqXw1nhBL430bsYTeEr-, ._3eNE5TKtDTnfNBAsCqfcP0) { margin-top: 4px; }
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 :is(.nzZlhFJAzKTdsKCWil0F9, ._2OwqXw1nhBL430bsYTeEr-, ._3eNE5TKtDTnfNBAsCqfcP0):hover {
+  background: var(--vitral-sob-hover) !important;
+  color: var(--vitral-sob-text) !important;
+}

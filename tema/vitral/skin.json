@@ -15,6 +15,8 @@
     { "MatchRegexString": "^notificationtoasts_", "TargetCss": "notificacoes.css" },
     { "MatchRegexString": "^Steam$", "TargetCss": "janelas.css" },
     { "MatchRegexString": ".ModalDialogPopup", "TargetCss": "janelas.css" },
+    { "MatchRegexString": "^SP Overlay:", "TargetCss": "sobreposicao.css" },
+    { "MatchRegexString": ".ModalDialogPopup", "TargetCss": "sobreposicao.css" },
     { "MatchRegexString": ".*Big Picture.*", "TargetCss": "bigpicture.css" }
   ]
 }

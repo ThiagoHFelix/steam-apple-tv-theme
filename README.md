@@ -8,7 +8,7 @@ Tema escuro para a Steam, com painéis de vidro e cantos arredondados. Feito par
 
 ![Configurações](imagens/configuracoes.jpg)
 
-Também muda downloads, amigos e conversas, notificações, menus e o Big Picture, que ganha sons próprios.
+Também muda downloads, amigos e conversas, notificações, menus, a sobreposição dos jogos e o Big Picture, que ganha sons próprios.
 
 ## Instalar
 
