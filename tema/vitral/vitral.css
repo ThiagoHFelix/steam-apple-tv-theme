@@ -1185,8 +1185,15 @@
 .xp7A-08Y404Of3FBHqX32 ._3AjoLnMNKxYmNTGTJCLfgs {
   background: var(--vitral-text) !important;
 }
-.xp7A-08Y404Of3FBHqX32 ._3AjoLnMNKxYmNTGTJCLfgs svg {
-  filter: invert(1);
+/* Ícones pretos em todos os botões brancos: o da capa, jogar/instalar, download ativo, concluídos e filtro ligado.
+   Alguns têm o branco fixo no desenho, e o de baixar tem um svg dentro do outro: inverter desfaria a cor na seta */
+.xp7A-08Y404Of3FBHqX32 ._3AjoLnMNKxYmNTGTJCLfgs svg,
+._3cI5TXsFX3bvpR-7EBOtxq > ._2AzIX5kl9k6JnxLfR5H4kX svg,
+:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX svg,
+._1VNuYHM6BPBOJspC6zPf5r.IbePLaw-vSvhG1GTenYFg ._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:enabled:not(._2xR-V97DWI7svSjgiCb3N-) svg,
+._1bq4x9pa4-9RLY-dXWUZTp .FmfZJt_PKB2p0mdDnNZ1a svg,
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU ._2rILnoW6swWh4_9TDWWc31 svg {
+  filter: brightness(0);
 }
 /* Bar e CollectionIcon: botão da grade de coleções. MenuHeader e filtros da lista */
 ._2CEKFex6JMsAse2lqMMjUp ._3pSPluBgf0NeR1kkCLWMhR,

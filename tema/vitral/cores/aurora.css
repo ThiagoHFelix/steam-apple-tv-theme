@@ -1,11 +1,11 @@
-/* Aurora boreal */
+/* Aurora boreal: topo escuro, com o brilho vindo da direita e de baixo */
 html:root {
   --vitral-luz-1: 38 208 170;
   --vitral-luz-2: 54 130 246;
   --vitral-bg: rgb(7 12 20);
   --vitral-scene:
-    radial-gradient(80% 55% at 18% 0%, rgb(38 208 170 / calc(0.5 * var(--vitral-forca))), rgb(38 208 170 / calc(0.31 * var(--vitral-forca))) 30%, rgb(38 208 170 / calc(0.1 * var(--vitral-forca))) 66%, rgb(38 208 170 / 0)),
-    radial-gradient(60% 60% at 62% -8%, rgb(54 130 246 / calc(0.42 * var(--vitral-forca))), rgb(54 130 246 / calc(0.26 * var(--vitral-forca))) 30%, rgb(54 130 246 / calc(0.084 * var(--vitral-forca))) 66%, rgb(54 130 246 / 0)),
-    radial-gradient(60% 80% at 104% 62%, rgb(128 74 232 / calc(0.42 * var(--vitral-forca))), rgb(128 74 232 / calc(0.26 * var(--vitral-forca))) 30%, rgb(128 74 232 / calc(0.084 * var(--vitral-forca))) 66%, rgb(128 74 232 / 0)),
-    radial-gradient(70% 40% at 30% 108%, rgb(20 110 130 / calc(0.3 * var(--vitral-forca))), rgb(20 110 130 / calc(0.186 * var(--vitral-forca))) 30%, rgb(20 110 130 / calc(0.06 * var(--vitral-forca))) 66%, rgb(20 110 130 / 0));
+    radial-gradient(60% 80% at 104% 68%, rgb(128 74 232 / calc(0.46 * var(--vitral-forca))), rgb(128 74 232 / calc(0.285 * var(--vitral-forca))) 30%, rgb(128 74 232 / calc(0.092 * var(--vitral-forca))) 66%, rgb(128 74 232 / 0)),
+    radial-gradient(75% 60% at 45% 112%, rgb(30 120 170 / calc(0.36 * var(--vitral-forca))), rgb(30 120 170 / calc(0.223 * var(--vitral-forca))) 30%, rgb(30 120 170 / calc(0.072 * var(--vitral-forca))) 66%, rgb(30 120 170 / 0));
+  /* Painel da esquerda: vidro azul-lilás, mais claro que o fundo */
+  --vitral-lado: linear-gradient(165deg, rgb(132 172 224 / .3), rgb(110 130 214 / .2) 55%, rgb(132 100 226 / .24));
 }
