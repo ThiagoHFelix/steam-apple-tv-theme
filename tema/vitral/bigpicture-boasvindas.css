@@ -1,0 +1,5 @@
+/* Vitral para Steam: carregado pela opção "Boas-vindas no Big Picture"; bigpicture.js lê esta marca. */
+
+:root {
+  --vitral-bp-boasvindas: 1;
+}

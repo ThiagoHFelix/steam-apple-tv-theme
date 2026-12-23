@@ -1,0 +1,60 @@
+/* Vitral para Steam: painel de acesso rápido do Big Picture (o que abre pela direita).
+   Ele vive numa janela própria; bigpicture-console.js coloca este arquivo nela. */
+
+.vitral-rapido,
+.vitral-rapido body {
+  background: transparent !important;
+}
+.vitral-rapido #QuickAccess-NA {
+  background: none !important;
+}
+.vitral-rapido #QuickAccess-Menu {
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 26px 0 0 26px;
+  background: linear-gradient(160deg, rgba(40, 43, 56, .97), rgba(22, 24, 32, .97) 60%) !important;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .14);
+}
+/* Coluna de ícones */
+.vitral-rapido [role="tablist"] {
+  gap: 6px;
+}
+.vitral-rapido :has(> [role="tablist"])::after {
+  display: none !important;
+}
+.vitral-rapido [id^="quickaccess_tab_"] {
+  box-sizing: border-box;
+  flex: none !important;
+  width: 40px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  height: 40px !important;
+  margin: 6px 4px;
+  border-radius: 50% !important;
+  background: none !important;
+  color: #d9dce5 !important;
+  transition: background .2s, color .2s;
+}
+.vitral-rapido [id^="quickaccess_tab_"][aria-selected="true"] {
+  background: rgba(255, 255, 255, .18) !important;
+  color: #fff !important;
+}
+.vitral-rapido [id^="quickaccess_tab_"].gpfocus {
+  background: #f7f8fb !important;
+  color: #111 !important;
+}
+/* Título e linhas maiores */
+.vitral-rapido :has(+ [id^="quickaccess_content_"]) {
+  padding-left: 16px;
+  background: #272a37 !important;
+  box-shadow: none !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+}
+.vitral-rapido [id^="quickaccess_content_"] [id$="_Label"] {
+  font-size: 16px !important;
+}
+.vitral-rapido [id^="quickaccess_content_"] .Panel.Focusable:is(.gpfocus, .gpfocuswithin):has(> * > * > [id$="_Label"]) {
+  border-radius: 14px;
+}

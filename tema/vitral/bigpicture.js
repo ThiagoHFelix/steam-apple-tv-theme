@@ -1,6 +1,9 @@
 // Vitral: tela inicial nova do Big Picture (arte em tela cheia, menu no topo e música).
 // As opções do tema ligam e desligam cada parte pelas variáveis --vitral-bp-novo e --vitral-bp-musica.
 // Aqui só há endereços: as imagens e os trechos de música vêm dos sites oficiais e não ficam no tema.
+// As outras telas estão em bigpicture-console.js e o menu do botão Steam em bigpicture-lateral.js.
+import { iniciarConsole } from './bigpicture-console.js';
+import { criarLateral, janelaDe } from './bigpicture-lateral.js';
 
 const PAPEIS = {
   2357570: 'https://image.api.playstation.com/vulcan/ap/rnd/202611/0623/b1deeb11427b966da22660101c7ea40219ce43d1116ba490.png', // Overwatch
@@ -12,6 +15,7 @@ const PAPEIS = {
   291650: 'https://images.launchbox-app.com/2051edbe-2bb3-4708-8ffa-f86fd832d283.jpg', // Pillars of Eternity
   1091500: 'https://w.wallhaven.cc/full/kw/wallhaven-kw5x77.jpg', // Cyberpunk 2077
   3098890: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3098890/ss_a019ceb3ad33d716c7ad55a070a0f5cbeb26c08d.jpg', // World Crafter TD
+  4078430: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/39f75ae27f9b1a9c8d2d6ed93c672e88dac75943/ss_39f75ae27f9b1a9c8d2d6ed93c672e88dac75943.jpg', // Star Wars: Galactic Racer
 };
 const MUSICAS = {
   2357570: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/94/97/b694974d-fb6a-7d85-dba7-a30c84dd5a6e/mzaf_12748562435825807030.plus.aac.p.m4a', // Overwatch
@@ -22,6 +26,8 @@ const MUSICAS = {
   1091500: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/14/db/59/14db595f-dc59-4438-b0a9-f0604856f98f/mzaf_16728670824941862968.plus.aac.p.m4a', // Cyberpunk 2077
   323190: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/22/f3/9322f362-258d-59ea-7c67-bd15680d8ba4/mzaf_7424721769508655703.plus.aac.p.m4a', // Frostpunk
   2246340: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/57/66/3e5766bf-8bc5-c1c9-02d4-b2aa0d274452/mzaf_15048895831822220983.plus.aac.p.m4a', // Monster Hunter Wilds
+  4078430: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9b/46/c9/9b46c98d-b053-0f5d-a38f-ba3bbf12f328/mzaf_18214734135925558064.plus.aac.p.m4a', // Star Wars: Galactic Racer
+  2584270: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/a6/66/bb/a666bba9-5de3-06be-d22d-3aa692ada75b/mzaf_6629795515049727712.plus.aac.p.m4a', // Mortal Shell II (trilha do primeiro jogo)
 };
 const ICONES = {
   home: 'M12 2.5 2 11v10.5h7V15h6v6.5h7V11z',
@@ -131,7 +137,10 @@ function ajustarFila(item) {
     for (const l of ajustadas.keys()) if (!l.m_refContainer?.current?.isConnected) ajustadas.delete(l);
     const medida = () => {
       const p = lista.props;
-      return novo && p.nNumItems > 1 && p.fnGetColumnWidth(0) > p.fnGetColumnWidth(1) * 1.5 ? p.fnGetColumnWidth(1) : 0;
+      if (!novo || p.nNumItems < 2) return 0;
+      // Com um jogo aberto, a segunda posição é só um separador fininho: vale a medida da capa seguinte
+      const m = Math.max(p.fnGetColumnWidth(1), p.nNumItems > 2 ? p.fnGetColumnWidth(2) : 0);
+      return p.fnGetColumnWidth(0) > m * 1.5 ? m : 0;
     };
     // A Steam não deixa trocar as funções da fila, então a troca é no que ela desenha
     const desenhar = lista.render.bind(lista);
@@ -165,6 +174,55 @@ function refazer(lista) {
 const artes = new Map();
 const jogo = (id) => { try { return steam().appStore.GetAppOverviewByAppID(+id); } catch { return null; } };
 const daLoja = (id) => id > 0 && id < 2 ** 31;
+// Vale o que está neste computador. Jogo de fora é um atalho para um programa daqui; sem resposta da Steam, nada é marcado
+function instalado(id) {
+  const j = jogo(id);
+  if (!j) return null;
+  return j.BIsShortcut?.() ? true : j.local_per_client_data?.installed ?? null;
+}
+function verInstalados() {
+  for (const c of document.querySelectorAll('[role="listitem"][data-id]'))
+    c.toggleAttribute('data-vitral-falta', novo && /^\d+$/.test(c.dataset.id) && instalado(c.dataset.id) === false);
+}
+const limpar = (t) => t.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f™®©]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// Jogo que não é da Steam: procura na loja um com o mesmo nome, para usar a arte e a música dele
+const naLoja = new Map();
+function lojaDe(id) {
+  if (daLoja(id)) return Promise.resolve(String(id));
+  if (!naLoja.has(id)) naLoja.set(id, procurarNaLoja(id).catch(() => { setTimeout(() => naLoja.delete(id), 6e4); return ''; }));
+  return naLoja.get(id);
+}
+async function procurarNaLoja(id) {
+  const nome = jogo(id)?.display_name;
+  if (!nome) throw new Error('sem nome');
+  const guarda = 'vitral-loja-' + limpar(nome);
+  try { const g = localStorage.getItem(guarda); if (g) return g; } catch { /* sem memória */ }
+  const pedido = { search_term: nome, max_results: 10, context: { language: 'english', country_code: 'US' }, data_request: {} };
+  const r = await fetch('https://api.steampowered.com/IStoreQueryService/SearchSuggestions/v1/?input_json=' + encodeURIComponent(JSON.stringify(pedido)));
+  const achado = (await r.json()).response.store_items?.find((i) => i.name && limpar(i.name) === limpar(nome));
+  if (achado) try { localStorage.setItem(guarda, String(achado.appid)); } catch { /* sem memória */ }
+  return achado ? String(achado.appid) : '';
+}
+// Jogo de fora que ainda não foi aberto não tem data, e a Steam o deixa no fim da fila do Início.
+// Aqui ele entra com a data em que apareceu; depois de jogado, com a da última vez
+let viuDeFora = -1e5;
+function verDeFora() {
+  // Percorre todos os jogos: de 2 em 2 segundos basta
+  if (!novo || performance.now() - viuDeFora < 2000) return;
+  viuDeFora = performance.now();
+  const novos = [...(steam().appStore?.m_mapApps?.values() ?? [])].filter((a) => a?.BIsShortcut?.());
+  for (const a of novos) {
+    const guarda = 'vitral-visto-' + a.appid;
+    let visto = a.rt_last_time_played || +localStorage.getItem(guarda);
+    if (!visto) localStorage.setItem(guarda, visto = Math.floor(Date.now() / 1000));
+    if (a.rt_last_time_locally_played >= visto) continue;
+    if (a.BHasObservables?.()) { a.rt_last_time_locally_played = visto; continue; }
+    // O nunca aberto não avisa a tela quando muda: a Steam, nesses casos, troca por uma cópia
+    const copia = Object.assign(Object.create(Object.getPrototypeOf(a)), a);
+    copia.rt_last_time_locally_played = visto;
+    steam().appStore.m_mapApps.set(a.appid, copia);
+  }
+}
 
 function carregar(url) {
   return new Promise((ok, falha) => {
@@ -176,7 +234,8 @@ function carregar(url) {
   });
 }
 // Lista do melhor para o mais simples. "faixa": arte larga, mostrada inteira na largura da tela.
-async function procurarArte(id) {
+async function procurarArte(jogoId) {
+  const id = await lojaDe(jogoId);
   const lista = [], larg = Math.min(3840, Math.ceil(innerWidth * devicePixelRatio));
   if (PAPEIS[id]) lista.push({ url: PAPEIS[id] + (PAPEIS[id].includes('playstation') ? `?w=${larg}` : '') });
   else if (daLoja(id)) {
@@ -195,14 +254,13 @@ async function procurarArte(id) {
   return null;
 }
 function arteDe(id) {
-  if (!artes.has(id)) artes.set(id, procurarArte(id));
+  // Sem arte pode ser só falta de internet: tenta de novo depois de 1 minuto
+  if (!artes.has(id)) artes.set(id, procurarArte(id).then((arte) => { if (!arte) setTimeout(() => artes.delete(id), 6e4); return arte; }));
   return artes.get(id);
 }
 let palco = null, naTela = '';
-function mostrar(arte, id) {
-  const chave = id + arte.url;
-  if (!palco || naTela === chave) return;
-  naTela = chave;
+// Põe uma arte por cima da anterior, que some depois da troca
+function camada(onde, arte, tempo = 700) {
   const d = document.createElement('div');
   d.className = 'vitral-arte' + (arte.faixa ? ' vitral-faixa' : '');
   for (const c of arte.faixa ? ['fundo', 'frente'] : ['frente']) {
@@ -210,11 +268,17 @@ function mostrar(arte, id) {
     i.className = c; i.alt = ''; i.referrerPolicy = 'no-referrer'; i.src = arte.url;
     d.append(i);
   }
-  palco.append(d);
+  const antigas = [...onde.children];
+  onde.append(d);
   d.getBoundingClientRect();
   d.classList.add('vitral-on');
-  const antigas = [...palco.children].filter((e) => e !== d);
-  setTimeout(() => antigas.forEach((e) => e.remove()), 700);
+  setTimeout(() => antigas.forEach((e) => e.remove()), tempo);
+}
+function mostrar(arte, id) {
+  const chave = id + arte.url;
+  if (!palco || naTela === chave) return;
+  naTela = chave;
+  camada(palco, arte);
 }
 async function trocarArte(id, item) {
   const nativa = [...(area(item)?.querySelectorAll('img') ?? [])].find((i) => /library_hero|customimages/i.test(i.src) && i.src.includes(id));
@@ -280,11 +344,11 @@ function parar() {
   tocando = null;
   volume(0, () => som.pause());
 }
-const limpar = (t) => t.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f™®©]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 // Só aceita álbum que tenha o nome do jogo e seja trilha sonora; na dúvida, fica a música padrão
 async function procurarMusica(id) {
-  if (MUSICAS[id]) return MUSICAS[id];
-  const nome = daLoja(id) && jogo(id)?.display_name;
+  const loja = await lojaDe(id);
+  if (MUSICAS[loja]) return MUSICAS[loja];
+  const nome = jogo(id)?.display_name;
   if (!nome) return null;
   const guarda = 'vitral-musica-' + id;
   try { const g = localStorage.getItem(guarda); if (g !== null) return g || null; } catch { /* sem memória */ }
@@ -301,7 +365,7 @@ async function procurarMusica(id) {
 // depois que alguma capa passa 1,5 s seguidos realmente à vista
 let abriu = false, vistaDesde = 0;
 function conferirAbertura() {
-  if (abriu) return;
+  if (abriu || telas.ocupado()) return;
   const aVista = !document.hidden && [...document.querySelectorAll('[role="listitem"][data-id]')].some((c) => {
     const q = c.getBoundingClientRect();
     return q.width && c.contains(document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2));
@@ -311,7 +375,7 @@ function conferirAbertura() {
   if (performance.now() - vistaDesde >= 1500) abriu = true;
   else setTimeout(logo, 400);
 }
-const podeTocar = () => abriu && novo && comMusica && selecionado && !document.hidden && document.hasFocus() && !jogando() && secao() === 'home';
+const podeTocar = () => abriu && novo && comMusica && !telas.ocupado() && selecionado && !document.hidden && document.hasFocus() && !jogando() && secao() === 'home';
 // Começa depois de 0,9 s parado no jogo; a do jogo dura 15 s, a padrão continua baixinho
 function tocar() {
   if (!podeTocar()) { if (tocando || espera) parar(); espera = 0; return; }
@@ -436,8 +500,8 @@ const voltarAosJogos = () => {
 const SOLTOS = { 30: -1, 31: 1 };
 let ouvinte = null;
 try {
-  ouvinte = (window.SteamClient ?? steam().SteamClient).Input.RegisterForControllerInputMessages((controle, b, apertou) => {
-    if (apertou && SOLTOS[b] && novo && !document.hidden && secao() === 'store' && !jogando() && !coberto()) trocarTela(SOLTOS[b]);
+  ouvinte = (steam().SteamClient ?? window.SteamClient).Input.RegisterForControllerInputMessages((controle, b, apertou) => {
+    if (apertou && SOLTOS[b] && novo && !document.hidden && secao() === 'store' && !jogando() && !coberto() && !telas.ocupado()) trocarTela(SOLTOS[b]);
   });
 } catch (e) { console.warn('Vitral: LB/RB não vão funcionar dentro da Loja', e); }
 addEventListener('pagehide', () => ouvinte?.unregister?.());
@@ -465,6 +529,7 @@ function botoesNovos(e, b) {
 addEventListener('vgp_onbuttondown', (e) => {
   if (repassando) return;
   const b = e.detail?.button;
+  if (telas.botao(e, b)) return segurar(e);
   vez++; // quem está no controle manda na seleção
   if (botoesNovos(e, b)) return segurar(e);
   if (noMenu) {
@@ -489,60 +554,17 @@ addEventListener('vgp_onbuttondown', (e) => {
   }
 }, true);
 
-/* ---------- Menu do botão Steam, em linha ---------- */
+/* ---------- Telas de console e menu do botão Steam ---------- */
 
-// Ele vive em uma janela própria, presa a esta: chega-se nela pela navegação da Steam
-let lateral = null, folha = null, folhaPronta = false;
-function janelaLateral() {
-  try {
-    for (const c of steam().FocusNavController.m_rgAllContexts) {
-      if (c.RootWindow !== window) continue;
-      const j = c.m_rgGamepadNavigationTrees.find((a) => a.id === 'MainNavMenuContainer')?.Window;
-      if (j && j !== window && !j.closed) return j;
-    }
-  } catch { /* fica o menu original */ }
-  return null;
-}
-const itensLaterais = () => [...lateral.document.querySelectorAll('[role="menu"] [role="menuitem"]')];
-function botaoLateral(e) {
-  if (!lateral?.document.documentElement.classList.contains('vitral-lateral')) return;
-  const b = e.detail?.button;
-  if (b < BOTAO.CIMA || b > BOTAO.DIREITA) return;
-  segurar(e);
-  if (b === BOTAO.CIMA || b === BOTAO.BAIXO) return;
-  const itens = itensLaterais().filter((i) => i.classList.contains('Focusable') || i.classList.contains('gpfocus'));
-  const i = itens.findIndex((x) => x.classList.contains('gpfocus'));
-  const alvo = itens[i < 0 ? 0 : (i + (b === BOTAO.DIREITA ? 1 : -1) + itens.length) % itens.length];
-  if (alvo) selecionar(alvo);
-}
-function cliqueLateral(e) {
-  if (!lateral?.document.documentElement.classList.contains('vitral-lateral') || e.target.closest?.('[role="menuitem"]')) return;
-  try { steam().SteamUIStore.WindowStore.GamepadUIMainWindowInstance.MenuStore.CloseSideMenus(); } catch { /* o botão Voltar também fecha */ }
-}
-function verLateral() {
-  const j = janelaLateral();
-  if (j !== lateral || (folha && !folha.isConnected)) {
-    lateral = j; folhaPronta = false; folha = null;
-    if (j) {
-      folha = j.document.createElement('link');
-      folha.rel = 'stylesheet';
-      folha.onload = () => { folhaPronta = true; logo(); };
-      folha.href = new URL('bigpicture-lateral.css', import.meta.url).href;
-      j.document.head.append(folha);
-      j.addEventListener('vgp_onbuttondown', botaoLateral, true);
-      j.addEventListener('click', cliqueLateral);
-    }
-  }
-  // Uma linha divisória entre os itens quer dizer que há um jogo aberto, com o painel dele ao lado
-  const lista = [...(lateral?.document.querySelector('[role="menu"]')?.children ?? [])];
-  const emLinha = novo && folhaPronta && lista.length > 1 && !jogando() && !lista.slice(0, -1).some((c) => !c.querySelector('[role="menuitem"]'));
-  let aberto = false;
-  try { aberto = emLinha && steam().SteamUIStore.WindowStore.GamepadUIMainWindowInstance.MenuStore.GetOpenSideMenu() === 1; } catch { /* fechado */ }
-  for (const p of [pagina, lateral?.document.documentElement]) {
-    p?.classList.toggle('vitral-lateral', emLinha);
-    p?.classList.toggle('vitral-aberto', aberto);
-  }
-}
+const instancia = () => steam().SteamUIStore.WindowStore.GamepadUIMainWindowInstance;
+const verLateral = criarLateral({
+  ligado: () => novo, instancia, selecionar, chamar: () => logo(),
+  jogoAberto: () => { try { return steam().SteamUIStore.MainRunningApp; } catch { return null; } },
+});
+const telas = iniciarConsole({
+  steam, BOTAO, rota, jogando, jogo, instalado, daLoja, lojaDe, fila, fibra, carregar, arteDe, camada, selecionar, segurar, coberto, ligada, janelaDe,
+  logo: () => logo(),
+});
 
 /* ---------- Sem a barra de baixo ---------- */
 
@@ -567,11 +589,12 @@ function atualizar() {
   novo = ligada('--vitral-bp-novo');
   comMusica = ligada('--vitral-bp-musica');
   if (!menu?.isConnected) criarMenu();
+  telas.antes(novo);
+  try { verDeFora(); } catch (e) { console.warn('Vitral: os jogos de fora ficaram na ordem da Steam', e); }
   const s = secao(), item = fila();
   verBusca();
   verBarra();
   verLateral();
-  pagina.dataset.vitralTela = novo ? s : '';
   menu.hidden = !novo || !s || buscando || jogando();
   if (menu.hidden && noMenu) focarMenu(false);
   for (const b of menu.children) {
@@ -583,6 +606,7 @@ function atualizar() {
   else if (!novo) for (const l of ajustadas.keys()) if (l.m_refContainer?.current?.isConnected) refazer(l);
   if (!novo || !item) {
     palco?.remove(); palco = null; naTela = ''; atual = ''; selecionado = '';
+    telas.depois(s);
     return tocarSeMudou();
   }
   const base = area(item);
@@ -594,8 +618,10 @@ function atualizar() {
     naTela = '';
   }
   verSelecao(base);
+  verInstalados();
   const id = selecionado || atual || item.dataset.id;
   if (/^\d+$/.test(id) && (id !== atual || !naTela)) { atual = id; trocarArte(id, item); adiantar(id); }
+  telas.depois(s, base, atual);
   tocarSeMudou();
 }
 let estado = '';
@@ -608,7 +634,7 @@ function tocarSeMudou() {
 let marcado = 0;
 const logo = () => { marcado ||= setTimeout(() => { marcado = 0; atualizar(); }, 60); };
 new MutationObserver((mudou) => {
-  if (mudou.some((m) => !palco?.contains(m.target) && !menu?.contains(m.target) && m.target !== pagina)) logo();
+  if (mudou.some((m) => m.target !== pagina && !m.target.closest?.('[id^="vitral-"]') && ![...m.addedNodes, ...m.removedNodes].some((n) => n.id?.startsWith?.('vitral-')))) logo();
 }).observe(pagina, { childList: true, subtree: true, attributeFilter: ['class'] });
 for (const e of ['focus', 'blur', 'visibilitychange', 'pagehide']) addEventListener(e, logo, true);
 setInterval(logo, 1000);

@@ -197,13 +197,14 @@
       }
     },
     "Big Picture novo": {
-      "description": "Tela inicial com a arte do jogo em tela cheia e menu no topo. Desligado, volta ao visual anterior.",
+      "description": "Tela inicial com a arte do jogo em tela cheia e menu no topo. O nome dos jogos de fora da Steam é pesquisado na loja dela, para achar a arte. Desligado, volta ao visual anterior.",
       "default": "yes",
       "values": {
         "yes": {
           "TargetCss": {
             "affects": [
-              ".*Big Picture.*"
+              ".*Big Picture.*",
+              "^SP Overlay:"
             ],
             "src": "bigpicture-novo.css"
           }
@@ -225,6 +226,99 @@
         },
         "no": {}
       }
+    },
+    "Zoom do Big Picture": {
+      "description": "Tamanho das letras, capas e botões. No automático segue a resolução: normal em Full HD e 2K, maior em 4K. Precisa do Big Picture novo.",
+      "default": "Automático",
+      "values": {
+        "Automático": {},
+        "70%": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-zoom-70.css"
+          }
+        },
+        "80%": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-zoom-80.css"
+          }
+        },
+        "90%": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-zoom-90.css"
+          }
+        },
+        "100%": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-zoom-100.css"
+          }
+        },
+        "115%": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-zoom-115.css"
+          }
+        },
+        "130%": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-zoom-130.css"
+          }
+        }
+      }
+    },
+    "Descanso de tela": {
+      "description": "Parado no Big Picture, as artes dos seus jogos passam na tela com o relógio. Precisa do Big Picture novo.",
+      "default": "5 minutos",
+      "values": {
+        "5 minutos": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-descanso-5.css"
+          }
+        },
+        "15 minutos": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-descanso-15.css"
+          }
+        },
+        "Desligado": {}
+      }
+    },
+    "Boas-vindas no Big Picture": {
+      "description": "Tela de entrada ao abrir o Big Picture: qualquer botão do controle continua. Precisa do Big Picture novo.",
+      "default": "yes",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*Big Picture.*"
+            ],
+            "src": "bigpicture-boasvindas.css"
+          }
+        },
+        "no": {}
+      }
     }
   },
   "Patches": [
@@ -240,6 +334,8 @@
     { "MatchRegexString": "^SP Overlay:", "TargetCss": "sobreposicao.css" },
     { "MatchRegexString": ".ModalDialogPopup", "TargetCss": "sobreposicao.css" },
     { "MatchRegexString": "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$", "TargetCss": "login.css" },
-    { "MatchRegexString": ".*Big Picture.*", "TargetCss": "bigpicture.css", "TargetJs": "bigpicture.js" }
+    { "MatchRegexString": ".*Big Picture.*", "TargetCss": "bigpicture.css", "TargetJs": "bigpicture.js" },
+    { "MatchRegexString": ".*Big Picture.*", "TargetCss": "bigpicture-console.css" },
+    { "MatchRegexString": "^SP Overlay:", "TargetJs": "bigpicture-jogo.js" }
   ]
 }

@@ -1,0 +1,5 @@
+/* Vitral para Steam: carregado pela opção "Zoom do Big Picture"; bigpicture-console.js lê esta marca. */
+
+:root {
+  --vitral-bp-zoom: 80;
+}

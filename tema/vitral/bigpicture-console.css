@@ -1,0 +1,687 @@
+/* Vitral para Steam: Big Picture como um console. Só vale com a opção "Big Picture novo";
+   bigpicture-console.js liga e desliga as classes .vitral-console e .vitral-tv.
+   As medidas são em --vw, uma parte da largura da tela que acompanha o zoom escolhido. */
+
+:root {
+  --vw: 1vw;
+}
+
+/* ---------- Peças em comum ---------- */
+
+.vitral-tela {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #101217;
+}
+.vitral-barra {
+  height: calc(.45 * var(--vw));
+  overflow: hidden;
+  border-radius: calc(9 * var(--vw));
+  background: rgba(255, 255, 255, .17);
+}
+.vitral-barra i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+.vitral-logo {
+  display: block;
+  max-width: calc(26 * var(--vw));
+  max-height: calc(11 * var(--vw));
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 calc(.3 * var(--vw)) calc(1 * var(--vw)) rgba(0, 0, 0, .65));
+}
+.vitral-nome {
+  max-width: calc(50 * var(--vw));
+  font-size: calc(3.6 * var(--vw));
+  font-weight: 700;
+  line-height: 1.1;
+  text-shadow: 0 calc(.2 * var(--vw)) calc(1 * var(--vw)) rgba(0, 0, 0, .65);
+}
+#vitral-info,
+#vitral-titulo,
+#vitral-abertura,
+#vitral-trofeus,
+#vitral-descanso,
+#vitral-boasvindas {
+  color: #f2f3f7;
+  font: 400 calc(1.25 * var(--vw))/1.35 "Motiva Sans", "Segoe UI", sans-serif;
+}
+:is(#vitral-abertura, #vitral-trofeus, #vitral-descanso, #vitral-boasvindas) * {
+  box-sizing: border-box;
+}
+:is(#vitral-trofeus, #vitral-boasvindas) svg {
+  width: calc(1.9 * var(--vw));
+  height: calc(1.9 * var(--vw));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 1. Tamanho de TV ---------- */
+
+/* Longe das bordas, que muitas TVs cortam */
+.vitral-tv ._282X0J4BtrSF1IXctmOe-X {
+  width: calc((100% - 2.4vw) / var(--vitral-escala, .72)) !important;
+  margin-left: 2.4vw;
+}
+.vitral-tv #vitral-menu {
+  top: calc(.6 * var(--vw));
+}
+.vitral-tv #vitral-menu button {
+  padding: calc(.5 * var(--vw)) calc(1.4 * var(--vw));
+  font-size: calc(1.4 * var(--vw));
+}
+.vitral-tv #vitral-menu svg {
+  width: calc(1.4 * var(--vw));
+  height: calc(1.4 * var(--vw));
+}
+.vitral-tv #header {
+  box-sizing: border-box;
+  padding-right: calc(1.6 * var(--vw));
+}
+
+/* ---------- 2. Informações do jogo no Início ---------- */
+
+#vitral-info {
+  position: absolute;
+  left: 4.5vw;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(calc(1 * var(--vw)));
+  transition: opacity .25s, transform .5s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+#vitral-info.vitral-on {
+  opacity: 1;
+  transform: none;
+}
+.vitral-aberto #vitral-info {
+  opacity: 0;
+}
+.vitral-dados {
+  display: flex;
+  gap: calc(2.4 * var(--vw));
+  margin-top: calc(1.4 * var(--vw));
+  text-shadow: 0 0 calc(.8 * var(--vw)) rgba(0, 0, 0, .7);
+}
+.vitral-dados b {
+  display: block;
+  font-size: calc(1.65 * var(--vw));
+  font-weight: 600;
+}
+.vitral-dados span {
+  color: #d3d6df;
+  font-size: calc(1.2 * var(--vw));
+}
+/* Instalado ou não, entre o nome e os números */
+.vitral-situacao {
+  display: flex;
+  align-items: center;
+  gap: calc(.6 * var(--vw));
+  width: fit-content;
+  margin-top: calc(1.4 * var(--vw));
+  padding: calc(.4 * var(--vw)) calc(1.1 * var(--vw)) calc(.4 * var(--vw)) calc(.8 * var(--vw));
+  border-radius: 999px;
+  background: rgba(10, 11, 15, .72);
+  color: #fff;
+  font-size: calc(1.3 * var(--vw));
+  font-weight: 600;
+}
+.vitral-situacao:empty {
+  display: none;
+}
+.vitral-situacao svg {
+  width: calc(1.6 * var(--vw));
+  height: calc(1.6 * var(--vw));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vitral-situacao[data-tem="true"] svg {
+  color: #5fdc8c;
+}
+/* Sombra do lado das informações, para ler sobre artes claras */
+.vitral-console #vitral-palco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(7, 8, 12, .55), rgba(7, 8, 12, 0) 45%);
+}
+
+/* ---------- Arte atrás da página do jogo e da Biblioteca ---------- */
+
+.vitral-console #Main {
+  position: relative;
+  isolation: isolate;
+}
+#vitral-fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #101217;
+  pointer-events: none;
+}
+#vitral-fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 8, 12, .8), rgba(7, 8, 12, .35) 38%, rgba(7, 8, 12, 0) 68%), linear-gradient(rgba(7, 8, 12, .35), rgba(7, 8, 12, 0) 16%, rgba(7, 8, 12, 0) 55%, rgba(7, 8, 12, .92));
+}
+#vitral-fundo .vitral-arte {
+  transition: opacity .6s, filter .4s;
+}
+#vitral-fundo[data-modo="library"] .vitral-arte {
+  filter: blur(calc(1.6 * var(--vw))) brightness(.42);
+  transform: scale(1.08);
+}
+#vitral-fundo[data-modo="jogo"][data-baixo] .vitral-arte {
+  filter: blur(calc(1.6 * var(--vw))) brightness(.35);
+  transform: scale(1.08);
+}
+html.vitral-console [data-vitral-limpo][data-vitral-limpo] {
+  background: transparent !important;
+}
+
+/* ---------- 3. Página do jogo ---------- */
+
+/* TopCapsule: a altura que sobra acima dos botões e dos cartões */
+[data-vitral-tela="jogo"] .NZMJ6g2iVnFsOOp-lDmIP {
+  --header-height: calc(100vh - 80px - calc(11.5 * var(--vw))) !important;
+  height: calc(100vh - 80px - calc(11.5 * var(--vw))) !important;
+}
+/* Imagem original e sombra dela: a arte já está atrás de tudo */
+[data-vitral-tela="jogo"] :is(._1IX7FPSY9Jb82KhBVBSkZa, ._1IWSiRVmH1DlNlWSaBeUuZ) {
+  opacity: 0 !important;
+}
+/* Logo no canto de baixo, no lugar que a Steam tiver escolhido */
+[data-vitral-tela="jogo"] .A14yd24JRjhFI-Q1ae6tN {
+  inset: 60px 4.5vw calc(1.4 * var(--vw)) !important;
+}
+[data-vitral-tela="jogo"] ._2Eh7Soh97QONu_grMi2m66 {
+  inset: auto auto 0 0 !important;
+  width: calc(30 * var(--vw)) !important;
+  height: calc(13 * var(--vw)) !important;
+  transform: none !important;
+}
+[data-vitral-tela="jogo"] ._3NBxSLAZLbbbnul8KfDFjw {
+  inset: auto auto 0 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: left bottom !important;
+}
+/* Fundo atrás das abas */
+[data-vitral-tela="jogo"] :is(._1Qa-Aq8WFiF9584yU_1xuC, ._3fp5y6tdU77MdrCQZt_aS9, ._3fLo166MlaNqP8r8tTyRz) {
+  background: none !important;
+}
+/* Linha dos botões; os números viram cartões na linha de baixo */
+[data-vitral-tela="jogo"] ._3scbHORkYB7utTUGfkMCC_ {
+  padding: 16px 4.5vw !important;
+}
+[data-vitral-tela="jogo"] ._2Gj21aHb49txPLFed_iV9M {
+  --vitral-jogar: 1;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  gap: calc(1.6 * var(--vw)) calc(.4 * var(--vw)) !important;
+}
+[data-vitral-tela="jogo"] ._1fHBRg7vFnKszK6EiOdIEY {
+  min-width: calc(18 * var(--vw));
+}
+[data-vitral-tela="jogo"] ._1thLDT_28YIf6OkgIb6n-4 {
+  order: 1;
+}
+[data-vitral-tela="jogo"] ._3qDWQGB0rtwM3qpXTb11Q- {
+  border-radius: 50% !important;
+  background-color: rgba(255, 255, 255, .15);
+}
+[data-vitral-tela="jogo"] ._3qDWQGB0rtwM3qpXTb11Q-:is(:focus, .gpfocus) {
+  background-color: #fff !important;
+}
+[data-vitral-tela="jogo"] ._1YbtIWcfkQJOysLXQbwzRf {
+  order: 2;
+  flex: 1 0 100% !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+[data-vitral-tela="jogo"] .zjtAIAWI6HE0oCtJzw6Qt {
+  height: auto !important;
+}
+[data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws {
+  --vitral-cartoes: 1;
+  flex-wrap: nowrap !important;
+  gap: calc(1.1 * var(--vw)) !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Nome que a Steam mostra ao rolar */
+[data-vitral-tela="jogo"] ._2MBVRXpsw6DUjs7937DWZW {
+  display: none !important;
+}
+[data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws > * {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  height: calc(6.4 * var(--vw));
+  overflow: hidden;
+  padding: calc(1.1 * var(--vw)) calc(1.3 * var(--vw)) !important;
+  border-radius: calc(1.1 * var(--vw));
+  outline: calc(.22 * var(--vw)) solid transparent;
+  outline-offset: calc(.18 * var(--vw));
+  background: rgba(28, 31, 40, .88);
+  transition: outline-color .2s, background .2s;
+}
+[data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws > :is(.gpfocus, .gpfocuswithin) {
+  outline-color: #fff;
+  background: rgba(48, 52, 65, .95);
+}
+[data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws :is(._34lrt5-Fc3usZU6trA1P0-, ._2TYVGoD27ZMfjRirKQNLfk) {
+  overflow: hidden;
+  font-size: calc(1.15 * var(--vw)) !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+  text-overflow: ellipsis;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+[data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws ._34lrt5-Fc3usZU6trA1P0- {
+  color: #c6cad5 !important;
+}
+[data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws ._2TYVGoD27ZMfjRirKQNLfk {
+  color: #fff !important;
+  font-size: calc(1.35 * var(--vw)) !important;
+  font-weight: 600 !important;
+}
+.vitral-cartao {
+  display: flex;
+  flex-direction: column;
+  color: #c6cad5;
+  font: 400 calc(1.15 * var(--vw))/1.5 "Motiva Sans", "Segoe UI", sans-serif;
+}
+.vitral-cartao span {
+  order: 1;
+  overflow: hidden;
+  color: #fff;
+  font-size: calc(1.35 * var(--vw));
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vitral-cartao b {
+  font-weight: 400;
+}
+.vitral-cartao .vitral-barra {
+  order: 2;
+  flex: none;
+  margin-top: calc(.4 * var(--vw));
+}
+.vitral-cartao[data-abre] {
+  cursor: pointer;
+}
+[data-vitral-tela="jogo"] .vitral-cartao.vitral-foco {
+  outline-color: #fff;
+  background: rgba(48, 52, 65, .95);
+}
+/* Cartão do tema escolhido: o que a Steam ainda tem como selecionado perde o destaque */
+[data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws:has(> .vitral-foco) > :is(.gpfocus, .gpfocuswithin) {
+  outline-color: transparent;
+  background: rgba(28, 31, 40, .88);
+}
+/* No máximo seis cartões */
+[data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws > :nth-child(n + 7) {
+  display: none !important;
+}
+
+/* ---------- 4. Abertura do jogo ---------- */
+
+#vitral-abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity .45s;
+}
+#vitral-rodando {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  color: #d3d6df;
+  font: 400 calc(1.25 * var(--vw))/1.35 "Motiva Sans", "Segoe UI", sans-serif;
+  pointer-events: none;
+}
+#vitral-rodando .vitral-tela::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 8, 12, .5);
+}
+#vitral-rodando .vitral-centro {
+  position: absolute;
+  inset: 0 0 auto;
+  top: 22vh;
+  display: grid;
+  gap: calc(1.2 * var(--vw));
+  justify-items: center;
+}
+#vitral-rodando p {
+  margin: 0;
+}
+#vitral-abertura:not(.vitral-on) {
+  opacity: 0;
+}
+#vitral-abertura .vitral-tela {
+  animation: vitral-surge .7s both;
+}
+#vitral-abertura .vitral-tela::after,
+#vitral-boasvindas .vitral-tela::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 8, 12, .45);
+}
+#vitral-abertura .vitral-capa {
+  position: absolute;
+  border-radius: calc(1 * var(--vw));
+  object-fit: cover;
+  animation: vitral-cresce 1s cubic-bezier(.6, 0, .2, 1) both;
+}
+#vitral-abertura .vitral-centro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+#vitral-abertura .vitral-logo {
+  max-width: calc(34 * var(--vw));
+  max-height: calc(16 * var(--vw));
+  object-position: center;
+  animation: vitral-sobe .9s .5s both;
+}
+#vitral-abertura .vitral-nome {
+  text-align: center;
+  animation: vitral-sobe .9s .5s both;
+}
+#vitral-abertura .vitral-barra {
+  position: absolute;
+  bottom: calc(7 * var(--vw));
+  left: 50%;
+  width: calc(18 * var(--vw));
+  margin-left: calc(-9 * var(--vw));
+}
+.vitral-andando i {
+  width: 35%;
+  animation: vitral-anda 1.6s ease-in-out infinite;
+}
+@keyframes vitral-surge {
+  from { opacity: 0; }
+}
+@keyframes vitral-sobe {
+  from { opacity: 0; transform: translateY(calc(1.4 * var(--vw))); }
+}
+@keyframes vitral-cresce {
+  to { opacity: 0; transform: translate(var(--x), var(--y)) scale(6); }
+}
+@keyframes vitral-anda {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(290%); }
+}
+
+/* ---------- 5. Biblioteca ---------- */
+
+#vitral-titulo {
+  position: fixed;
+  top: 46px;
+  left: 4.5vw;
+  z-index: 5;
+  width: 28vw;
+  pointer-events: none;
+}
+#vitral-titulo b {
+  display: block;
+  overflow: hidden;
+  font-size: calc(2.1 * var(--vw));
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#vitral-titulo span {
+  color: #d3d6df;
+}
+/* As abas vão para a direita do nome do jogo */
+.vitral-console[data-vitral-tela="library"] ._19z_50-qWZWxcgXfWNtSWb {
+  margin-left: 30vw;
+}
+.vitral-console[data-vitral-tela="library"] ._2JobstxtZVYF3078DblN2M::before {
+  background: rgba(16, 18, 23, .35) !important;
+  box-shadow: none !important;
+}
+.vitral-console[data-vitral-tela="library"] .rz1mrOnj9WN6UErES7qsq {
+  padding: calc(1 * var(--vw)) calc(1.7 * var(--vw)) calc(4 * var(--vw)) !important;
+}
+.vitral-aberto #vitral-titulo {
+  opacity: 0;
+}
+
+/* ---------- 7. Ajustes rápidos ---------- */
+
+/* Fundo da janela que a Steam põe por cima; o painel em si está em bigpicture-rapido.css */
+.vitral-console ._2orc8-PBheKd3BvuGXV6ZL {
+  bottom: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 8. Troféus ---------- */
+
+#vitral-trofeus {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  overflow: hidden;
+  background: #101217;
+}
+#vitral-trofeus .vitral-tela {
+  filter: blur(calc(1.6 * var(--vw))) brightness(.32);
+  transform: scale(1.08);
+}
+#vitral-trofeus header {
+  position: absolute;
+  top: calc(5.6 * var(--vw));
+  right: 4.5vw;
+  left: 4.5vw;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+#vitral-trofeus h1 {
+  max-width: calc(55 * var(--vw));
+  margin: 0 0 calc(1 * var(--vw));
+  overflow: hidden;
+  font-size: calc(2.8 * var(--vw));
+  font-weight: 700;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#vitral-trofeus header .vitral-barra {
+  width: calc(36 * var(--vw));
+}
+#vitral-trofeus header p {
+  margin: calc(.7 * var(--vw)) 0 0;
+  color: #d3d6df;
+}
+.vitral-soma {
+  display: flex;
+  gap: calc(2 * var(--vw));
+}
+.vitral-soma > span {
+  display: flex;
+  align-items: center;
+  gap: calc(.8 * var(--vw));
+  font-size: calc(1.9 * var(--vw));
+  font-weight: 600;
+}
+.vitral-trofeu {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(3.8 * var(--vw));
+  height: calc(3.8 * var(--vw));
+  border-radius: 50%;
+  color: #15161b;
+}
+.vitral-trofeu.ouro { background: #e9bd4f; }
+.vitral-trofeu.prata { background: #c5ccd6; }
+.vitral-trofeu.bronze { background: #c98a5b; }
+.vitral-trofeu.fechado { background: #2b2f3a; color: #8e94a3; }
+.vitral-lista {
+  position: absolute;
+  inset: calc(17 * var(--vw)) 3.3vw 0;
+  overflow: hidden auto;
+  padding: calc(.4 * var(--vw)) 0 calc(3 * var(--vw));
+  scroll-padding: calc(5 * var(--vw));
+}
+.vitral-lista::-webkit-scrollbar {
+  display: none;
+}
+.vitral-linha {
+  display: flex;
+  align-items: center;
+  gap: calc(1.2 * var(--vw));
+  padding: calc(.9 * var(--vw)) calc(1.2 * var(--vw));
+  border-radius: calc(1 * var(--vw));
+}
+.vitral-linha > div {
+  min-width: 0;
+}
+.vitral-linha b {
+  display: block;
+  font-size: calc(1.45 * var(--vw));
+  font-weight: 600;
+}
+.vitral-linha div span {
+  color: #c6cad5;
+}
+.vitral-linha em {
+  flex: none;
+  margin-left: auto;
+  padding-left: calc(2 * var(--vw));
+  font-style: normal;
+  font-weight: 600;
+}
+.vitral-linha.vitral-foco {
+  background: #f7f8fb;
+  color: #111;
+}
+.vitral-linha.vitral-foco div span {
+  color: #3d414d;
+}
+
+/* ---------- 9. Descanso de tela e 10. Boas-vindas ---------- */
+
+#vitral-descanso,
+#vitral-boasvindas {
+  position: fixed;
+  inset: 0;
+  z-index: 8500;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .6s;
+}
+:is(#vitral-descanso, #vitral-boasvindas).vitral-on {
+  opacity: 1;
+}
+#vitral-descanso {
+  cursor: none;
+}
+#vitral-descanso .vitral-arte {
+  transition: opacity 1.8s;
+  animation: vitral-zoom 16s linear both;
+}
+#vitral-descanso .vitral-tela::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, rgba(7, 8, 12, .8));
+}
+@keyframes vitral-zoom {
+  to { transform: scale(1.12); }
+}
+.vitral-relogio {
+  position: absolute;
+  bottom: 4.5vw;
+  left: 4.5vw;
+  text-shadow: 0 calc(.2 * var(--vw)) calc(1 * var(--vw)) rgba(0, 0, 0, .6);
+}
+.vitral-relogio.vitral-direita {
+  right: 4.5vw;
+  left: auto;
+  text-align: right;
+}
+.vitral-relogio b {
+  display: block;
+  font-size: calc(7.5 * var(--vw));
+  font-weight: 300;
+  line-height: 1;
+}
+.vitral-relogio span {
+  font-size: calc(1.7 * var(--vw));
+}
+#vitral-boasvindas .vitral-centro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: calc(2.4 * var(--vw));
+  text-align: center;
+}
+#vitral-boasvindas h1 {
+  margin: 0;
+  font-size: calc(4.4 * var(--vw));
+  font-weight: 600;
+  line-height: 1.1;
+}
+#vitral-boasvindas p {
+  margin: 0;
+  color: #e3e5ec;
+  font-size: calc(1.8 * var(--vw));
+}
+.vitral-bola {
+  display: grid;
+  place-items: center;
+  width: calc(9 * var(--vw));
+  height: calc(9 * var(--vw));
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b7cfa, #a45bf0);
+  color: #fff;
+}
+#vitral-boasvindas .vitral-bola svg {
+  width: calc(5 * var(--vw));
+  height: calc(5 * var(--vw));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #vitral-info,
+  #vitral-fundo .vitral-arte {
+    transition: none;
+  }
+  #vitral-descanso .vitral-arte,
+  #vitral-abertura * {
+    animation-duration: .01s !important;
+    animation-delay: 0s !important;
+  }
+}
