@@ -1,0 +1,32 @@
+/* Fosco: Ouro rosé. Cor lisa e escura; o painel da esquerda é só um pouco mais claro que o fundo.
+   O seletor repetido vence o grão, a "Luz" e os valores de cada janela */
+html:root:root:root {
+  --vitral-bg: #1c1211;
+  --vitral-lado: linear-gradient(#271b1a, #271b1a);
+  --vitral-glass: #271b1a;
+  --vitral-tom: #322423;
+  --vitral-menu: #322423;
+  --vitral-botao: #402f2f;
+  --vitral-acento: #dea8a5;
+  --vitral-enviar: #402f2f;
+  --vitral-text: #f5eeee;
+  --vitral-muted: #c2b8b7;
+  --vitral-luz-1: 222 168 165;
+  --vitral-luz-2: 222 168 165;
+  --vitral-scene: linear-gradient(transparent, transparent);
+  --vitral-grao: linear-gradient(transparent, transparent);
+  --vitral-reflexo: none;
+  --vitral-lustro: none;
+  --vitral-enchimento: rgba(255, 255, 255, .14);
+  /* Painel da esquerda: busca, Página inicial e jogo selecionado */
+  --vitral-campo: rgba(255, 255, 255, .07);
+  --vitral-campo-hover: rgba(255, 255, 255, .12);
+  --vitral-sel: rgba(255, 255, 255, .12);
+  --vitral-sel-hover: rgba(255, 255, 255, .16);
+  --vitral-fio: rgba(255, 255, 255, .08);
+  /* Big Picture */
+  --vitral-noite: #1c1211;
+  --vitral-bp-fundo: #1c1211;
+  --vitral-bp-painel: #271b1a;
+  --vitral-bp-alto: #322423;
+}

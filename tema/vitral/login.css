@@ -4,7 +4,7 @@
    cada um. O QR Code e a tela de atualização ficam como a Steam desenha. */
 
 :root {
-  --vitral-login-bg: #26272b;
+  --vitral-login-bg: var(--vitral-bg, #26272b);
   --vitral-login-text: #f5f5f7;
   --vitral-login-muted: #c0c0c7;
   --vitral-login-glass: rgba(255, 255, 255, .08);
@@ -118,7 +118,7 @@ img:has(+ .VZ6x_grhNkIYJG__jEEyp.DesktopUI) { visibility: hidden; }
 .VZ6x_grhNkIYJG__jEEyp ._1Tsmp8q3Beodvix_OSedxk ._2OLQBEFErC3eaxHeD7--LU { color: var(--vitral-login-text) !important; }
 /* Foto da conta */
 .VZ6x_grhNkIYJG__jEEyp .hPf0QcicQJpY6-6E43gi6.szwarX82VO26tR6sfO_XV ._1q5iGs9FEBhJcXc2mY3HPG {
-  background-color: #36373d !important;
+  background-color: var(--vitral-tom, #36373d) !important;
   border: 2px solid transparent !important;
   border-radius: 20px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .3) !important;

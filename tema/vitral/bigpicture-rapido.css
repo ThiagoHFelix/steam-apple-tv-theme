@@ -12,7 +12,7 @@
   box-sizing: border-box;
   overflow: hidden;
   border-radius: 26px 0 0 26px;
-  background: linear-gradient(160deg, rgba(40, 43, 56, .97), rgba(22, 24, 32, .97) 60%) !important;
+  background: var(--vitral-bp-painel, linear-gradient(160deg, rgba(40, 43, 56, .97), rgba(22, 24, 32, .97) 60%)) !important;
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .14);
 }
 /* Coluna de ícones */
@@ -46,7 +46,7 @@
 /* Título e linhas maiores */
 .vitral-rapido :has(+ [id^="quickaccess_content_"]) {
   padding-left: 16px;
-  background: #272a37 !important;
+  background: var(--vitral-bp-painel, #272a37) !important;
   box-shadow: none !important;
   font-size: 22px !important;
   font-weight: 700 !important;

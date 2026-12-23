@@ -1,0 +1,32 @@
+/* Fosco: Azul-pacífico. Cor lisa e escura; o painel da esquerda é só um pouco mais claro que o fundo.
+   O seletor repetido vence o grão, a "Luz" e os valores de cada janela */
+html:root:root:root {
+  --vitral-bg: #09171d;
+  --vitral-lado: linear-gradient(#112128, #112128);
+  --vitral-glass: #112128;
+  --vitral-tom: #182b33;
+  --vitral-menu: #182b33;
+  --vitral-botao: #223741;
+  --vitral-acento: #87c1db;
+  --vitral-enviar: #223741;
+  --vitral-text: #ebf1f4;
+  --vitral-muted: #b2bdc2;
+  --vitral-luz-1: 135 193 219;
+  --vitral-luz-2: 135 193 219;
+  --vitral-scene: linear-gradient(transparent, transparent);
+  --vitral-grao: linear-gradient(transparent, transparent);
+  --vitral-reflexo: none;
+  --vitral-lustro: none;
+  --vitral-enchimento: rgba(255, 255, 255, .14);
+  /* Painel da esquerda: busca, Página inicial e jogo selecionado */
+  --vitral-campo: rgba(255, 255, 255, .07);
+  --vitral-campo-hover: rgba(255, 255, 255, .12);
+  --vitral-sel: rgba(255, 255, 255, .12);
+  --vitral-sel-hover: rgba(255, 255, 255, .16);
+  --vitral-fio: rgba(255, 255, 255, .08);
+  /* Big Picture */
+  --vitral-noite: #09171d;
+  --vitral-bp-fundo: #09171d;
+  --vitral-bp-painel: #112128;
+  --vitral-bp-alto: #182b33;
+}

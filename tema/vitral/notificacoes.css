@@ -4,7 +4,8 @@
    As cores de status (online, em jogo) continuam as da Steam. */
 
 :root {
-  --vitral-menu: #36373d;
+  /* Tom escuro da cor escolhida em cores/ */
+  --vitral-tom: color-mix(in srgb, var(--vitral-bg, #26272b) 82%, rgb(var(--vitral-luz-2, 120 122 135)));
   --vitral-text: #f5f5f7;
   --vitral-muted: #c0c0c7;
   --vitral-ease: cubic-bezier(.2, .8, .2, 1);
@@ -26,7 +27,7 @@
 /* NotificationsMenu */
 ._1UgM1Pm8SbTWX7_2f-crGt {
   color: var(--vitral-text);
-  background: var(--vitral-menu) !important;
+  background: var(--vitral-tom) !important;
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 14px;
   box-shadow: none;
@@ -68,14 +69,14 @@
 
 /* DesktopToastPopup. O contorno fica por dentro para não mudar o tamanho da janela do aviso */
 ._1OOQPJx0nCNP9ME9toCmV7 {
-  background: var(--vitral-menu);
+  background: var(--vitral-tom);
   border-radius: 14px;
   outline: 1px solid rgba(255, 255, 255, .12);
   outline-offset: -1px;
   overflow: hidden;
   transition: background-color .2s var(--vitral-ease);
 }
-._1OOQPJx0nCNP9ME9toCmV7:hover { background: #45464e; }
+._1OOQPJx0nCNP9ME9toCmV7:hover { background: color-mix(in srgb, var(--vitral-tom) 93%, #fff); }
 /* DesktopToastBackground: marca d'água da Steam */
 ._1OOQPJx0nCNP9ME9toCmV7 ._3RkGkNRNheAkoRA3migph5 { display: none; }
 

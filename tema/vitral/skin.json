@@ -7,7 +7,7 @@
   "UseDefaultPatches": false,
   "Conditions": {
     "Cor": {
-      "description": "Fundo em degradê por trás do vidro.",
+      "description": "As que começam com Fosco são lisas e escuras. As outras têm brilho por trás do vidro.",
       "default": "Aurora boreal",
       "values": {
         "Aurora boreal": {
@@ -15,7 +15,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/aurora.css"
           }
@@ -25,7 +29,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/meia-noite.css"
           }
@@ -35,7 +43,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/veludo.css"
           }
@@ -45,7 +57,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/por-do-sol.css"
           }
@@ -55,7 +71,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/horizonte.css"
           }
@@ -65,7 +85,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/seda.css"
           }
@@ -75,7 +99,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/nevoa.css"
           }
@@ -85,7 +113,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/brasa.css"
           }
@@ -95,7 +127,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/oceano.css"
           }
@@ -105,7 +141,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/holofote.css"
           }
@@ -115,7 +155,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/orquidea.css"
           }
@@ -125,7 +169,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/mata.css"
           }
@@ -135,15 +183,147 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/cinza.css"
+          }
+        },
+        "Fosco: Grafite": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:",
+              ".*Big Picture.*",
+              "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$"
+            ],
+            "src": "cores/fosco-grafite.css"
+          }
+        },
+        "Fosco: Azul-noite": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:",
+              ".*Big Picture.*",
+              "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$"
+            ],
+            "src": "cores/fosco-azul-noite.css"
+          }
+        },
+        "Fosco: Azul-pacífico": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:",
+              ".*Big Picture.*",
+              "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$"
+            ],
+            "src": "cores/fosco-azul-pacifico.css"
+          }
+        },
+        "Fosco: Verde-alpino": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:",
+              ".*Big Picture.*",
+              "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$"
+            ],
+            "src": "cores/fosco-verde-alpino.css"
+          }
+        },
+        "Fosco: Titânio": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:",
+              ".*Big Picture.*",
+              "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$"
+            ],
+            "src": "cores/fosco-titanio.css"
+          }
+        },
+        "Fosco: Lavanda": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:",
+              ".*Big Picture.*",
+              "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$"
+            ],
+            "src": "cores/fosco-lavanda.css"
+          }
+        },
+        "Fosco: Ouro rosé": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:",
+              ".*Big Picture.*",
+              "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$"
+            ],
+            "src": "cores/fosco-ouro-rose.css"
+          }
+        },
+        "Fosco: Steam": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$",
+              "Menu$",
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:",
+              ".*Big Picture.*",
+              "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Увійти до Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$"
+            ],
+            "src": "cores/fosco-steam.css"
           }
         }
       }
     },
     "Luz": {
-      "description": "Onde a cor aparece.",
+      "description": "Onde a cor aparece. Não muda as cores Fosco.",
       "default": "Janela toda",
       "values": {
         "Janela toda": {
@@ -151,7 +331,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/luz-janela.css"
           }
@@ -161,7 +345,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/luz-menu.css"
           }
@@ -169,7 +357,7 @@
       }
     },
     "Intensidade": {
-      "description": "Força da cor. Não muda o Cinza original com a luz na janela toda.",
+      "description": "Força da cor. Não muda as cores Fosco nem o Cinza original com a luz na janela toda.",
       "default": "100",
       "slider": {
         "min": 30,
@@ -180,7 +368,7 @@
       }
     },
     "Textura de grão": {
-      "description": "Granulado leve que suaviza o degradê.",
+      "description": "Granulado leve que suaviza o degradê. Não muda as cores Fosco.",
       "default": "yes",
       "values": {
         "yes": {
@@ -188,7 +376,11 @@
             "affects": [
               "^Steam$",
               "Menu$",
-              "Supernav$"
+              "Supernav$",
+              ".ModalDialogPopup",
+              ".friendsui-container",
+              "^notificationtoasts_",
+              "^SP Overlay:"
             ],
             "src": "cores/grao.css"
           }

@@ -444,6 +444,8 @@ export function iniciarConsole(V) {
         folhaRapida.rel = 'stylesheet';
         folhaRapida.href = new URL('bigpicture-rapido.css', import.meta.url).href;
         j.document.head.append(folhaRapida);
+        // As cores do tema não são carregadas nesta janela: a do painel vem da página
+        j.document.documentElement.style.setProperty('--vitral-bp-painel', getComputedStyle(pagina).getPropertyValue('--vitral-bp-painel'));
       }
     }
     rapido?.document.documentElement.classList.toggle('vitral-rapido', novo);

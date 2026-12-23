@@ -1,0 +1,32 @@
+/* Fosco: Titânio. Cor lisa e escura; o painel da esquerda é só um pouco mais claro que o fundo.
+   O seletor repetido vence o grão, a "Luz" e os valores de cada janela */
+html:root:root:root {
+  --vitral-bg: #171511;
+  --vitral-lado: linear-gradient(#201e19, #201e19);
+  --vitral-glass: #201e19;
+  --vitral-tom: #2a2722;
+  --vitral-menu: #2a2722;
+  --vitral-botao: #37342e;
+  --vitral-acento: #c8b494;
+  --vitral-enviar: #37342e;
+  --vitral-text: #f1f0ee;
+  --vitral-muted: #bcbab7;
+  --vitral-luz-1: 200 180 148;
+  --vitral-luz-2: 200 180 148;
+  --vitral-scene: linear-gradient(transparent, transparent);
+  --vitral-grao: linear-gradient(transparent, transparent);
+  --vitral-reflexo: none;
+  --vitral-lustro: none;
+  --vitral-enchimento: rgba(255, 255, 255, .14);
+  /* Painel da esquerda: busca, Página inicial e jogo selecionado */
+  --vitral-campo: rgba(255, 255, 255, .07);
+  --vitral-campo-hover: rgba(255, 255, 255, .12);
+  --vitral-sel: rgba(255, 255, 255, .12);
+  --vitral-sel-hover: rgba(255, 255, 255, .16);
+  --vitral-fio: rgba(255, 255, 255, .08);
+  /* Big Picture */
+  --vitral-noite: #171511;
+  --vitral-bp-fundo: #171511;
+  --vitral-bp-painel: #201e19;
+  --vitral-bp-alto: #2a2722;
+}

@@ -18,7 +18,9 @@
     radial-gradient(70% 40% at 30% 108%, rgb(20 110 130 / calc(0.3 * var(--vitral-forca))), rgb(20 110 130 / calc(0.186 * var(--vitral-forca))) 30%, rgb(20 110 130 / calc(0.06 * var(--vitral-forca))) 66%, rgb(20 110 130 / 0));
   --vitral-lado: linear-gradient(to bottom, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
   --vitral-glass: rgba(44, 45, 52, .72);
-  --vitral-menu: #36373d;
+  /* Menus: tom escuro e liso da cor escolhida, para o texto ficar fácil de ler */
+  --vitral-tom: color-mix(in srgb, var(--vitral-bg) 82%, rgb(var(--vitral-luz-2)));
+  --vitral-menu: var(--vitral-tom);
   --vitral-text: #f5f5f7;
   --vitral-muted: #c0c0c7;
   --vitral-radius: 14px;
@@ -100,7 +102,7 @@
   border: 0;
   border-radius: 18px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .24),
+    inset 0 1px 0 var(--vitral-fio, rgba(255, 255, 255, .24)),
     0 14px 34px rgba(0, 0, 0, .34) !important;
 }
 
@@ -111,7 +113,7 @@
 }
 ._3AhYljPF4e4E8LaBt-FoY0 > *,
 ._2CEKFex6JMsAse2lqMMjUp > * {
-  background: rgba(255, 255, 255, .12) !important;
+  background: var(--vitral-campo, rgba(255, 255, 255, .12)) !important;
   border-color: transparent !important;
   border-radius: 999px !important;
   box-shadow: none !important;
@@ -121,7 +123,7 @@
 }
 ._3AhYljPF4e4E8LaBt-FoY0 > *:hover,
 ._2CEKFex6JMsAse2lqMMjUp > *:hover {
-  background: rgba(255, 255, 255, .2) !important;
+  background: var(--vitral-campo-hover, rgba(255, 255, 255, .2)) !important;
 }
 
 /* SectionHeader (FAVORITOS etc.): Container > SectionHeaderContent.
@@ -155,13 +157,13 @@
 }
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9,
 ._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ {
-  background-color: rgba(255, 255, 255, .22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+  background-color: var(--vitral-sel, rgba(255, 255, 255, .22));
+  box-shadow: inset 0 1px 0 var(--vitral-fio, rgba(255, 255, 255, .18));
 }
 ._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ:hover,
 ._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj,
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9:hover {
-  background-color: rgba(255, 255, 255, .28) !important;
+  background-color: var(--vitral-sel-hover, rgba(255, 255, 255, .28)) !important;
 }
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 :hover,
 ._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ :hover {
@@ -193,7 +195,7 @@
 
 /* Container: campo de busca em formato de pílula */
 ._20QAC4WMXm8qFE8waUT5oo:not(._3qwXPrhpZYqVbJxrZDrvjy) {
-  background: rgba(255, 255, 255, .12) !important;
+  background: var(--vitral-campo, rgba(255, 255, 255, .12)) !important;
   border-color: transparent;
   border-radius: 16px;
 }
@@ -292,7 +294,7 @@
 .MyNb5dG3FsBnKdp8j_ntk {
   width: 100%;
   opacity: 0 !important;
-  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .34) 48%, transparent 64%);
+  background: var(--vitral-reflexo, linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .34) 48%, transparent 64%));
   transform: translateX(-100%) !important;
   transition: none !important;
 }
@@ -351,7 +353,7 @@
   color: var(--vitral-text);
 }
 ._1J21tLst5SEhBPkVRT53UV div {
-  background: rgba(70, 72, 82, .82);
+  background: var(--vitral-botao, rgba(70, 72, 82, .82));
   border-radius: 12px 12px 0 0;
   text-transform: none;
 }
@@ -400,7 +402,7 @@
   z-index: 1;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, .12), transparent 28%);
+  background: var(--vitral-lustro, linear-gradient(to bottom, rgba(255, 255, 255, .12), transparent 28%));
 }
 /* HeaderBackgroundImage: sem a rolagem mais lenta, que tiraria a arte do cartão */
 .NZMJ6g2iVnFsOOp-lDmIP ._1IX7FPSY9Jb82KhBVBSkZa {
@@ -828,7 +830,7 @@
   background-color: transparent !important;
 }
 ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z {
-  background: linear-gradient(90deg, rgba(255, 255, 255, .3), transparent);
+  background: var(--vitral-enchimento, linear-gradient(90deg, rgba(255, 255, 255, .3), transparent));
 }
 /* HeroGradient e Gradient: sem o azul sobre a arte nem a mancha escura no gráfico.
    DiskGraph: as próprias barras somem aos poucos na esquerda, onde fica a arte */
@@ -848,10 +850,10 @@
   color: rgba(255, 255, 255, .8);
 }
 ._1BxZDLT8KveuJzn-1q4NTP ._3H2JWLH8rucdSC1XVZ7Xdk {
-  stroke: #30d158;
+  stroke: var(--vitral-acento, #30d158);
 }
 :is(.Ayu--dDVVaKmP2gNYPAQ0, .hGZq446tJ_aWpDLU9rRSM) ._1QHr4A7EN2DgQfJIdu3rTh {
-  background-color: #30d158;
+  background-color: var(--vitral-acento, #30d158);
 }
 /* Stat, LegendText: números do gráfico */
 ._5TdA4FjU9OYsTIaHzloD,
@@ -921,7 +923,7 @@
   border-radius: 999px;
 }
 ._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR.HifZB5TP6WNuubp1dzyxS:not(._2XedpgsgZ3gMAUuPRtnfld) div {
-  background-color: #30d158;
+  background-color: var(--vitral-acento, #30d158);
 }
 
 /* SectionItem > Button: baixar, pausar. No download ativo o botão é branco. RemoveFromQueue: o X */
@@ -990,7 +992,7 @@
   color: var(--vitral-text);
 }
 ._2_FomluqqgQ2Hx8ON3AVep .wi0pDywRgOCxhG7OqQNaA {
-  --color-progress-bar-foreground: var(--vitral-text) !important;
+  --color-progress-bar-foreground: var(--vitral-acento, var(--vitral-text)) !important;
   --color-progress-bar-background: rgba(255, 255, 255, .18) !important;
 }
 /* Status, Queue, Icon e Text: Adicionar jogo, Gerenciar downloads, Amigos e conversas */
@@ -1074,6 +1076,39 @@
   background: transparent !important;
   box-shadow: none !important;
 }
+/* O mesmo contextMenu quando é ele o próprio menu: botão direito nos jogos e submenus */
+.PP7LM0Ow1K5qkR8WElLpt:not(:has(._3pofGqV0buiKAfMPEs3_82)) {
+  padding: 6px !important;
+  box-sizing: border-box;
+  background: var(--vitral-menu) !important;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 12px;
+}
+/* contextMenuItem; active: submenu aberto. O item principal (Jogar, Instalar) vem logo abaixo */
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI {
+  border-radius: 8px;
+  color: var(--vitral-text);
+}
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI:is(:hover, ._18z-3vkWndCBO5WJgFldRK):not(.disabled) {
+  background: var(--vitral-text) !important;
+  color: #111 !important;
+}
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI:is(:hover, ._18z-3vkWndCBO5WJgFldRK):not(.disabled) svg { filter: brightness(0); }
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.disabled { color: rgba(255, 255, 255, .35) !important; }
+/* ContextMenuSeparator: a Steam usa a borda do item seguinte, que ficaria curva nas pontas */
+.PP7LM0Ow1K5qkR8WElLpt .WUOrULWKkGLl3ZUQdDXg8.WUOrULWKkGLl3ZUQdDXg8 {
+  height: 1px;
+  margin: 5px 12px;
+  background: rgba(255, 255, 255, .16);
+}
+.PP7LM0Ow1K5qkR8WElLpt .WUOrULWKkGLl3ZUQdDXg8.WUOrULWKkGLl3ZUQdDXg8 + ._1n7Wloe5jZ6fSuvV18NNWI { border-top: 0; }
+/* PrimaryAction: Jogar, Instalar, Atualizar... branco, com o ícone preto */
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:not(.disabled) {
+  background: var(--vitral-text) !important;
+  color: #111 !important;
+}
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:not(.disabled):hover { background: #fff !important; }
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:not(.disabled) svg { filter: brightness(0); }
 /* MenuPopup do SuperNav: 6 px até a barra. O espaço é uma borda transparente, então ainda conta
    como menu e ele não fecha no caminho. O raio de cima soma esses 6 px */
 .Eq8Px4ixn5sAFSR6_9wWQ._3pofGqV0buiKAfMPEs3_82 {
@@ -1257,6 +1292,9 @@
 }
 /* Botão criado por aplicar.js */
 #vitral-aplicar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   display: block;
   width: 100%;
   margin-top: 16px;
@@ -1274,4 +1312,92 @@
 #vitral-aplicar:focus-visible {
   outline: 2px solid var(--vitral-text);
   outline-offset: 2px;
+}
+/* Cartões de cor criados por aplicar.js: uma Steam em miniatura. A lista original some só quando eles existem */
+[data-vitral-cor]:has(+ #vitral-cores) :is(.DialogDropDown, button) {
+  display: none !important;
+}
+#vitral-cores p {
+  margin: 12px 0 8px;
+  color: var(--vitral-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+#vitral-cores > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+/* Valores de partida: sem eles, o cartão herdaria os da cor em uso */
+.vitral-cor {
+  --vitral-lado: linear-gradient(to bottom, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
+  --vitral-grao: linear-gradient(transparent, transparent);
+  --vitral-text: #f5f5f7;
+  --vitral-acento: initial;
+  --vitral-botao: initial;
+  min-width: 0;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .08);
+  color: #f5f5f7;
+  font: 500 12px/16px "Motiva Sans", Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.vitral-cor:hover {
+  background: rgba(255, 255, 255, .16);
+}
+.vitral-cor[aria-pressed="true"] {
+  border-color: #f5f5f7;
+}
+.vitral-cor:focus-visible {
+  outline: 2px solid #f5f5f7;
+  outline-offset: 2px;
+}
+.vitral-cor-nome {
+  display: block;
+  padding: 5px 4px 2px;
+}
+.vitral-mini {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 6px;
+  height: 74px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--vitral-scene), var(--vitral-bg);
+}
+.vitral-mini > span:first-child {
+  padding: 5px 4px;
+  border-radius: 4px;
+  background: var(--vitral-lado);
+}
+.vitral-mini i {
+  display: block;
+  height: 4px;
+  margin-bottom: 5px;
+  border-radius: 2px;
+  background: var(--vitral-botao, rgba(255, 255, 255, .24));
+}
+.vitral-mini i:first-child {
+  background: var(--vitral-text);
+}
+.vitral-mini > span:last-child {
+  display: grid;
+  grid-template: 1fr 4px / repeat(3, 1fr);
+  gap: 7px 4px;
+  padding-bottom: 6px;
+}
+.vitral-mini b {
+  border-radius: 3px;
+  background: #5b4a63;
+}
+.vitral-mini b:nth-child(2) { background: #7a5a34; }
+.vitral-mini b:nth-child(3) { background: #33589a; }
+.vitral-mini u {
+  grid-column: 1 / -1;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--vitral-acento, var(--vitral-text)) 60%, var(--vitral-botao, rgba(255, 255, 255, .24)) 60%);
 }

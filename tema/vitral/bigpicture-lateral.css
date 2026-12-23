@@ -139,7 +139,7 @@
   border-radius: calc(1.1 * var(--vw, 1vw));
   outline: calc(.24 * var(--vw, 1vw)) solid transparent;
   outline-offset: calc(.2 * var(--vw, 1vw));
-  background: rgba(30, 32, 41, .94);
+  background: color-mix(in srgb, var(--vitral-bp-painel, #1e2029) 94%, transparent);
   color: #f2f3f7;
   font: 400 calc(1.15 * var(--vw, 1vw))/1.35 "Motiva Sans", "Segoe UI", sans-serif;
   text-align: left;
@@ -161,7 +161,7 @@
 }
 #vitral-cartoes button.vitral-foco {
   outline-color: #fff;
-  background: rgba(52, 55, 68, .97);
+  background: color-mix(in srgb, var(--vitral-bp-alto, #343744) 97%, transparent);
   transform: scale(1.03);
 }
 /* Com um cartão escolhido, a linha de ícones perde o destaque */

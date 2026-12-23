@@ -12,7 +12,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #101217;
+  background: var(--vitral-bp-fundo, #101217);
 }
 .vitral-barra {
   height: calc(.45 * var(--vw));
@@ -168,7 +168,7 @@
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: #101217;
+  background: var(--vitral-bp-fundo, #101217);
   pointer-events: none;
 }
 #vitral-fundo::after {
@@ -278,12 +278,12 @@ html.vitral-console [data-vitral-limpo][data-vitral-limpo] {
   border-radius: calc(1.1 * var(--vw));
   outline: calc(.22 * var(--vw)) solid transparent;
   outline-offset: calc(.18 * var(--vw));
-  background: rgba(28, 31, 40, .88);
+  background: color-mix(in srgb, var(--vitral-bp-painel, #1c1f28) 88%, transparent);
   transition: outline-color .2s, background .2s;
 }
 [data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws > :is(.gpfocus, .gpfocuswithin) {
   outline-color: #fff;
-  background: rgba(48, 52, 65, .95);
+  background: color-mix(in srgb, var(--vitral-bp-alto, #303441) 95%, transparent);
 }
 [data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws :is(._34lrt5-Fc3usZU6trA1P0-, ._2TYVGoD27ZMfjRirKQNLfk) {
   overflow: hidden;
@@ -330,12 +330,12 @@ html.vitral-console [data-vitral-limpo][data-vitral-limpo] {
 }
 [data-vitral-tela="jogo"] .vitral-cartao.vitral-foco {
   outline-color: #fff;
-  background: rgba(48, 52, 65, .95);
+  background: color-mix(in srgb, var(--vitral-bp-alto, #303441) 95%, transparent);
 }
 /* Cartão do tema escolhido: o que a Steam ainda tem como selecionado perde o destaque */
 [data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws:has(> .vitral-foco) > :is(.gpfocus, .gpfocuswithin) {
   outline-color: transparent;
-  background: rgba(28, 31, 40, .88);
+  background: color-mix(in srgb, var(--vitral-bp-painel, #1c1f28) 88%, transparent);
 }
 /* No máximo seis cartões */
 [data-vitral-tela="jogo"] ._1mDAVT4sTzFRwJtlKCw2Ws > :nth-child(n + 7) {
@@ -491,7 +491,7 @@ html.vitral-console [data-vitral-limpo][data-vitral-limpo] {
   inset: 0;
   z-index: 3000;
   overflow: hidden;
-  background: #101217;
+  background: var(--vitral-bp-fundo, #101217);
 }
 #vitral-trofeus .vitral-tela {
   filter: blur(calc(1.6 * var(--vw))) brightness(.32);
@@ -546,7 +546,7 @@ html.vitral-console [data-vitral-limpo][data-vitral-limpo] {
 .vitral-trofeu.ouro { background: #e9bd4f; }
 .vitral-trofeu.prata { background: #c5ccd6; }
 .vitral-trofeu.bronze { background: #c98a5b; }
-.vitral-trofeu.fechado { background: #2b2f3a; color: #8e94a3; }
+.vitral-trofeu.fechado { background: var(--vitral-bp-alto, #2b2f3a); color: #8e94a3; }
 .vitral-lista {
   position: absolute;
   inset: calc(17 * var(--vw)) 3.3vw 0;
@@ -666,7 +666,7 @@ html.vitral-console [data-vitral-limpo][data-vitral-limpo] {
   width: calc(9 * var(--vw));
   height: calc(9 * var(--vw));
   border-radius: 50%;
-  background: linear-gradient(135deg, #5b7cfa, #a45bf0);
+  background: var(--vitral-bp-alto, linear-gradient(135deg, #5b7cfa, #a45bf0));
   color: #fff;
 }
 #vitral-boasvindas .vitral-bola svg {

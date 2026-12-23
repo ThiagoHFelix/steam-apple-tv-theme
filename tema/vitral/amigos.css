@@ -4,9 +4,13 @@
    As cores de status (online, em jogo, ausente) e as de aviso continuam as da Steam. */
 
 :root {
+  /* As cores de cores/ precisam da força, que vem da opção Intensidade */
+  --vitral-forca: calc(var(--vitral-intensidade, 100) / 100);
   --vitral-bg: #26272b;
   --vitral-scene: radial-gradient(120% 75% at 62% -12%, #494b55 0%, #32333a 42%, #26272b 78%);
-  --vitral-menu: #36373d;
+  /* Tom mais claro da cor escolhida, para cabeçalhos e balões */
+  --vitral-tom: color-mix(in srgb, var(--vitral-bg, #26272b) 82%, rgb(var(--vitral-luz-2, 120 122 135)));
+  --vitral-menu: var(--vitral-tom);
   --vitral-text: #f5f5f7;
   --vitral-muted: #c0c0c7;
   --vitral-line: rgba(255, 255, 255, .08);
@@ -34,7 +38,13 @@ html.friendsui-container .popup_chat_frame { background: var(--vitral-bg); }
 
 /* ---------- Lista de amigos ---------- */
 
-.friendsui-container .popup_chat_frame .friendlist { background: var(--vitral-scene); }
+.friendsui-container .popup_chat_frame .friendlist {
+  background-color: var(--vitral-bg, #26272b);
+  background-image: var(--vitral-grao, linear-gradient(transparent, transparent)), var(--vitral-scene, none);
+  background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-blend-mode: overlay, normal, normal, normal, normal, normal;
+}
 
 .friendsui-container .friendListHeaderContainer,
 .friendsui-container .FriendsListContent .friendlistListContainer,
@@ -122,10 +132,16 @@ html.friendsui-container .popup_chat_frame { background: var(--vitral-bg); }
 
 .friendsui-container .chatDialogs { background: var(--vitral-bg); }
 .friendsui-container .chatWindow,
-.friendsui-container .chatWindow.SingleUserChat { background: var(--vitral-bg); }
+.friendsui-container .chatWindow.SingleUserChat {
+  background-color: var(--vitral-bg, #26272b);
+  background-image: var(--vitral-grao, linear-gradient(transparent, transparent)), var(--vitral-scene, none);
+  background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-blend-mode: overlay, normal, normal, normal, normal, normal;
+}
 
 .friendsui-container .titleBarContainer.ChatTabs {
-  background: #1f2024;
+  background: color-mix(in srgb, var(--vitral-bg) 82%, #000);
   border-color: transparent;
   box-shadow: none;
 }
@@ -153,10 +169,10 @@ html.friendsui-container .popup_chat_frame { background: var(--vitral-bg); }
 
 .friendsui-container .msgText:not(.MessageFromBlockedUser) { line-height: 1.45; }
 .friendsui-container .msg:not(.serverMsg):not(.ChatMsgSlashEmote):not(.ChatMessageErrorSending) .msgText:not(.MessageFromBlockedUser) { color: #e6e6ea; }
-.friendsui-container .ChatMessageBlock.SingletonMsg .FriendChatTimeStamp { background: linear-gradient(var(--vitral-bg) 0% 60%, transparent 100%); }
+.friendsui-container .ChatMessageBlock.SingletonMsg .FriendChatTimeStamp { background: linear-gradient(color-mix(in srgb, var(--vitral-bg) 85%, transparent) 0% 60%, transparent 100%); }
 .friendsui-container .FriendChatTypingNotification {
   color: var(--vitral-muted);
-  background: linear-gradient(0deg, var(--vitral-bg) 0 12px, transparent 80%);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--vitral-bg) 85%, transparent) 0 12px, transparent 80%);
 }
 .friendsui-container .msg.timeDivision:not(.new_messages) { color: #92929b; }
 
@@ -229,7 +245,7 @@ html.friendsui-container .popup_chat_frame { background: var(--vitral-bg); }
   border-radius: 999px;
 }
 .friendsui-container ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc { background: transparent; }
-.friendsui-container ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc:not(.jaQN2IyN4P8LZXJ6P11qy) { background: #0a84ff; }
+.friendsui-container ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc:not(.jaQN2IyN4P8LZXJ6P11qy) { background: var(--vitral-enviar, #0a84ff); }
 /* chatEntryActionsGroup */
 .friendsui-container ._2WfNoLBdfKwyutA6ho4aSH {
   background: transparent;
